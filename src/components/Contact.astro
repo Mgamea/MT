@@ -1,0 +1,20 @@
+---
+import { ui, phone, email } from '../data/site.js';
+const { lang } = Astro.props; const t = ui[lang];
+---
+<section class="dark sec" id="contact"><div class="wrap">
+<div class="two">
+<div><h2>{t.contactTitle}</h2><a class="big" href={phone.href}>{phone.label}</a><a class="m" href={`mailto:${email}`}>{email}</a><p class="ice">{t.hours}<br>{t.place}</p></div>
+<form id="demande" novalidate data-t={JSON.stringify(t.js)}>
+<label>{t.name}<input name="name" autocomplete="name" maxlength="100" required></label>
+<div class="pair"><label>{t.mail}<input name="email" type="email" autocomplete="email" maxlength="160" required></label><label>{t.tel}<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label></div>
+<label>{t.need}<textarea name="message" rows="4" maxlength="2000"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="jointe" hidden>{t.joined} <b data-total></b></p>
+<button class="btn">{t.send}</button>
+<p class="msg" role="status" hidden></p>
+<p>{t.privacy}</p>
+</form>
+</div>
+<footer class="foot"><img src="/images/logo-fond-sombre.svg" alt="MougaTech Solutions" width="856" height="180" loading="lazy"><span>{t.slogan}</span><span>© 2026 MougaTech Solutions</span></footer>
+</div></section>

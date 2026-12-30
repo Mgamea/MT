@@ -1,0 +1,195 @@
+// Tous les textes et tous les prix du site sont ici.
+export const phone = { label: '431 990-2431', href: 'tel:+14319902431' };
+export const email = 'contact@mougatechsolutions.ca';
+
+// Prix en dollars. wb : mise en place du Wi-Fi, ajoutée une fois. tv : déplacement, par visite.
+export const rates = { rm: 25, os: 45, ps: 79, wf: 59, wb: 90, pj: 49, cs: 45, tr: 45, tv: 10 };
+export const order = ['rm', 'os', 'ps', 'wf', 'pj', 'cs', 'tr'];
+
+export const other = { fr: 'en', en: 'fr' };
+
+export const services = {
+  rm: {
+    fr: {
+      slug: 'depannage-a-distance', name: 'Dépannage à distance', short: 'Un ordinateur lent, un courriel bloqué, une imprimante muette.', unit: 'l’heure',
+      title: 'Dépannage informatique à distance à Winnipeg', desc: 'Un technicien certifié règle votre problème à distance, en français ou en anglais. 25 $ l’heure, facturé par demi-heure.',
+      h1: 'Un problème d’ordinateur, réglé sans déplacement.', intro: 'Nous nous connectons à votre ordinateur avec votre accord, et vous voyez tout ce qui se passe à l’écran.',
+      count: 'Combien d’heures ?', note: 'Facturé par demi-heure. Aucun frais de déplacement.',
+      included: ['Diagnostic et réparation', 'Courriel, comptes et mots de passe', 'Mises à jour et nettoyage', 'Un résumé de ce qui a été fait'],
+      when: 'Votre ordinateur est lent. Le courriel ne part plus. L’imprimante a disparu. Une mise à jour a changé quelque chose. La plupart de ces problèmes se règlent sans visite.',
+    },
+    en: {
+      slug: 'remote-support', name: 'Remote support', short: 'A slow computer, stuck email, a silent printer.', unit: 'an hour',
+      title: 'Remote computer support in Winnipeg', desc: 'A certified technician fixes your problem remotely, in English or French. $25 an hour, billed by the half hour.',
+      h1: 'Computer trouble, fixed without a visit.', intro: 'We connect to your computer with your permission, and you see everything that happens on the screen.',
+      count: 'How many hours?', note: 'Billed by the half hour. No travel fee.',
+      included: ['Diagnosis and repair', 'Email, accounts and passwords', 'Updates and clean-up', 'A summary of what was done'],
+      when: 'Your computer is slow. Email won’t send. The printer has vanished. An update changed something. Most of these problems can be fixed without a visit.',
+    },
+    related: ['os', 'cs', 'tr'],
+  },
+  os: {
+    fr: {
+      slug: 'depannage-au-bureau', name: 'Dépannage à votre bureau', short: 'Quand il faut quelqu’un sur place.', unit: 'l’heure, minimum 1 h',
+      title: 'Dépannage informatique sur place à Winnipeg', desc: 'Un technicien certifié vient à votre bureau à Winnipeg. 45 $ l’heure, plus 10 $ de déplacement par visite.',
+      h1: 'Un technicien à votre bureau, à Winnipeg.', intro: 'Certains problèmes demandent d’être sur place : un poste qui ne démarre plus, un câble, une imprimante partagée.',
+      count: 'Combien d’heures ?', note: 'Minimum 1 heure.',
+      included: ['Diagnostic sur place', 'Réparation et réglage des postes', 'Imprimantes et appareils partagés', 'Explications claires à votre équipe'],
+      when: 'Un ordinateur ne démarre plus. Plusieurs postes ont le même problème. Vous préférez montrer ce qui se passe plutôt que l’expliquer au téléphone.',
+    },
+    en: {
+      slug: 'on-site-support', name: 'Support at your office', short: 'When you need someone there.', unit: 'an hour, 1 h minimum',
+      title: 'On-site computer support in Winnipeg', desc: 'A certified technician comes to your office in Winnipeg. $45 an hour, plus $10 travel per visit.',
+      h1: 'A technician at your office in Winnipeg.', intro: 'Some problems need someone there: a computer that won’t start, a cable, a shared printer.',
+      count: 'How many hours?', note: '1 hour minimum.',
+      included: ['On-site diagnosis', 'Computer repair and setup', 'Printers and shared devices', 'Clear explanations for your team'],
+      when: 'A computer won’t start. Several computers have the same problem. You would rather show what is happening than explain it over the phone.',
+    },
+    related: ['rm', 'ps', 'wf'],
+  },
+  ps: {
+    fr: {
+      slug: 'installation-de-postes', name: 'Installation d’un poste', short: 'Configuration, logiciels et transfert de vos fichiers.', unit: 'par poste',
+      title: 'Installation d’ordinateurs de bureau à Winnipeg', desc: 'Vos nouveaux ordinateurs configurés et prêts à travailler : 79 $ par poste, plus 10 $ de déplacement par visite.',
+      h1: 'Un nouvel ordinateur, prêt à travailler.', intro: 'Vous achetez l’ordinateur où vous voulez. Nous le configurons et nous y mettons vos logiciels et vos fichiers.',
+      count: 'Combien de postes ?', note: 'Prix fixe par poste. Ordinateur et licences non compris.',
+      included: ['Configuration et mises à jour', 'Comptes, courriel et logiciels', 'Transfert de vos fichiers', 'Imprimantes et accès au réseau'],
+      when: 'Vous engagez quelqu’un. Vous remplacez de vieux ordinateurs. Vous ouvrez un bureau et tout doit fonctionner le premier jour.',
+    },
+    en: {
+      slug: 'workstation-setup', name: 'Workstation setup', short: 'Configuration, software and moving your files.', unit: 'per computer',
+      title: 'Office computer setup in Winnipeg', desc: 'New computers set up and ready to work: $79 each, plus $10 travel per visit.',
+      h1: 'A new computer, ready to work.', intro: 'You buy the computer wherever you like. We set it up and move your software and files onto it.',
+      count: 'How many computers?', note: 'Fixed price per computer. Computer and licences not included.',
+      included: ['Setup and updates', 'Accounts, email and software', 'Moving your files', 'Printers and network access'],
+      when: 'You are hiring. You are replacing old computers. You are opening an office and everything has to work on day one.',
+    },
+    related: ['wf', 'tr', 'os'],
+  },
+  wf: {
+    fr: {
+      slug: 'reseau-wifi', name: 'Installation du Wi-Fi', short: 'Pose et réglage, bornes non comprises.', unit: '1re borne, puis 59 $',
+      title: 'Installation de Wi-Fi de bureau à Winnipeg', desc: 'Un Wi-Fi fiable dans tout votre bureau à Winnipeg : 149 $ la première borne, 59 $ par borne de plus.',
+      h1: 'Un Wi-Fi qui tient dans tout votre bureau.', intro: 'Installation et réglage de votre réseau, avec les bornes que vous avez déjà ou celles que vous achetez.',
+      count: 'Combien de bornes ?', note: 'Installation comprise. Bornes et câblage dans les murs non compris.',
+      included: ['Choix de l’emplacement des bornes', 'Pose, branchement et réglage', 'Un réseau séparé pour vos visiteurs', 'Test du signal dans chaque pièce'],
+      when: 'Les appels vidéo coupent. Une salle n’a pas de signal. Vous déménagez. Vos visiteurs utilisent le même réseau que votre caisse ou vos dossiers.',
+    },
+    en: {
+      slug: 'office-wifi', name: 'Wi-Fi installation', short: 'Mounting and setup, access points not included.', unit: 'first access point, then $59',
+      title: 'Office Wi-Fi installation in Winnipeg', desc: 'Reliable Wi-Fi across your Winnipeg office: $149 for the first access point, $59 for each one after.',
+      h1: 'Wi-Fi that reaches your whole office.', intro: 'We install and set up your network, with the access points you already have or the ones you buy.',
+      count: 'How many access points?', note: 'Installation included. Access points and in-wall cabling not included.',
+      included: ['Choosing where the access points go', 'Mounting, connection and setup', 'A separate network for visitors', 'A signal test in every room'],
+      when: 'Video calls drop. One room has no signal. You are moving. Your visitors use the same network as your cash register or your files.',
+    },
+    related: ['ps', 'cs', 'rm'],
+  },
+  pj: {
+    fr: {
+      slug: 'serveurs-infonuagique', name: 'Serveur, réseau ou infonuagique', short: 'Mise en place, migration et sauvegardes.', unit: 'l’heure',
+      title: 'Serveurs et migration infonuagique à Winnipeg', desc: 'Serveurs, réseau et migration vers Azure, AWS ou Google Cloud pour les entreprises de Winnipeg. 49 $ l’heure, avec un devis écrit.',
+      h1: 'Vos serveurs et vos données, bien en place.', intro: 'Mise en place de serveurs et migrations vers Azure, AWS ou Google Cloud sans interruption.',
+      count: 'Combien d’heures ?', note: 'Chaque projet commence par un devis écrit.',
+      included: ['Un plan écrit avant de commencer', 'Serveurs, comptes et partages', 'Migration de vos données', 'Sauvegardes mises en place et testées'],
+      when: 'Votre serveur est vieux. Vos fichiers sont sur un seul ordinateur. Vous voulez travailler de partout. Vous ne savez pas si vos sauvegardes fonctionnent.',
+    },
+    en: {
+      slug: 'servers-cloud', name: 'Server, network or cloud', short: 'Setup, migration and backups.', unit: 'an hour',
+      title: 'Servers and cloud migration in Winnipeg', desc: 'Servers, networks and moves to Azure, AWS or Google Cloud for Winnipeg businesses. $49 an hour, with a written quote.',
+      h1: 'Your servers and data, set up right.', intro: 'Server setup and seamless moves to Azure, AWS or Google Cloud.',
+      count: 'How many hours?', note: 'Every project starts with a written quote.',
+      included: ['A written plan before we start', 'Servers, accounts and shared folders', 'Moving your data', 'Backups set up and tested'],
+      when: 'Your server is old. Your files sit on one computer. You want to work from anywhere. You don’t know whether your backups work.',
+    },
+    related: ['cs', 'wf', 'rm'],
+  },
+  cs: {
+    fr: {
+      slug: 'conseil-securite', name: 'Conseil et sécurité', short: 'Faire le point avant d’acheter ou de changer.', unit: 'l’heure',
+      title: 'Conseil et sécurité informatique à Winnipeg', desc: 'Un avis indépendant sur votre informatique et votre sécurité, à Winnipeg. 45 $ l’heure, sans matériel à vous vendre.',
+      h1: 'Un avis clair, sans rien à vous vendre.', intro: 'Nous ne vendons pas de matériel. Nos conseils portent seulement sur ce qui vous est utile.',
+      count: 'Combien d’heures ?', note: 'À distance ou à votre bureau.',
+      included: ['Vérification des comptes et des mots de passe', 'Vérification des sauvegardes', 'Liste des risques, par ordre d’urgence', 'Conseils avant un achat'],
+      when: 'Un employé est parti et ses accès existent encore. Vous avez reçu un courriel suspect. Vous devez acheter et vous ne savez pas quoi choisir.',
+    },
+    en: {
+      slug: 'consulting-security', name: 'Consulting and security', short: 'Take stock before you buy or change.', unit: 'an hour',
+      title: 'IT consulting and security in Winnipeg', desc: 'Independent advice on your technology and security in Winnipeg. $45 an hour, with no hardware to sell you.',
+      h1: 'Clear advice, with nothing to sell you.', intro: 'We don’t sell hardware. Our advice is only about what is useful to you.',
+      count: 'How many hours?', note: 'Remotely or at your office.',
+      included: ['A check of accounts and passwords', 'A check of your backups', 'A list of risks, most urgent first', 'Advice before you buy'],
+      when: 'An employee left and still has access. You received a suspicious email. You need to buy something and don’t know what to choose.',
+    },
+    related: ['pj', 'rm', 'tr'],
+  },
+  tr: {
+    fr: {
+      slug: 'formation', name: 'Formation de votre équipe', short: 'En français ou en anglais, sur vos propres outils.', unit: 'l’heure',
+      title: 'Formation informatique pour les équipes à Winnipeg', desc: 'Formation de votre équipe en français ou en anglais, sur vos propres outils. 45 $ l’heure pour tout le groupe.',
+      h1: 'Votre équipe à l’aise avec ses outils.', intro: 'Une formation en français ou en anglais, sur les logiciels que vous utilisez vraiment, Moodle compris.',
+      count: 'Combien d’heures ?', note: 'Prix pour le groupe, pas par personne.',
+      included: ['Un programme adapté à votre équipe', 'Des exercices sur vos propres outils', 'Les bons réflexes de sécurité', 'Un aide-mémoire à garder'],
+      when: 'Vous changez de logiciel. Les mêmes questions reviennent. De nouveaux employés arrivent. Vous gérez des cours en ligne avec Moodle.',
+    },
+    en: {
+      slug: 'training', name: 'Team training', short: 'In English or French, on your own tools.', unit: 'an hour',
+      title: 'Computer training for teams in Winnipeg', desc: 'Training for your team in English or French, on your own tools. $45 an hour for the whole group.',
+      h1: 'A team at ease with its tools.', intro: 'Training in English or French on the software you really use, Moodle included.',
+      count: 'How many hours?', note: 'Price for the group, not per person.',
+      included: ['A program suited to your team', 'Exercises on your own tools', 'Good security habits', 'A cheat sheet to keep'],
+      when: 'You are changing software. The same questions keep coming back. New employees are starting. You run online courses with Moodle.',
+    },
+    related: ['cs', 'ps', 'rm'],
+  },
+};
+
+export const ui = {
+  fr: {
+    title: 'MougaTech Solutions, soutien informatique à Winnipeg', desc: 'Installation, dépannage et sécurité informatique pour les entreprises de Winnipeg, en français et en anglais. Prix affichés, dès 25 $ l’heure.',
+    skip: 'Aller au contenu', menu: 'Menu', navServices: 'Services et prix', navSteps: 'Comment ça se passe', navContact: 'Contact', langName: 'English', langShort: 'EN', home: 'MougaTech Solutions, accueil',
+    h1: 'Une seule personne à appeler pour votre informatique.', sub: 'Installation, dépannage et sécurité pour les entreprises de Winnipeg, sur place ou à distance, en français et en anglais.',
+    ctaPrice: 'Calculer mon prix', ctaCall: 'Appeler le', call: 'Appeler', myPrice: 'Mon prix', reply: 'Réponse en 2 heures ouvrables, du lundi au vendredi, de 8 h à 18 h.',
+    needsTitle: 'De quoi avez-vous besoin ?',
+    needs: [['rm', 'Un ordinateur ne marche plus', '25 $ l’heure, à distance'], ['wf', 'Le Wi-Fi est lent ou coupe', '149 $ avec une borne installée'], ['ps', 'J’ajoute un poste de travail', '79 $ par poste'], ['cs', 'Je veux protéger mes données', '45 $ l’heure de conseil']],
+    pricesSub: 'Ajoutez ce qu’il vous faut. Le total se calcule tout seul, sans engagement.', less: 'Retirer', more: 'Ajouter',
+    estTitle: 'Votre estimation', empty: 'Ajoutez un service pour voir le total.', total: 'Total', ask: 'Demander ce devis', final: 'Le prix final est confirmé dans un devis écrit, après une courte discussion.', travel: 'Déplacement à Winnipeg',
+    steps: [['1. Vous expliquez le besoin', 'Par téléphone, par courriel ou avec l’estimation. Vous avez une réponse en 2 heures ouvrables.'], ['2. Vous recevez un devis écrit', 'Le travail prévu et le prix, en français ou en anglais. Rien ne commence sans votre accord.'], ['3. Le travail est fait', 'À votre bureau ou à distance, par un technicien certifié. La facture suit le devis.']],
+    quoteTitle: 'Vous savez ce que vous payez avant de commencer.', quoteName: 'Devis, exemple', quoteLines: [['Installation du Wi-Fi, 2 bornes', 208], ['Installation d’un poste', 79], ['Déplacement à Winnipeg', 10]],
+    certs: 'Le travail est fait par un technicien certifié : Google IT Support, administration Moodle, et administration système et réseau (LinkedIn).',
+    faqTitle: 'Questions fréquentes',
+    faq: [['Le prix affiché est-il final ?', 'C’est une estimation. Le prix final est écrit dans votre devis, avant le début du travail. Aucune TPS n’est ajoutée pour le moment.'], ['Facturez-vous le déplacement ?', 'Oui, 10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre devis. Le dépannage à distance n’a pas de frais de déplacement.'], ['Vendez-vous du matériel ?', 'Non, nous offrons seulement des services. Nous installons et configurons le matériel que vous avez déjà ou que vous achetez ailleurs.'], ['Travaillez-vous en anglais ?', 'Oui. Les appels, les devis et les factures se font en français ou en anglais.']],
+    contactTitle: 'Parlons de votre besoin', hours: 'Lundi au vendredi, 8 h à 18 h', place: 'Winnipeg, Manitoba',
+    name: 'Nom', mail: 'Courriel', tel: 'Téléphone (facultatif)', need: 'Votre besoin', joined: 'Estimation jointe à la demande :', send: 'Envoyer ma demande', privacy: 'Vos coordonnées servent seulement à répondre à cette demande.',
+    slogan: 'Propulsez vos idées', incTitle: 'Ce qui est compris', whenTitle: 'Quand nous appeler', doubt: 'Un doute ? Décrivez votre situation, nous vous répondons en 2 heures ouvrables.', relTitle: 'Souvent demandé avec ce service', trip: 'Ajoutez 10 $ de déplacement par visite.', allServices: 'Tous les services et prix',
+    notFound: 'Cette page n’existe pas.', back: 'Retour à l’accueil',
+    js: { lang: 'fr', travel: 'Déplacement à Winnipeg', sending: 'Envoi en cours…', ok: 'Merci ! Votre demande est reçue. Nous vous écrirons à l’adresse indiquée.', fields: 'Entrez votre nom et un courriel valide.', empty: 'Choisissez un service ou décrivez votre besoin.', busy: 'Trop de demandes pour le moment. Écrivez-nous ou appelez-nous.', mail: 'Il reste une étape : envoyez votre demande avec votre application de courriel.', open: 'Ouvrir mon courriel', or: 'ou écrivez à', subject: 'Demande de devis', total: 'Total' },
+  },
+  en: {
+    title: 'MougaTech Solutions, IT support in Winnipeg', desc: 'Setup, repair and security for Winnipeg businesses, in English and French. Posted prices, from $25 an hour.',
+    skip: 'Skip to content', menu: 'Menu', navServices: 'Services and prices', navSteps: 'How it works', navContact: 'Contact', langName: 'Français', langShort: 'FR', home: 'MougaTech Solutions, home',
+    h1: 'One person to call for all your IT.', sub: 'Setup, repair and security for Winnipeg businesses, on site or remotely, in English and French.',
+    ctaPrice: 'Work out my price', ctaCall: 'Call', call: 'Call', myPrice: 'My price', reply: 'A reply within 2 business hours, Monday to Friday, 8 a.m. to 6 p.m.',
+    needsTitle: 'What do you need?',
+    needs: [['rm', 'A computer has stopped working', '$25 an hour, remotely'], ['wf', 'The Wi-Fi is slow or drops', '$149 with one access point installed'], ['ps', 'I’m adding a computer', '$79 per computer'], ['cs', 'I want to protect my data', '$45 an hour for advice']],
+    pricesSub: 'Add what you need. The total works itself out, with no commitment.', less: 'Remove', more: 'Add',
+    estTitle: 'Your estimate', empty: 'Add a service to see the total.', total: 'Total', ask: 'Request this quote', final: 'The final price is confirmed in a written quote, after a short conversation.', travel: 'Travel in Winnipeg',
+    steps: [['1. You explain what you need', 'By phone, by email or with the estimate. You get a reply within 2 business hours.'], ['2. You get a written quote', 'The planned work and the price, in English or French. Nothing starts until you agree.'], ['3. The work gets done', 'At your office or remotely, by a certified technician. The invoice matches the quote.']],
+    quoteTitle: 'You know what you’ll pay before we start.', quoteName: 'Quote, example', quoteLines: [['Wi-Fi installation, 2 access points', 208], ['Workstation setup', 79], ['Travel in Winnipeg', 10]],
+    certs: 'The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).',
+    faqTitle: 'Common questions',
+    faq: [['Is the posted price final?', 'It is an estimate. The final price is written in your quote before any work starts. No GST is added for now.'], ['Do you charge for travel?', 'Yes, $10 per visit in Winnipeg. Elsewhere in Manitoba, the price is written in your quote. Remote support has no travel fee.'], ['Do you sell hardware?', 'No, we offer services only. We install and set up the hardware you already have or buy elsewhere.'], ['Do you work in French?', 'Yes. Calls, quotes and invoices are available in English or French.']],
+    contactTitle: 'Tell us what you need', hours: 'Monday to Friday, 8 a.m. to 6 p.m.', place: 'Winnipeg, Manitoba',
+    name: 'Name', mail: 'Email', tel: 'Phone (optional)', need: 'What you need', joined: 'Estimate attached to your request:', send: 'Send my request', privacy: 'We use your details only to answer this request.',
+    slogan: 'Empower your ideas', incTitle: 'What’s included', whenTitle: 'When to call us', doubt: 'Not sure? Describe your situation and we’ll reply within 2 business hours.', relTitle: 'Often requested with this service', trip: 'Add $10 travel per visit.', allServices: 'All services and prices',
+    notFound: 'This page does not exist.', back: 'Back to the home page',
+    js: { lang: 'en', travel: 'Travel in Winnipeg', sending: 'Sending…', ok: 'Thank you! We have your request and will write to the address you gave.', fields: 'Enter your name and a valid email.', empty: 'Choose a service or describe what you need.', busy: 'Too many requests right now. Please write to us or call.', mail: 'One step left: send your request with your email app.', open: 'Open my email', or: 'or write to', subject: 'Quote request', total: 'Total' },
+  },
+};
+
+export const money = (n, lang) => {
+  const s = (n % 1 ? n.toFixed(2) : String(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : '\u00a0');
+  return lang === 'en' ? '$' + s : s.replace('.', ',') + '\u00a0$';
+};
+export const first = (k) => rates[k] + (k === 'wf' ? rates.wb : 0);
+export const url = (k, lang) => `/${lang}/services/${services[k][lang].slug}/`;
