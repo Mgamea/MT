@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
 import Step from '../../components/Step.astro';
-import { ui, services, order, phone, money, first, url, other } from '../../data/site.js';
+import { ui, services, order, phone, money, first, url, other, freeUrl } from '../../data/site.js';
 export const getStaticPaths = () => ['fr', 'en'].map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params, t = ui[lang];
 const sum = t.quoteLines.reduce((s, l) => s + l[1], 0);
@@ -17,9 +17,12 @@ const sum = t.quoteLines.reduce((s, l) => s + l[1], 0);
 <div class="prices"><ul class="rows">{order.map((k) => { const s = services[k][lang]; return <li class="row"><div><h3><a href={url(k, lang)}>{s.name}</a></h3><p class="soft">{s.short}</p></div><div class="pq"><div><b>{money(first(k), lang)}</b><small>{s.unit}</small></div><Step k={k} t={t} name={s.name} /></div></li>; })}</ul>
 <aside class="est" aria-label={t.estTitle}><h3>{t.estTitle}</h3><p id="vide">{t.empty}</p><ul id="lignes"></ul><div class="sum">{t.total}<output data-total aria-live="polite">{money(0, lang)}</output></div><a class="btn" href="#contact">{t.ask}</a><p>{t.final}</p></aside></div></section>
 
+<section class="band"><div class="wrap"><div><h2 class="h32">{t.free.band}</h2><p>{t.free.bandText}</p></div><a class="btn" href={freeUrl(lang)}>{t.free.cta}</a></div></section>
+
 <section class="mist sec" id="etapes"><div class="wrap"><h2>{t.navSteps}</h2><ol class="steps">{t.steps.map(([a, b]) => <li><h3>{a}</h3><p class="soft">{b}</p></li>)}</ol></div></section>
 
 <section class="sec wrap two"><div><h2 class="h32">{t.quoteTitle}</h2><div class="paper"><div><div class="top"><img src="/images/logo.svg" alt="MougaTech Solutions" width="856" height="180" loading="lazy"><b>{t.quoteName}</b></div>{t.quoteLines.map(([a, b]) => <div class="ln"><span>{a}</span><span>{money(b, lang)}</span></div>)}<div class="ln tot"><span>{t.total}</span><span>{money(sum, lang)}</span></div></div></div><p class="soft" style="margin-top:22px">{t.certs}</p></div>
 <div><h2 class="h32" style="margin-bottom:20px">{t.faqTitle}</h2>{t.faq.map(([a, b], i) => <details class="faq" open={i === 0}><summary>{a}</summary><p>{b}</p></details>)}</div></section>
+{t.testimonials.length > 0 && <section class="mist sec"><div class="wrap"><h2>{t.testimonialsTitle}</h2><div class="said">{t.testimonials.map((x) => <figure><blockquote>{x.text}</blockquote><figcaption><b>{x.name}</b><br>{x.company}</figcaption></figure>)}</div></div></section>}
 <Contact lang={lang} slot="contact" />
 </Base>

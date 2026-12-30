@@ -1,0 +1,84 @@
+// Assistant automatique : il répond seulement avec les textes et les prix de src/data/site.js.
+import { ui, services, order, money, first, url, freeUrl, phone } from '../data/site.js';
+
+const lang = document.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'fr';
+const c = ui[lang].chat, $ = (i) => document.getElementById(i);
+const btn = $('chat-btn'), box = $('chat'), log = $('chat-log'), input = $('chat-in');
+const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
+
+const topics = [
+  ['hacked', /pirat|hacke|hacked|ransom|rancon|arnaqu|scam|fraud|virus.*(argent|banque|money|bank)/],
+  ['free', /bilan|checkup|check up|gratuit|\bfree\b/],
+  ['travel', /deplacement|travel|kilomet|frais de route/],
+  ['tax', /\btaxe?s?\b|\btps\b|\btvd\b|\bgst\b|\brst\b|\bpst\b/],
+  ['hours', /24 ?\/ ?7|24h|horaire|heures? d ouverture|ouvert|\bhours\b|\bopen\b|week ?end|fin de semaine|samedi|dimanche|saturday|sunday|\bdelai|response time|how fast|combien de temps/],
+  ['hardware', /materiel|hardware|(vend|sell|achet|\bbuy).*(ordinateur|computer|laptop|portable|imprimante|printer|routeur|router|borne)/],
+  ['language', /anglais|francais|english|french|bilingu/],
+  ['area', /brandon|steinbach|selkirk|\bville|region|\barea\b|manitoba|\bou (etes|vous)|where are|adresse|address|located/],
+  ['who', /certifi|qualifi|diplom|qui (etes|fait)|who (are|does)|experience/],
+  ['contact', /contact|numero|phone number|(par|by|votre|your) (tele)?phone\b|appel|\bcall\b|parler|\btalk\b|speak|humain|human|quelqu un|someone|rendez|appointment|courriel vous|email you/],
+];
+const kinds = [
+  ['wf', /wi ?-?fi|internet|\bborne|access point|sans fil|wireless/],
+  ['pj', /serveur|server|infonuag|\bcloud|azure|\baws\b|google cloud|migration|sauvegarde|backup|reseau|network/],
+  ['tr', /formation|former|training|\btrain\b|moodle|\bcours\b|course/],
+  ['ps', /nouvel ordinateur|nouveau (poste|portable|pc)|new (computer|laptop|pc)|(install|config|set ?up|ajout|add).*(poste|ordinateur|computer|laptop|workstation|\bpc\b)|workstation/],
+  ['cs', /securit|conseil|advice|consult|phishing|hamecon|suspicious|suspect|mots? de passe|password/],
+  ['os', /sur place|on ?-?site|a (mon|notre) bureau|visite|visit|ne demarre|won t start|not starting|n allume/],
+  ['rm', /distance|remote|\blent|\bslow|virus|courriel|e-?mail|outlook|imprimante|printer|ordinateur|computer|laptop|\bpc\b|depann|repar|repair|\bfix|bug|marche (plus|pas)|broken|probleme|problem/],
+];
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const add = (e) => { log.append(e); log.scrollTop = log.scrollHeight; };
+const say = (text, who = 'bot') => add(el('p', who, text));
+function choices(list) {
+  log.querySelectorAll('.opts').forEach((o) => o.remove());
+  const d = el('div', 'opts');
+  for (const [label, act] of list) {
+    const b = el(typeof act === 'string' ? 'a' : 'button', '', label);
+    if (typeof act === 'string') { b.href = act; if (act.startsWith('#')) b.addEventListener('click', () => toggle(false)); } else { b.type = 'button'; b.addEventListener('click', () => { say(label, 'me'); act(); if (matchMedia('(min-width:641px)').matches) input.focus(); }); }
+    d.append(b);
+  }
+  add(d);
+}
+const menu = () => choices(c.start.map(([k, l]) => [l, () => answer(k)]));
+const write = (text) => { const m = document.querySelector('#demande [name=message]'); if (text && m && !m.value.includes(text)) m.value = [m.value.trim(), text].filter(Boolean).join('\n'); };
+
+function service(k) {
+  const s = services[k][lang];
+  say(`${s.name} : ${money(first(k), lang)} (${s.unit}). ${s.note}${['os', 'ps', 'wf'].includes(k) ? ' ' + ui[lang].trip : ''}`.replace(' : ', lang === 'fr' ? ' : ' : ': '));
+  choices([[c.add, () => { const d = { k }; document.dispatchEvent(new CustomEvent('mt-ajout', { detail: d })); say(`${c.added} ${d.total}.`); choices([[c.request, '#contact'], [c.more, menu]]); }], [c.see, url(k, lang)], [c.more, menu]]);
+}
+function answer(k) {
+  if (k === 'prices') { say(c.pick); return choices(order.map((x) => [services[x][lang].name, () => service(x)])); }
+  if (k === 'broken') { say(c.broken); return choices(['rm', 'os'].map((x) => [services[x][lang].name, () => service(x)])); }
+  if (k === 'free') { say(c.free); return choices([[ui[lang].free.cta, freeUrl(lang)], [c.more, menu]]); }
+  say(c[k]);
+  if (k === 'contact' || k === 'hacked') return choices([[c.callUs, phone.href], [c.writeUs, '#contact'], [c.more, menu]]);
+  return menu();
+}
+function reply(text) {
+  const p = plain(text);
+  const topic = topics.find(([, r]) => r.test(p)), kind = kinds.find(([, r]) => r.test(p));
+  if (topic) return answer(topic[0]);
+  if (kind) return service(kind[0]);
+  if (/prix|tarif|combien|cout|price|\bcost|how much|\brate|devis|quote|service/.test(p)) return answer('prices');
+  if (/merci|thank/.test(p)) { say(c.thanks); return menu(); }
+  if (/^\W*(bonjour|bonsoir|salut|allo|hello|hi|hey|good (morning|afternoon))\W*$/.test(p)) { say(c.hello); return menu(); }
+  say(c.unknown);
+  const pass = el('a', '', c.pass); pass.href = '#contact';
+  choices([[c.callUs, phone.href], [c.more, menu]]);
+  pass.addEventListener('click', () => { write(text); toggle(false); });
+  log.querySelector('.opts').prepend(pass);
+}
+function toggle(open) {
+  box.hidden = !open; btn.setAttribute('aria-expanded', open); document.body.classList.toggle('chatting', open);
+  if (open) { if (!log.children.length) { say(c.hello); menu(); } if (matchMedia('(min-width:641px)').matches) input.focus(); else $('chat-x').focus(); }
+}
+if (btn) {
+  btn.hidden = false;
+  btn.addEventListener('click', () => toggle(box.hidden));
+  $('chat-x').addEventListener('click', () => { toggle(false); btn.focus(); });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { toggle(false); btn.focus(); } });
+  $('chat-form').addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ''; say(t, 'me'); reply(t); });
+}

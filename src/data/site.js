@@ -147,6 +147,29 @@ export const services = {
 export const ui = {
   fr: {
     title: 'MougaTech Solutions, soutien informatique à Winnipeg', desc: 'Installation, dépannage et sécurité informatique pour les entreprises de Winnipeg, en français et en anglais. Prix affichés, dès 25 $ l’heure.',
+    navFree: 'Bilan gratuit', client: 'Je suis déjà client',
+    free: { slug: 'bilan-gratuit', title: 'Bilan informatique gratuit à Winnipeg', desc: 'Un bilan informatique gratuit de 30 minutes, à distance, pour les entreprises de Winnipeg. Vous gardez une page avec vos trois priorités.',
+      h1: 'Un bilan informatique gratuit de 30 minutes.', intro: 'Nous regardons ensemble l’essentiel, à distance. Vous gardez une page avec vos trois priorités, même si vous n’achetez rien.', cta: 'Demander mon bilan gratuit',
+      band: 'Vous ne savez pas par où commencer ?', bandText: 'Un bilan de 30 minutes, à distance et gratuit. Vous gardez une page avec vos trois priorités.',
+      checkTitle: 'Ce que nous regardons', checks: ['Mots de passe et double vérification', 'Sauvegardes : existent-elles, et peut-on les relire ?', 'Mises à jour de vos ordinateurs', 'Accès encore ouverts d’anciens employés'],
+      getTitle: 'Ce que vous recevez', get: 'Une page en langage simple, avec vos trois priorités et ce que chacune demande. Vous pouvez les régler vous-même, avec nous ou avec quelqu’un d’autre.', rules: 'Un bilan par entreprise, du lundi au vendredi. Sans contrat et sans carte de crédit. Le bilan ne remplace pas un audit de sécurité complet.',
+      message: 'Je voudrais un bilan gratuit de 30 minutes.' },
+    testimonialsTitle: 'Ce que disent nos clients',
+    // Ajoutez ici de vrais témoignages, avec l’accord écrit du client. La section s’affiche dès le premier.
+    // Exemple : { text: '…', name: 'Prénom Nom', company: 'Entreprise' }
+    testimonials: [],
+    chat: { open: 'Poser une question', title: 'Assistant MougaTech', note: 'Assistant automatique. Vos messages restent dans votre navigateur.', close: 'Fermer l’assistant', input: 'Votre question', send: 'Envoyer',
+      hello: 'Bonjour ! Je peux vous donner un prix, expliquer un service ou vous mettre en contact avec nous.', add: 'Ajouter à mon devis', see: 'Voir le service', added: 'C’est ajouté. Votre estimation est de', request: 'Envoyer ma demande', more: 'Autre question', callUs: 'Appeler le 431 990-2431', writeUs: 'Écrire un message', pass: 'Transmettre ma question',
+      start: [['prices', 'Voir les prix'], ['broken', 'Mon ordinateur a un problème'], ['free', 'Bilan gratuit'], ['contact', 'Parler à quelqu’un']],
+      pick: 'Quel service vous intéresse ?', broken: 'Le plus rapide est le dépannage à distance. Si l’ordinateur ne démarre plus, il faut une visite.',
+      travel: 'Le déplacement coûte 10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre devis. À distance, il n’y en a pas.',
+      hours: 'Nous travaillons du lundi au vendredi, de 8 h à 18 h, et nous répondons en 2 heures ouvrables. Nous n’offrons pas de service 24/7.',
+      contact: 'Appelez-nous ou laissez un message. Nous répondons en 2 heures ouvrables, du lundi au vendredi.',
+      hardware: 'Nous ne vendons pas de matériel. Nous installons et configurons celui que vous avez déjà ou que vous achetez ailleurs.',
+      tax: 'Aucune TPS n’est ajoutée pour le moment. Le prix final est écrit dans votre devis.', area: 'Nous servons Winnipeg et le reste du Manitoba. Le dépannage à distance est aussi possible.',
+      language: 'Oui, nous travaillons en français et en anglais : appels, devis et factures.', who: 'Le travail est fait par un technicien certifié : Google IT Support, administration Moodle, et administration système et réseau (LinkedIn).',
+      free: 'Le bilan dure 30 minutes, à distance, et il est gratuit. Vous gardez une page avec vos trois priorités.', hacked: 'Débranchez l’ordinateur du réseau et du Wi-Fi, ne payez rien et n’effacez rien. Appelez-nous. Si c’est en dehors de nos heures et que de l’argent est en jeu, appelez aussi votre banque.',
+      thanks: 'Avec plaisir !', unknown: 'Je n’ai pas la réponse à cette question. Je peux la transmettre à une personne, qui vous répondra en 2 heures ouvrables.' },
     skip: 'Aller au contenu', menu: 'Menu', navServices: 'Services et prix', navSteps: 'Comment ça se passe', navContact: 'Contact', langName: 'English', langShort: 'EN', home: 'MougaTech Solutions, accueil',
     h1: 'Une seule personne à appeler pour votre informatique.', sub: 'Installation, dépannage et sécurité pour les entreprises de Winnipeg, sur place ou à distance, en français et en anglais.',
     ctaPrice: 'Calculer mon prix', ctaCall: 'Appeler le', call: 'Appeler', myPrice: 'Mon prix', reply: 'Réponse en 2 heures ouvrables, du lundi au vendredi, de 8 h à 18 h.',
@@ -167,6 +190,27 @@ export const ui = {
   },
   en: {
     title: 'MougaTech Solutions, IT support in Winnipeg', desc: 'Setup, repair and security for Winnipeg businesses, in English and French. Posted prices, from $25 an hour.',
+    navFree: 'Free checkup', client: 'I’m already a client',
+    free: { slug: 'free-checkup', title: 'Free IT checkup in Winnipeg', desc: 'A free 30-minute remote IT checkup for Winnipeg businesses. You keep a one-page summary with your three priorities.',
+      h1: 'A free 30-minute IT checkup.', intro: 'We go over the essentials together, remotely. You keep one page with your three priorities, even if you buy nothing.', cta: 'Request my free checkup',
+      band: 'Not sure where to start?', bandText: 'A free 30-minute remote checkup. You keep one page with your three priorities.',
+      checkTitle: 'What we look at', checks: ['Passwords and two-step verification', 'Backups: do they exist, and can they be restored?', 'Updates on your computers', 'Access that former employees still have'],
+      getTitle: 'What you get', get: 'One page in plain language, with your three priorities and what each one takes. You can handle them yourself, with us or with someone else.', rules: 'One checkup per business, Monday to Friday. No contract and no credit card. The checkup does not replace a full security audit.',
+      message: 'I would like a free 30-minute checkup.' },
+    testimonialsTitle: 'What our clients say',
+    testimonials: [],
+    chat: { open: 'Ask a question', title: 'MougaTech assistant', note: 'Automated assistant. Your messages stay in your browser.', close: 'Close the assistant', input: 'Your question', send: 'Send',
+      hello: 'Hello! I can give you a price, explain a service or put you in touch with us.', add: 'Add to my quote', see: 'See the service', added: 'Added. Your estimate is', request: 'Send my request', more: 'Another question', callUs: 'Call 431 990-2431', writeUs: 'Write a message', pass: 'Pass on my question',
+      start: [['prices', 'See prices'], ['broken', 'My computer has a problem'], ['free', 'Free checkup'], ['contact', 'Talk to someone']],
+      pick: 'Which service are you interested in?', broken: 'Remote support is the fastest. If the computer won’t start, it needs a visit.',
+      travel: 'Travel is $10 per visit in Winnipeg. Elsewhere in Manitoba, the price is written in your quote. Remote work has no travel fee.',
+      hours: 'We work Monday to Friday, 8 a.m. to 6 p.m., and reply within 2 business hours. We don’t offer 24/7 service.',
+      contact: 'Call us or leave a message. We reply within 2 business hours, Monday to Friday.',
+      hardware: 'We don’t sell hardware. We install and set up what you already have or buy elsewhere.',
+      tax: 'No GST is added for now. The final price is written in your quote.', area: 'We serve Winnipeg and the rest of Manitoba. Remote support is also available.',
+      language: 'Yes, we work in English and French: calls, quotes and invoices.', who: 'The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).',
+      free: 'The checkup takes 30 minutes, remotely, and it’s free. You keep one page with your three priorities.', hacked: 'Disconnect the computer from the network and Wi-Fi, pay nothing and delete nothing. Call us. If it’s outside our hours and money is at stake, call your bank too.',
+      thanks: 'You’re welcome!', unknown: 'I don’t have the answer to that. I can pass it on to a person, who will reply within 2 business hours.' },
     skip: 'Skip to content', menu: 'Menu', navServices: 'Services and prices', navSteps: 'How it works', navContact: 'Contact', langName: 'Français', langShort: 'FR', home: 'MougaTech Solutions, home',
     h1: 'One person to call for all your IT.', sub: 'Setup, repair and security for Winnipeg businesses, on site or remotely, in English and French.',
     ctaPrice: 'Work out my price', ctaCall: 'Call', call: 'Call', myPrice: 'My price', reply: 'A reply within 2 business hours, Monday to Friday, 8 a.m. to 6 p.m.',
@@ -193,3 +237,4 @@ export const money = (n, lang) => {
 };
 export const first = (k) => rates[k] + (k === 'wf' ? rates.wb : 0);
 export const url = (k, lang) => `/${lang}/services/${services[k][lang].slug}/`;
+export const freeUrl = (lang) => `/${lang}/${ui[lang].free.slug}/`;

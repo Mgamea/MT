@@ -2,7 +2,8 @@
 import '@fontsource-variable/outfit';
 import font from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import '../styles/global.css';
-import { ui, phone, email, other } from '../data/site.js';
+import Chat from '../components/Chat.astro';
+import { ui, phone, email, other, freeUrl } from '../data/site.js';
 const { lang, title, desc, alt, ld } = Astro.props;
 const t = ui[lang], o = other[lang];
 const abs = (p) => new URL(p, Astro.site).href;
@@ -31,19 +32,21 @@ const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', 
 <header class="wrap head">
 <a href={`/${lang}/`}><img src="/images/logo.svg" alt={t.home} width="856" height="180"></a>
 <nav class="nav" aria-label={t.menu}>
-<a href={`/${lang}/#prix`}>{t.navServices}</a><a href={`/${lang}/#etapes`}>{t.navSteps}</a><a href={`/${lang}/#contact`}>{t.navContact}</a>
+<a href={`/${lang}/#prix`}>{t.navServices}</a><a href={freeUrl(lang)}>{t.navFree}</a><a href={`/${lang}/#etapes`}>{t.navSteps}</a><a href={`/${lang}/#contact`}>{t.navContact}</a>
 <a href={alt} lang={o} hreflang={o}>{t.langName}</a><a class="tel" href={phone.href}>{phone.label}</a>
 </nav>
 <div class="small"><a href={alt} lang={o} hreflang={o} aria-label={t.langName}>{t.langShort}</a>
 <details><summary aria-label={t.menu}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></summary>
-<div><a href={`/${lang}/#prix`}>{t.navServices}</a><a href={`/${lang}/#etapes`}>{t.navSteps}</a><a href={`/${lang}/#contact`}>{t.navContact}</a><a href={phone.href}>{phone.label}</a></div></details></div>
+<div><a href={`/${lang}/#prix`}>{t.navServices}</a><a href={freeUrl(lang)}>{t.navFree}</a><a href={`/${lang}/#etapes`}>{t.navSteps}</a><a href={`/${lang}/#contact`}>{t.navContact}</a><a href={phone.href}>{phone.label}</a></div></details></div>
 </header>
 <main id="contenu"><slot /></main>
 <slot name="contact" />
+<Chat lang={lang} />
 <div class="bar"><a href={phone.href}>{t.call}</a><a href={`/${lang}/#prix`}>{t.myPrice}<span data-bar></span></a></div>
 <script>
 document.querySelector('.small details')?.addEventListener('click', (e) => { if (e.target.closest('div a')) e.currentTarget.open = false; });
 import '../scripts/estimate.js';
+import '../scripts/chat.js';
 </script>
 </body>
 </html>

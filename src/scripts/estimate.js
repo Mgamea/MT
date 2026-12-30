@@ -40,6 +40,8 @@ document.addEventListener('click', (e) => {
   if (b) { const k = b.dataset.k; kept = true; q[k] = Math.min(200, Math.max(page === k ? stepOf(k) : 0, (q[k] || 0) + b.dataset.d * stepOf(k))); draw(); }
   if (add && !q[add.dataset.besoin]) { q[add.dataset.besoin] = 1; draw(); }
 });
+// L’assistant ajoute un service par cet évènement et reçoit le nouveau total.
+document.addEventListener('mt-ajout', (e) => { const k = e.detail.k; if (k === page) kept = true; if (!q[k]) q[k] = 1; draw(); e.detail.total = money(total(), lang); });
 draw();
 
 // Les tarifs changés dans la gestion privée remplacent ceux du site, quand elle est installée.
@@ -51,6 +53,8 @@ form?.addEventListener('submit', async (e) => {
   const say = (m) => { box.textContent = m; box.hidden = false; };
   if (!v.name.trim() || !/^\S+@\S+\.\S+$/.test(v.email)) { say(T.fields); (v.name.trim() ? form.elements.email : form.elements.name).focus(); return; }
   if (!lines().length && !v.message.trim()) { say(T.empty); form.elements.message.focus(); return; }
+  if (v.client) v.message = [`(${T.client})`, v.message].join('\n').trim();
+  delete v.client;
   const label = b.textContent; b.disabled = true; b.textContent = T.sending;
   let done = '';
   try {
