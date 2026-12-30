@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Contact from '../../../components/Contact.astro';
+import Step from '../../../components/Step.astro';
+import { ui, services, order, money, first, url, other, rates } from '../../../data/site.js';
+export const getStaticPaths = () => ['fr', 'en'].flatMap((lang) => order.map((k) => ({ params: { lang, slug: services[k][lang].slug }, props: { k } })));
+const { lang } = Astro.params, { k } = Astro.props, t = ui[lang], s = services[k][lang];
+const site = ['os', 'ps', 'wf'].includes(k);
+const ld = { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.desc, areaServed: 'Winnipeg', provider: { '@id': new URL('/#org', Astro.site).href }, offers: { '@type': 'Offer', price: first(k), priceCurrency: 'CAD' } };
+---
+<Base lang={lang} title={`${s.title} | MougaTech Solutions`} desc={s.desc} alt={url(k, other[lang])} ld={ld}>
+<section class="hero"><div class="wrap"><div class="txt"><h1>{s.h1}</h1><p class="lead">{s.intro}</p></div>
+<div class="card calc" data-page={k}><div class="q"><h2>{s.count}</h2><Step k={k} t={t} name={s.name} n={1} /></div><output class="t" aria-live="polite">{money(first(k), lang)}</output><p>{s.note}{site && ' ' + t.trip}</p><a class="btn" href="#contact">{t.ask}</a></div></div></section>
+<section class="sec wrap two"><div><h2>{t.incTitle}</h2><ul class="inc">{s.included.map((x) => <li>{x}</li>)}</ul></div><div><h2>{t.whenTitle}</h2><p style="margin-top:26px;font-size:20px">{s.when}</p><p class="soft" style="margin-top:18px;font-size:20px">{t.doubt}</p></div></section>
+<section class="mist sec" style="padding-block:clamp(48px,5vw,72px)"><div class="wrap"><h2 class="h32">{t.relTitle}</h2><div class="rel">{services[k].related.map((r) => <a href={url(r, lang)}><span>{services[r][lang].name}</span><span>{money(first(r), lang)}</span></a>)}</div><p style="margin-top:22px"><a href={`/${lang}/#prix`}>{t.allServices}</a></p></div></section>
+<Contact lang={lang} slot="contact" />
+</Base>

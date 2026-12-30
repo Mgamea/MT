@@ -1,0 +1,11 @@
+---
+import { ui } from '../data/site.js';
+const { lang } = Astro.props; const c = ui[lang].chat;
+---
+<button class="chat-btn" id="chat-btn" aria-expanded="false" aria-controls="chat" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4.5 3.5V16H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>{c.open}</span></button>
+<section class="chat" id="chat" role="dialog" aria-label={c.title} hidden>
+<div class="chat-head"><h2>{c.title}</h2><button type="button" id="chat-x" aria-label={c.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
+<div class="chat-log" id="chat-log" role="log" aria-live="polite" tabindex="0" aria-label={c.title}></div>
+<form id="chat-form"><input id="chat-in" aria-label={c.input} placeholder={c.input} autocomplete="off" maxlength="300"><button class="btn">{c.send}</button></form>
+<p class="chat-note">{c.note}</p>
+</section>

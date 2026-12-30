@@ -3,3 +3,7 @@ mougatech/api.php
 mougatech/config.php
 mougatech/gestion/
 *.sqlite*
+
+node_modules/
+dist/
+.astro/
