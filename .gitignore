@@ -7,3 +7,6 @@ mougatech/gestion/
 node_modules/
 dist/
 .astro/
+
+# Photos copiées par scripts/photos.mjs
+public/photos/

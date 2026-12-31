@@ -3,11 +3,14 @@ import '@fontsource-variable/outfit';
 import font from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Chat from '../components/Chat.astro';
-import { ui, phone, email, other, freeUrl } from '../data/site.js';
+import { ui, phone, email, other, freeUrl, aboutUrl, servicesUrl, stepsUrl, contactUrl } from '../data/site.js';
 const { lang, title, desc, alt, ld } = Astro.props;
 const t = ui[lang], o = other[lang];
+const here = Astro.url.pathname;
+const links = [[servicesUrl(lang), t.navServices], [stepsUrl(lang), t.navSteps], [freeUrl(lang), t.navFree], [aboutUrl(lang), t.navAbout]];
+const cur = (u) => (here === u ? 'page' : undefined);
 const abs = (p) => new URL(p, Astro.site).href;
-const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': abs('/#org'), name: 'MougaTech Solutions', url: abs(`/${lang}/`), logo: abs('/images/logo.svg'), image: abs('/images/partage.png'), telephone: '+1-431-990-2431', email, areaServed: ['Winnipeg', 'Manitoba'], address: { '@type': 'PostalAddress', addressLocality: 'Winnipeg', addressRegion: 'MB', addressCountry: 'CA' }, openingHours: 'Mo-Fr 08:00-18:00', availableLanguage: ['fr', 'en'] };
+const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': abs('/#org'), name: 'MougaTech Solutions', url: abs(`/${lang}/`), logo: abs('/images/logo.svg'), image: abs('/images/partage.png'), ...(phone && { telephone: phone.href.slice(4) }), email, areaServed: ['Winnipeg', 'Manitoba'], address: { '@type': 'PostalAddress', addressLocality: 'Winnipeg', addressRegion: 'MB', addressCountry: 'CA' }, openingHours: 'Mo-Fr 08:00-18:00', availableLanguage: ['fr', 'en'] };
 ---
 <!doctype html>
 <html lang={`${lang}-CA`}>
@@ -23,26 +26,29 @@ const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', 
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#1F5FD0">
+<meta name="theme-color" content="#33383F">
 <meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:url" content={abs(Astro.url.pathname)}><meta property="og:image" content={abs('/images/partage.png')}><meta property="og:locale" content={`${lang}_CA`}>
 <script type="application/ld+json" set:html={JSON.stringify(ld ? [org, ld] : org)} />
 </head>
 <body>
 <a class="skip" href="#contenu">{t.skip}</a>
 <header class="wrap head">
-<a href={`/${lang}/`}><img src="/images/logo.svg" alt={t.home} width="856" height="180"></a>
+<a href={`/${lang}/`}><img src="/images/logo-fond-sombre.svg" alt={t.home} width="856" height="180"></a>
 <nav class="nav" aria-label={t.menu}>
-<a href={`/${lang}/#prix`}>{t.navServices}</a><a href={freeUrl(lang)}>{t.navFree}</a><a href={`/${lang}/#etapes`}>{t.navSteps}</a><a href={`/${lang}/#contact`}>{t.navContact}</a>
-<a href={alt} lang={o} hreflang={o}>{t.langName}</a><a class="tel" href={phone.href}>{phone.label}</a>
+{links.map(([u, n]) => <a href={u} aria-current={cur(u)}>{n}</a>)}{phone && <a href={contactUrl(lang)}>{t.navContact}</a>}
+<a href={alt} lang={o} hreflang={o}>{t.langName}</a><a class="tel" href={phone?.href ?? contactUrl(lang)}>{phone?.label ?? t.write}</a>
 </nav>
 <div class="small"><a href={alt} lang={o} hreflang={o} aria-label={t.langName}>{t.langShort}</a>
 <details><summary aria-label={t.menu}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></summary>
-<div><a href={`/${lang}/#prix`}>{t.navServices}</a><a href={freeUrl(lang)}>{t.navFree}</a><a href={`/${lang}/#etapes`}>{t.navSteps}</a><a href={`/${lang}/#contact`}>{t.navContact}</a><a href={phone.href}>{phone.label}</a></div></details></div>
+<div>{links.map(([u, n]) => <a href={u} aria-current={cur(u)}>{n}</a>)}<a href={contactUrl(lang)}>{t.pages.contact.title}</a>{phone && <a href={phone.href}>{phone.label}</a>}</div></details></div>
 </header>
 <main id="contenu"><slot /></main>
-<slot name="contact" />
+<footer class="dark footer"><div class="wrap"><div><img src="/images/logo-fond-sombre.svg" alt="MougaTech Solutions" width="856" height="180" loading="lazy"><p>{t.pages.tagline}</p></div>
+<nav aria-label={t.home}>{[...links, [contactUrl(lang), t.pages.contact.title]].map(([u, n]) => <a href={u}>{n}</a>)}</nav>
+<div>{phone && <a href={phone.href}>{phone.label}</a>}<a href={`mailto:${email}`}>{email}</a><p>{t.hours}<br>{t.place}</p></div>
+<p class="end"><span>{t.slogan}</span><span>© 2026 MougaTech Solutions</span></p></div></footer>
 <Chat lang={lang} />
-<div class="bar"><a href={phone.href}>{t.call}</a><a href={`/${lang}/#prix`}>{t.myPrice}<span data-bar></span></a></div>
+<div class="bar"><a href={phone?.href ?? contactUrl(lang)}>{phone ? t.call : t.write}</a><a href={servicesUrl(lang)}>{t.myPrice}<span data-bar></span></a></div>
 <script>
 document.querySelector('.small details')?.addEventListener('click', (e) => { if (e.target.closest('div a')) e.currentTarget.open = false; });
 import '../scripts/estimate.js';

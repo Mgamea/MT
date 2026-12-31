@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { ui, other, aboutUrl, contactUrl } from '../../data/site.js';
+export const getStaticPaths = () => ['fr', 'en'].map((lang) => ({ params: { lang, apropos: ui[lang].about.slug } }));
+const { lang } = Astro.params, t = ui[lang], a = t.about;
+---
+<Base lang={lang} title={`${a.title} | MougaTech Solutions`} desc={a.desc} alt={aboutUrl(other[lang])}>
+<section class="hero home"><Photo k="winnipeg" first /><div class="wrap"><div class="txt"><h1>{a.h1}</h1><p class="lead">{a.lead}</p><div class="acts"><a class="btn" href={contactUrl(lang)}>{a.cta}</a></div></div></div></section>
+<section class="sec mist"><div class="wrap story"><h2>{a.storyTitle}</h2><div>{a.story.map((p) => <p>{p}</p>)}</div></div></section>
+<section class="sec wrap"><h2>{a.promTitle}</h2><dl class="prom">{a.prom.map(([x, y]) => <div><dt>{x}</dt><dd>{y}</dd></div>)}</dl></section>
+<section class="sec wrap two" style="padding-top:0"><div><h2 class="h32">{a.notTitle}</h2><ul class="inc">{a.not.map((x) => <li>{x}</li>)}</ul></div><div><h2 class="h32">{a.certTitle}</h2><ul class="inc">{a.certs.map((x) => <li>{x}</li>)}</ul></div></section>
+</Base>

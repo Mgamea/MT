@@ -1,0 +1,5 @@
+---
+import { photos } from '../data/photos.js';
+const { k, sizes = '100vw', first = false } = Astro.props;
+---
+<img class="ph" src={`/photos/${k}-1920.webp`} srcset={`/photos/${k}-800.webp 800w, /photos/${k}-1920.webp 1920w`} sizes={sizes} alt="" loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} style={`object-position:${photos[k][2]}`} />
