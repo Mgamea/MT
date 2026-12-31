@@ -179,6 +179,9 @@ export const ui = {
       language: 'Oui, nous travaillons en français et en anglais : échanges, devis et factures.', who: 'Le travail est fait par un technicien certifié : Google IT Support, administration Moodle, et administration système et réseau (LinkedIn).',
       free: 'Le bilan dure 30 minutes, à distance, et il est gratuit. Vous gardez une page avec vos trois priorités.', hacked: 'Débranchez l’ordinateur du réseau et du Wi-Fi, ne payez rien et n’effacez rien. Écrivez-nous depuis un autre appareil. Si c’est en dehors de nos heures et que de l’argent est en jeu, appelez aussi votre banque.',
       thanks: 'Avec plaisir !', unknown: 'Je n’ai pas la réponse à cette question. Je peux la transmettre à une personne, qui vous répondra en 2 heures ouvrables.' },
+    pages: { services: { title: 'Services et prix', desc: 'Dépannage, postes, Wi-Fi, serveurs, sécurité et formation à Winnipeg. Prix affichés et total calculé en direct.' },
+      steps: { slug: 'comment-ca-se-passe', title: 'Comment ça se passe', desc: 'De votre premier message au travail terminé : trois étapes, un devis écrit et les réponses aux questions fréquentes.', lead: 'Trois étapes, et vous connaissez le prix avant le début du travail.' },
+      contact: { title: 'Nous écrire', desc: 'Demandez un devis ou posez une question à MougaTech Solutions, à Winnipeg. Réponse en 2 heures ouvrables.', lead: 'Quelques mots suffisent. Vous recevez une réponse en 2 heures ouvrables.', edit: 'Modifier mon estimation', estTitle: 'Votre estimation' }, tagline: 'Soutien informatique à Winnipeg, en français et en anglais.', seeAll: 'Voir tous les services et prix' },
     skip: 'Aller au contenu', menu: 'Menu', navServices: 'Services et prix', navSteps: 'Comment ça se passe', navContact: 'Contact', langName: 'English', langShort: 'EN', home: 'MougaTech Solutions, accueil',
     h1: 'Une seule personne pour tous vos besoins informatiques', sub: 'Installation, dépannage et sécurité pour les entreprises de Winnipeg, sur place ou à distance, en français et en anglais.',
     ctaPrice: 'Calculer mon prix', ctaCall: 'Appeler le', call: 'Appeler', write: 'Nous écrire', myPrice: 'Mon prix', reply: 'Réponse en 2 heures ouvrables, du lundi au vendredi, de 8 h à 18 h.',
@@ -228,6 +231,9 @@ export const ui = {
       language: 'Yes, we work in English and French: calls, quotes and invoices.', who: 'The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).',
       free: 'The checkup takes 30 minutes, remotely, and it’s free. You keep one page with your three priorities.', hacked: 'Disconnect the computer from the network and Wi-Fi, pay nothing and delete nothing. Write to us from another device. If it’s outside our hours and money is at stake, call your bank too.',
       thanks: 'You’re welcome!', unknown: 'I don’t have the answer to that. I can pass it on to a person, who will reply within 2 business hours.' },
+    pages: { services: { title: 'Services and prices', desc: 'Repair, workstations, Wi-Fi, servers, security and training in Winnipeg. Posted prices and a live total.' },
+      steps: { slug: 'how-it-works', title: 'How it works', desc: 'From your first message to finished work: three steps, a written quote and answers to common questions.', lead: 'Three steps, and you know the price before the work starts.' },
+      contact: { title: 'Write to us', desc: 'Ask MougaTech Solutions in Winnipeg for a quote or send a question. Reply within 2 business hours.', lead: 'A few words are enough. You get a reply within 2 business hours.', edit: 'Change my estimate', estTitle: 'Your estimate' }, tagline: 'IT support in Winnipeg, in English and French.', seeAll: 'See all services and prices' },
     skip: 'Skip to content', menu: 'Menu', navServices: 'Services and prices', navSteps: 'How it works', navContact: 'Contact', langName: 'Français', langShort: 'FR', home: 'MougaTech Solutions, home',
     h1: 'One person for all your IT needs', sub: 'Setup, repair and security for Winnipeg businesses, on site or remotely, in English and French.',
     ctaPrice: 'Work out my price', ctaCall: 'Call', call: 'Call', write: 'Write to us', myPrice: 'My price', reply: 'A reply within 2 business hours, Monday to Friday, 8 a.m. to 6 p.m.',
@@ -256,3 +262,6 @@ export const first = (k) => rates[k] + (k === 'wf' ? rates.wb : 0);
 export const url = (k, lang) => `/${lang}/services/${services[k][lang].slug}/`;
 export const freeUrl = (lang) => `/${lang}/${ui[lang].free.slug}/`;
 export const aboutUrl = (lang) => `/${lang}/${ui[lang].about.slug}/`;
+export const servicesUrl = (lang) => `/${lang}/services/`;
+export const stepsUrl = (lang) => `/${lang}/${ui[lang].pages.steps.slug}/`;
+export const contactUrl = (lang) => `/${lang}/contact/`;

@@ -1,5 +1,5 @@
 // Assistant automatique : il répond seulement avec les textes et les prix de src/data/site.js.
-import { ui, services, order, money, first, url, freeUrl, phone } from '../data/site.js';
+import { ui, services, order, money, first, url, freeUrl, contactUrl, phone } from '../data/site.js';
 
 const lang = document.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'fr';
 const c = ui[lang].chat, $ = (i) => document.getElementById(i);
@@ -36,25 +36,25 @@ function choices(list) {
   const d = el('div', 'opts');
   for (const [label, act] of list) {
     const b = el(typeof act === 'string' ? 'a' : 'button', '', label);
-    if (typeof act === 'string') { b.href = act; if (act.startsWith('#')) b.addEventListener('click', () => toggle(false)); } else { b.type = 'button'; b.addEventListener('click', () => { say(label, 'me'); act(); if (matchMedia('(min-width:641px)').matches) input.focus(); }); }
+    if (typeof act === 'string') { b.href = act; } else { b.type = 'button'; b.addEventListener('click', () => { say(label, 'me'); act(); if (matchMedia('(min-width:641px)').matches) input.focus(); }); }
     d.append(b);
   }
   add(d);
 }
 const menu = () => choices(c.start.map(([k, l]) => [l, () => answer(k)]));
-const write = (text) => { const m = document.querySelector('#demande [name=message]'); if (text && m && !m.value.includes(text)) m.value = [m.value.trim(), text].filter(Boolean).join('\n'); };
+const write = (text) => { const m = document.querySelector('#demande [name=message]'); if (m) { if (!m.value.includes(text)) m.value = [m.value.trim(), text].filter(Boolean).join('\n'); } else try { sessionStorage.setItem('mt-message', text); } catch {} return !!m; };
 
 function service(k) {
   const s = services[k][lang];
   say(`${s.name} : ${money(first(k), lang)} (${s.unit}). ${s.note}${['os', 'ps', 'wf'].includes(k) ? ' ' + ui[lang].trip : ''}`.replace(' : ', lang === 'fr' ? ' : ' : ': '));
-  choices([[c.add, () => { const d = { k }; document.dispatchEvent(new CustomEvent('mt-ajout', { detail: d })); say(`${c.added} ${d.total}.`); choices([[c.request, '#contact'], [c.more, menu]]); }], [c.see, url(k, lang)], [c.more, menu]]);
+  choices([[c.add, () => { const d = { k }; document.dispatchEvent(new CustomEvent('mt-ajout', { detail: d })); say(`${c.added} ${d.total}.`); choices([[c.request, contactUrl(lang)], [c.more, menu]]); }], [c.see, url(k, lang)], [c.more, menu]]);
 }
 function answer(k) {
   if (k === 'prices') { say(c.pick); return choices(order.map((x) => [services[x][lang].name, () => service(x)])); }
   if (k === 'broken') { say(c.broken); return choices(['rm', 'os'].map((x) => [services[x][lang].name, () => service(x)])); }
   if (k === 'free') { say(c.free); return choices([[ui[lang].free.cta, freeUrl(lang)], [c.more, menu]]); }
   say(c[k]);
-  if (k === 'contact' || k === 'hacked') return choices([...(phone ? [[`${c.callUs} ${phone.label}`, phone.href]] : []), [c.writeUs, '#contact'], [c.more, menu]]);
+  if (k === 'contact' || k === 'hacked') return choices([...(phone ? [[`${c.callUs} ${phone.label}`, phone.href]] : []), [c.writeUs, contactUrl(lang)], [c.more, menu]]);
   return menu();
 }
 function reply(text) {
@@ -66,9 +66,9 @@ function reply(text) {
   if (/merci|thank/.test(p)) { say(c.thanks); return menu(); }
   if (/^\W*(bonjour|bonsoir|salut|allo|hello|hi|hey|good (morning|afternoon))\W*$/.test(p)) { say(c.hello); return menu(); }
   say(c.unknown);
-  const pass = el('a', '', c.pass); pass.href = '#contact';
+  const pass = el('a', '', c.pass); pass.href = contactUrl(lang);
   choices([...(phone ? [[`${c.callUs} ${phone.label}`, phone.href]] : []), [c.more, menu]]);
-  pass.addEventListener('click', () => { write(text); toggle(false); });
+  pass.addEventListener('click', (e) => { if (write(text)) { e.preventDefault(); toggle(false); document.querySelector('#demande [name=message]').focus(); } });
   log.querySelector('.opts').prepend(pass);
 }
 // Avec la clé installée dans Netlify, l’IA répond. Sinon, ou en cas de panne, les réponses préparées prennent le relais.
@@ -84,7 +84,7 @@ async function ask(text) {
   wait.remove(); input.disabled = false; input.focus();
   if (!out) { talk.pop(); return reply(text); }
   talk.push({ role: 'assistant', content: out }); say(out);
-  choices([[c.start[0][1], () => answer('prices')], [ui[lang].free.cta, freeUrl(lang)], [c.writeUs, '#contact']]);
+  choices([[c.start[0][1], () => answer('prices')], [ui[lang].free.cta, freeUrl(lang)], [c.writeUs, contactUrl(lang)]]);
 }
 function toggle(open) {
   if (open) check();

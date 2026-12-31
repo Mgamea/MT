@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui, money, other, stepsUrl } from '../../data/site.js';
+export const getStaticPaths = () => ['fr', 'en'].map((lang) => ({ params: { lang, etapes: ui[lang].pages.steps.slug } }));
+const { lang } = Astro.params, t = ui[lang], p = t.pages.steps;
+const sum = t.quoteLines.reduce((s, l) => s + l[1], 0);
+---
+<Base lang={lang} title={`${p.title} | MougaTech Solutions`} desc={p.desc} alt={stepsUrl(other[lang])}>
+<section class="wrap page"><h1>{p.title}</h1><p class="soft" style="margin-top:14px;font-size:20px">{p.lead}</p><ol class="steps">{t.steps.map(([a, b]) => <li><h2>{a}</h2><p class="soft">{b}</p></li>)}</ol></section>
+<section class="sec mist"><div class="wrap two"><div><h2 class="h32">{t.quoteTitle}</h2><div class="paper"><div><div class="top"><img src="/images/logo.svg" alt="MougaTech Solutions" width="856" height="180" loading="lazy"><b>{t.quoteName}</b></div>{t.quoteLines.map(([a, b]) => <div class="ln"><span>{a}</span><span>{money(b, lang)}</span></div>)}<div class="ln tot"><span>{t.total}</span><span>{money(sum, lang)}</span></div></div></div><p class="soft" style="margin-top:22px">{t.certs}</p></div>
+<div><h2 class="h32" style="margin-bottom:20px">{t.faqTitle}</h2>{t.faq.map(([a, b], i) => <details class="faq" open={i === 0}><summary>{a}</summary><p>{b}</p></details>)}</div></div></section>
+</Base>

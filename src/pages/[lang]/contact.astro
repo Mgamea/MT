@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui, phone, email, other, contactUrl, servicesUrl } from '../../data/site.js';
+export const getStaticPaths = () => ['fr', 'en'].map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params, t = ui[lang], p = t.pages.contact;
+---
+<Base lang={lang} title={`${p.title} | MougaTech Solutions`} desc={p.desc} alt={contactUrl(other[lang])}>
+<section class="wrap two contact"><div><h1>{t.contactTitle}</h1><p class="lead">{p.lead}</p>{phone && <a class="big" href={phone.href}>{phone.label}</a>}<p class="m"><a href={`mailto:${email}`}>{email}</a></p><p class="soft">{t.hours}<br>{t.place}</p>
+<aside class="est" id="jointe" hidden><h2>{p.estTitle}</h2><ul id="lignes"></ul><div class="sum">{t.total}<output data-total></output></div><p><a href={servicesUrl(lang)}>{p.edit}</a></p></aside></div>
+<form id="demande" novalidate data-t={JSON.stringify({ ...t.js, client: t.client, free: t.free.message })}>
+<label>{t.name}<input name="name" autocomplete="name" maxlength="100" required></label>
+<div class="pair"><label>{t.mail}<input name="email" type="email" autocomplete="email" maxlength="160" required></label><label>{t.tel}<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label></div>
+<label>{t.need}<textarea name="message" rows="4" maxlength="1900"></textarea></label>
+<label class="check"><input type="checkbox" name="client" value="1"> {t.client}</label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn">{t.send}</button>
+<p class="msg" role="status" hidden></p>
+<p>{t.privacy}</p>
+</form>
+</section>
+</Base>

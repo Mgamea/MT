@@ -27,7 +27,7 @@ function draw() {
   const list = $('#lignes');
   if (list) {
     list.replaceChildren(...l.map(([a, b]) => { const li = document.createElement('li'); for (const x of [a, money(b, lang)]) { const s = document.createElement('span'); s.textContent = x; li.append(s); } return li; }));
-    $('#vide').hidden = !!l.length;
+    if ($('#vide')) $('#vide').hidden = !!l.length;
   }
   if (page) $('.calc .t').textContent = money(amount(page, q[page] || 0), lang);
   if ($('#jointe')) $('#jointe').hidden = !l.length;
@@ -36,13 +36,19 @@ function draw() {
 if (page && !q[page]) q[page] = 1;
 document.addEventListener('click', (e) => {
   if (e.target.closest('.calc .btn')) { kept = true; draw(); }
-  const b = e.target.closest('[data-d]'), add = e.target.closest('[data-besoin]');
+  const b = e.target.closest('[data-d]');
   if (b) { const k = b.dataset.k; kept = true; q[k] = Math.min(200, Math.max(page === k ? stepOf(k) : 0, (q[k] || 0) + b.dataset.d * stepOf(k))); draw(); }
-  if (add && !q[add.dataset.besoin]) { q[add.dataset.besoin] = 1; draw(); }
 });
 // L’assistant ajoute un service par cet évènement et reçoit le nouveau total.
 document.addEventListener('mt-ajout', (e) => { const k = e.detail.k; if (k === page) kept = true; if (!q[k]) q[k] = 1; draw(); e.detail.total = money(total(), lang); });
 draw();
+// Message préparé ailleurs (assistant ou bilan gratuit), à relire avant l’envoi.
+if (form) {
+  const m = form.elements.message; let t = '';
+  try { t = sessionStorage.getItem('mt-message') || ''; sessionStorage.removeItem('mt-message'); } catch {}
+  if (!t && new URLSearchParams(location.search).get('sujet') === 'bilan') t = T.free;
+  if (t && !m.value) m.value = t;
+}
 
 // Les tarifs changés dans la gestion privée remplacent ceux du site, quand elle est installée.
 fetch('/mougatech/api.php?a=public').then((r) => (r.ok && /json/.test(r.headers.get('content-type')) ? r.json() : null)).then((j) => { if (j?.rates) { Object.assign(rates, j.rates); draw(); } }).catch(() => {});
