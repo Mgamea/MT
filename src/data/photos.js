@@ -1,7 +1,7 @@
 // Photos libres (licence Unsplash, usage commercial permis). [adresse, page unsplash.com/photos/…, point à garder visible]
 // Pour mettre une photo à vous : déposez-la dans public/images/ et changez le nom ici.
 export const photos = {
-  accueil: ['1544197150-b99a580bb7a8', '40XgDxBfYXM', '55% 55%'],
+  accueil: ['1691435828932-911a7801adfb', 'dyUp7WPu5q4', '78% 50%'],
   winnipeg: ['1579454577332-6c8a8f99a23c', 'sM0q8DxTkWQ', '60% 30%'],
   bilan: ['1663932210347-164a05ed0ccd', '_MauPmUJJ08', '50% 35%'],
   rm: ['1537141764123-3e635688d381', 'YucomIwAKXQ', '50% 50%'],
