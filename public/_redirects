@@ -1,3 +1,5 @@
+/fr/bilan-gratuit/*        /fr/diagnostic-gratuit/     301
+/fr/comment-ca-se-passe/*  /fr/comment-ca-fonctionne/  301
 /contact       /en/contact/  301
 /contact.html  /en/contact/  301
 /              /fr/          302  Language=fr

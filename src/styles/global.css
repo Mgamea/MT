@@ -33,7 +33,7 @@ a{color:#C3D8FF}img{display:block}[hidden]{display:none!important}
 .step{display:flex;align-items:center;border:1px solid #8D96A1;border-radius:6px;flex:none}.step button{width:46px;height:46px;border:0;background:none;color:var(--blue);font-family:inherit;font-weight:500;font-size:26px;line-height:1;cursor:pointer}.step output{width:40px;text-align:center;font-weight:600;font-size:19px}
 .est{flex:1 1 320px;min-width:0;position:sticky;top:24px;background:var(--card);border-top:4px solid var(--orange);color:#fff;border-radius:10px;padding:28px}
 .est h2{font-size:22px;line-height:1.2}.est p{color:var(--ice);margin-top:14px;font-size:16px;line-height:1.4}.est ul{list-style:none;padding:0;margin-top:14px}.est li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:17px;color:var(--ice)}.est li span:last-child{color:#fff;flex:none}
-.sum{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;color:var(--ice);font-size:17px}.sum output{display:block;font-size:46px;line-height:1.1;font-weight:600;color:#fff}.est .btn{display:block;margin-top:20px}
+.sum{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;color:var(--ice);font-size:17px}.sum output{display:block;font-size:30px;line-height:1.1;font-weight:600;color:#fff}.est .btn{display:block;margin-top:20px}
 .steps{list-style:none;padding:0;margin-top:40px;display:flex;flex-wrap:wrap;gap:36px 48px}.steps li{flex:1 1 260px;border-top:4px solid var(--orange);padding-top:18px}.steps li:last-child{border-color:var(--orange)}.steps h2{font-size:24px;line-height:1.2}.steps p{margin-top:10px}
 .h32{font-size:32px;line-height:1.12}
 .paper{margin-top:24px}.paper>div{--line:#C5D1DF;background:#fff;color:var(--navy);border-radius:4px;padding:clamp(18px,3vw,32px);font-size:17px}.paper .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px}.paper img{width:150px;height:auto}.paper .top b{font-size:20px;font-weight:600;line-height:1.2}
@@ -99,3 +99,7 @@ select{width:100%;font:inherit;font-weight:400;color:var(--text);border:1px soli
 .footer .end a{color:var(--ice);margin-right:18px;display:inline-block;padding:4px 0}
 @media (max-width:760px){.strong{grid-template-columns:1fr}}
 .contact .soft+.soft{margin-top:16px}.strong{padding-bottom:20px}
+/* Tarifs discrets */
+.pq{flex:0 1 330px}.pq p{color:var(--soft);font-size:17px}.plus{flex:none;border:0;background:none;color:#C3D8FF;font:inherit;font-size:17px;text-decoration:underline;text-underline-offset:3px;padding:12px 0;cursor:pointer}.plus:hover{color:#fff}
+.est{border-top:0}.est.calm .btn{display:inline-block}.est .btn.line{border-color:#fff;color:#fff}.est .btn.line:hover{background:#fff;color:var(--navy)}
+.calcbar{border-top:0}.calc{justify-content:space-between}.calc p b{font-weight:500;font-size:20px;color:var(--text)}.needs small{font-size:16px}
