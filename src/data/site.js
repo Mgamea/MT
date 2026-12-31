@@ -147,6 +147,14 @@ export const services = {
 export const ui = {
   fr: {
     title: 'MougaTech Solutions, soutien informatique à Winnipeg', desc: 'Installation, dépannage et sécurité informatique pour les entreprises de Winnipeg, en français et en anglais. Prix affichés, dès 25 $ l’heure.',
+    navAbout: 'Qui sommes-nous',
+    about: { slug: 'qui-sommes-nous', title: 'Qui sommes-nous', desc: 'MougaTech Solutions est une jeune entreprise de Winnipeg : un technicien certifié, bilingue, des prix affichés et une seule personne à appeler.',
+      h1: 'Qui sommes-nous', lead: 'Une jeune entreprise de Winnipeg, menée par un technicien certifié. Vous appelez, c’est lui qui répond et c’est lui qui fait le travail.',
+      storyTitle: 'Pourquoi MougaTech', story: ['Une petite entreprise a les mêmes problèmes informatiques qu’une grande, mais pas de service informatique pour les régler. Souvent, elle ne sait ni qui appeler, ni combien ça va coûter.', 'Notre fondateur a installé des postes de travail et des serveurs, soutenu des utilisateurs au quotidien et rédigé des guides pour eux. Il a créé MougaTech pour offrir ce soutien aux entreprises de Winnipeg, en français et en anglais, avec des prix que l’on voit avant d’appeler.'],
+      promTitle: 'Nos cinq engagements', prom: [['Le prix avant le travail', 'Vous recevez un devis écrit. Rien ne commence sans votre accord.'], ['Une réponse en 2 heures ouvrables', 'Du lundi au vendredi, de 8 h à 18 h.'], ['Des mots simples', 'Nous expliquons le problème sans jargon, en français ou en anglais.'], ['Vos accès restent à vous', 'Vos mots de passe et la configuration de votre réseau vous sont remis par écrit.'], ['Des conseils sans vente cachée', 'Nous ne vendons pas de matériel. Nous n’avons rien à gagner sur ce que vous achetez.']],
+      notTitle: 'Ce que nous ne faisons pas', not: ['Pas de service 24/7. Le soir et la fin de semaine, votre message est lu le jour ouvrable suivant.', 'Pas de vente d’ordinateurs ni de licences.', 'Pas de contrat obligatoire pour un dépannage.'],
+      certTitle: 'Certificats', certs: ['Google IT Support', 'Administration Moodle', 'Administration système et réseau (LinkedIn)'],
+      cta: 'Parler de votre besoin', teaser: 'Vous parlez à la personne qui fait le travail.', teaserText: 'MougaTech est une jeune entreprise de Winnipeg, menée par un technicien certifié. Pas de menu téléphonique, pas de transfert : une personne qui connaît votre bureau.', teaserLink: 'Découvrir qui nous sommes' },
     navFree: 'Bilan gratuit', client: 'Je suis déjà client',
     free: { slug: 'bilan-gratuit', title: 'Bilan informatique gratuit à Winnipeg', desc: 'Un bilan informatique gratuit de 30 minutes, à distance, pour les entreprises de Winnipeg. Vous gardez une page avec vos trois priorités.',
       h1: 'Un bilan informatique gratuit de 30 minutes.', intro: 'Nous regardons ensemble l’essentiel, à distance. Vous gardez une page avec vos trois priorités, même si vous n’achetez rien.', cta: 'Demander mon bilan gratuit',
@@ -158,7 +166,7 @@ export const ui = {
     // Ajoutez ici de vrais témoignages, avec l’accord écrit du client. La section s’affiche dès le premier.
     // Exemple : { text: '…', name: 'Prénom Nom', company: 'Entreprise' }
     testimonials: [],
-    chat: { open: 'Poser une question', title: 'Assistant MougaTech', note: 'Assistant automatique. Vos messages restent dans votre navigateur.', close: 'Fermer l’assistant', input: 'Votre question', send: 'Envoyer',
+    chat: { open: 'Poser une question', title: 'Assistant MougaTech', note: 'Assistant automatique. Vos messages restent dans votre navigateur.', noteAi: 'Assistant IA. Vos messages sont traités par Claude (Anthropic). Il peut se tromper : le devis écrit fait foi. N’écrivez pas de mot de passe.', wait: 'Un instant…', close: 'Fermer l’assistant', input: 'Votre question', send: 'Envoyer',
       hello: 'Bonjour ! Je peux vous donner un prix, expliquer un service ou vous mettre en contact avec nous.', add: 'Ajouter à mon devis', see: 'Voir le service', added: 'C’est ajouté. Votre estimation est de', request: 'Envoyer ma demande', more: 'Autre question', callUs: 'Appeler le 431 990-2431', writeUs: 'Écrire un message', pass: 'Transmettre ma question',
       start: [['prices', 'Voir les prix'], ['broken', 'Mon ordinateur a un problème'], ['free', 'Bilan gratuit'], ['contact', 'Parler à quelqu’un']],
       pick: 'Quel service vous intéresse ?', broken: 'Le plus rapide est le dépannage à distance. Si l’ordinateur ne démarre plus, il faut une visite.',
@@ -190,6 +198,14 @@ export const ui = {
   },
   en: {
     title: 'MougaTech Solutions, IT support in Winnipeg', desc: 'Setup, repair and security for Winnipeg businesses, in English and French. Posted prices, from $25 an hour.',
+    navAbout: 'About us',
+    about: { slug: 'about', title: 'About us', desc: 'MougaTech Solutions is a young Winnipeg business: one certified, bilingual technician, posted prices and a single person to call.',
+      h1: 'About us', lead: 'A young Winnipeg business led by a certified technician. When you call, he answers, and he does the work.',
+      storyTitle: 'Why MougaTech', story: ['A small business has the same computer problems as a large one, but no IT department to fix them. Often it doesn’t know who to call or what it will cost.', 'Our founder has set up workstations and servers, supported users day to day and written guides for them. He started MougaTech to bring that support to Winnipeg businesses, in English and French, with prices you can see before you call.'],
+      promTitle: 'Our five commitments', prom: [['The price before the work', 'You get a written quote. Nothing starts until you agree.'], ['A reply within 2 business hours', 'Monday to Friday, 8 a.m. to 6 p.m.'], ['Plain words', 'We explain the problem without jargon, in English or French.'], ['Your access stays yours', 'You get your passwords and network setup in writing.'], ['Advice with nothing to sell', 'We don’t sell hardware. We gain nothing from what you buy.']],
+      notTitle: 'What we don’t do', not: ['No 24/7 service. Evening and weekend messages are read the next business day.', 'No sales of computers or licences.', 'No contract required for a repair.'],
+      certTitle: 'Certificates', certs: ['Google IT Support', 'Moodle administration', 'System and network administration (LinkedIn)'],
+      cta: 'Tell us what you need', teaser: 'You talk to the person who does the work.', teaserText: 'MougaTech is a young Winnipeg business led by a certified technician. No phone menu, no transfers: one person who knows your office.', teaserLink: 'Meet MougaTech' },
     navFree: 'Free checkup', client: 'I’m already a client',
     free: { slug: 'free-checkup', title: 'Free IT checkup in Winnipeg', desc: 'A free 30-minute remote IT checkup for Winnipeg businesses. You keep a one-page summary with your three priorities.',
       h1: 'A free 30-minute IT checkup.', intro: 'We go over the essentials together, remotely. You keep one page with your three priorities, even if you buy nothing.', cta: 'Request my free checkup',
@@ -199,7 +215,7 @@ export const ui = {
       message: 'I would like a free 30-minute checkup.' },
     testimonialsTitle: 'What our clients say',
     testimonials: [],
-    chat: { open: 'Ask a question', title: 'MougaTech assistant', note: 'Automated assistant. Your messages stay in your browser.', close: 'Close the assistant', input: 'Your question', send: 'Send',
+    chat: { open: 'Ask a question', title: 'MougaTech assistant', note: 'Automated assistant. Your messages stay in your browser.', noteAi: 'AI assistant. Your messages are processed by Claude (Anthropic). It can be wrong: the written quote is what counts. Don’t share passwords.', wait: 'One moment…', close: 'Close the assistant', input: 'Your question', send: 'Send',
       hello: 'Hello! I can give you a price, explain a service or put you in touch with us.', add: 'Add to my quote', see: 'See the service', added: 'Added. Your estimate is', request: 'Send my request', more: 'Another question', callUs: 'Call 431 990-2431', writeUs: 'Write a message', pass: 'Pass on my question',
       start: [['prices', 'See prices'], ['broken', 'My computer has a problem'], ['free', 'Free checkup'], ['contact', 'Talk to someone']],
       pick: 'Which service are you interested in?', broken: 'Remote support is the fastest. If the computer won’t start, it needs a visit.',
@@ -238,3 +254,4 @@ export const money = (n, lang) => {
 export const first = (k) => rates[k] + (k === 'wf' ? rates.wb : 0);
 export const url = (k, lang) => `/${lang}/services/${services[k][lang].slug}/`;
 export const freeUrl = (lang) => `/${lang}/${ui[lang].free.slug}/`;
+export const aboutUrl = (lang) => `/${lang}/${ui[lang].about.slug}/`;

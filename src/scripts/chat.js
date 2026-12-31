@@ -71,7 +71,23 @@ function reply(text) {
   pass.addEventListener('click', () => { write(text); toggle(false); });
   log.querySelector('.opts').prepend(pass);
 }
+// Avec la clé installée dans Netlify, l’IA répond. Sinon, ou en cas de panne, les réponses préparées prennent le relais.
+let ai = null; const talk = [];
+const check = () => { ai ??= fetch('/api/chat').then((r) => (r.ok && /json/.test(r.headers.get('content-type')) ? r.json() : {})).then((j) => { if (j.ai) document.querySelector('.chat-note').textContent = c.noteAi; return !!j.ai; }).catch(() => false); return ai; };
+async function ask(text) {
+  if (topics[0][1].test(plain(text)) || !(await check())) return reply(text);
+  talk.push({ role: 'user', content: text });
+  log.querySelectorAll('.opts').forEach((o) => o.remove());
+  const wait = el('p', 'bot', c.wait); add(wait); input.disabled = true;
+  let out = '';
+  try { const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang, messages: talk.slice(-9) }) }); if (r.ok) out = (await r.json()).text || ''; } catch {}
+  wait.remove(); input.disabled = false; input.focus();
+  if (!out) { talk.pop(); return reply(text); }
+  talk.push({ role: 'assistant', content: out }); say(out);
+  choices([[c.start[0][1], () => answer('prices')], [ui[lang].free.cta, freeUrl(lang)], [c.writeUs, '#contact']]);
+}
 function toggle(open) {
+  if (open) check();
   box.hidden = !open; btn.setAttribute('aria-expanded', open); document.body.classList.toggle('chatting', open);
   if (open) { if (!log.children.length) { say(c.hello); menu(); } if (matchMedia('(min-width:641px)').matches) input.focus(); else $('chat-x').focus(); }
 }
@@ -80,5 +96,5 @@ if (btn) {
   btn.addEventListener('click', () => toggle(box.hidden));
   $('chat-x').addEventListener('click', () => { toggle(false); btn.focus(); });
   box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { toggle(false); btn.focus(); } });
-  $('chat-form').addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ''; say(t, 'me'); reply(t); });
+  $('chat-form').addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ''; say(t, 'me'); ask(t); });
 }
