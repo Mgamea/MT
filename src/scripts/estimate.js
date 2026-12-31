@@ -30,7 +30,7 @@ function draw() {
     if ($('#vide')) $('#vide').hidden = !!l.length;
   }
   if (page) $('.calc .t').textContent = money(amount(page, q[page] || 0), lang);
-  if ($('#jointe')) $('#jointe').hidden = !l.length;
+  if ($('#jointe')) { $('#jointe').hidden = !l.length; $('[data-choix]').hidden = !!l.length; }
   if ($('[data-bar]')) $('[data-bar]').textContent = l.length ? (lang === 'fr' ? ' : ' : ': ') + sum : '';
 }
 if (page && !q[page]) q[page] = 1;
@@ -58,9 +58,12 @@ form?.addEventListener('submit', async (e) => {
   const v = Object.fromEntries(new FormData(form)), box = form.querySelector('.msg'), b = form.querySelector('.btn');
   const say = (m) => { box.textContent = m; box.hidden = false; };
   if (!v.name.trim() || !/^\S+@\S+\.\S+$/.test(v.email)) { say(T.fields); (v.name.trim() ? form.elements.email : form.elements.name).focus(); return; }
-  if (!lines().length && !v.message.trim()) { say(T.empty); form.elements.message.focus(); return; }
+  if (lines().length) v.service = '';
+  if (!lines().length && !v.message.trim() && !v.service) { say(T.empty); form.elements.message.focus(); return; }
   if (v.client) v.message = [`(${T.client})`, v.message].join('\n').trim();
-  delete v.client;
+  const info = ['service', 'where', 'size'].filter((k) => v[k]).map((k) => `${T[k]}${/\?$/.test(T[k]) ? '' : lang === 'fr' ? ' :' : ':'} ${v[k]}`);
+  v.message = [info.join('\n'), v.message.trim()].filter(Boolean).join('\n\n');
+  for (const k of ['client', 'service', 'where', 'size']) delete v[k];
   const label = b.textContent; b.disabled = true; b.textContent = T.sending;
   let done = '';
   try {

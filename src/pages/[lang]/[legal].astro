@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui, email, other, legalUrl } from '../../data/site.js';
+export const getStaticPaths = () => ['fr', 'en'].flatMap((lang) => ['privacy', 'terms'].map((k) => ({ params: { lang, legal: ui[lang].legal[k].slug }, props: { k } })));
+const { lang } = Astro.params, { k } = Astro.props, p = ui[lang].legal[k];
+---
+<Base lang={lang} title={`${p.title} | MougaTech Solutions`} desc={p.desc} alt={legalUrl(k, other[lang])}>
+<section class="wrap page legal"><h1>{p.title}</h1><p class="soft">{p.date}</p>{p.parts.map(([a, b]) => <div><h2>{a}</h2><p>{b}</p></div>)}<p><a href={`mailto:${email}`}>{email}</a></p></section>
+</Base>

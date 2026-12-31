@@ -179,6 +179,26 @@ export const ui = {
       language: 'Oui, nous travaillons en français et en anglais : échanges, devis et factures.', who: 'Le travail est fait par un technicien certifié : Google IT Support, administration Moodle, et administration système et réseau (LinkedIn).',
       free: 'Le bilan dure 30 minutes, à distance, et il est gratuit. Vous gardez une page avec vos trois priorités.', hacked: 'Débranchez l’ordinateur du réseau et du Wi-Fi, ne payez rien et n’effacez rien. Écrivez-nous depuis un autre appareil. Si c’est en dehors de nos heures et que de l’argent est en jeu, appelez aussi votre banque.',
       thanks: 'Avec plaisir !', unknown: 'Je n’ai pas la réponse à cette question. Je peux la transmettre à une personne, qui vous répondra en 2 heures ouvrables.' },
+    // Textes à faire relire avant le lancement officiel.
+    legal: {
+      privacy: { slug: 'confidentialite', title: 'Confidentialité', desc: 'Ce que le site de MougaTech Solutions fait de vos renseignements : ce que nous recevons, pourquoi, et comment les faire corriger ou supprimer.', date: 'Mise à jour : 31 décembre 2026', parts: [
+        ['Ce que nous recevons', 'Quand vous nous écrivez : votre nom, votre courriel, votre téléphone si vous le donnez, votre message et l’estimation que vous avez faite. Nous ne demandons jamais de mot de passe ni de numéro de carte sur ce site.'],
+        ['À quoi ça sert', 'À répondre à votre demande et à préparer votre devis. Nous ne vendons pas vos renseignements et nous ne vous ajoutons pas à une liste d’envoi.'],
+        ['Ce qui reste dans votre navigateur', 'Votre estimation est gardée dans votre onglet pour vous suivre d’une page à l’autre. Elle s’efface quand vous le fermez. Le site n’utilise ni publicité ni outil de suivi.'],
+        ['L’assistant', 'Les réponses préparées restent dans votre navigateur. Quand la fenêtre indique « Assistant IA », vos messages sont traités par Claude, un service d’Anthropic, dont les serveurs peuvent être hors du Canada.'],
+        ['L’hébergement', 'Le site est hébergé par Netlify, qui reçoit des données techniques comme votre adresse IP pour afficher les pages et protéger le service.'],
+        ['Vos choix', 'Écrivez-nous pour savoir ce que nous avons sur vous, le faire corriger ou le faire supprimer.']] },
+      terms: { slug: 'conditions', title: 'Conditions', desc: 'Les règles simples du site de MougaTech Solutions : prix affichés, devis, déplacement et matériel.', date: 'Mise à jour : 31 décembre 2026', parts: [
+        ['Les prix affichés', 'Ce sont des estimations en dollars canadiens. Votre devis écrit donne le prix final. Aucune TPS n’est ajoutée pour le moment.'],
+        ['Le devis', 'Le travail commence seulement après votre accord. Si le besoin change en cours de route, nous vous donnons le nouveau prix avant de continuer.'],
+        ['Le déplacement', '10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre devis.'],
+        ['Le matériel et les licences', 'Nous n’en vendons pas. Vous les achetez où vous voulez, et leur garantie dépend du vendeur ou du fabricant.'],
+        ['Les réponses', 'Nous répondons en 2 heures ouvrables, du lundi au vendredi, de 8 h à 18 h. Nous n’offrons pas de service d’urgence 24/7.'],
+        ['L’assistant et les conseils du site', 'Ils donnent une information générale. Seul votre devis écrit nous engage.']] },
+    },
+    strong: [['Français et anglais', 'Du premier message à la facture'], ['Winnipeg et à distance', 'Sur place à Winnipeg, sur devis ailleurs au Manitoba'], ['Devis écrit d’abord', 'Rien ne commence sans votre accord']],
+    form: { service: 'Service', choose: 'Choisir un service', other: 'Autre ou je ne sais pas', where: 'Où faut-il intervenir ?', places: ['Je ne sais pas', 'À mon bureau', 'À distance'], size: 'Nombre d’ordinateurs', sizes: ['Choisir', '1', '2 à 5', '6 à 15', '16 et plus'] },
+    zone: 'Winnipeg et le reste du Manitoba, à distance aussi',
     pages: { services: { title: 'Services et prix', desc: 'Dépannage, postes, Wi-Fi, serveurs, sécurité et formation à Winnipeg. Prix affichés et total calculé en direct.' },
       steps: { slug: 'comment-ca-se-passe', title: 'Comment ça se passe', desc: 'De votre premier message au travail terminé : trois étapes, un devis écrit et les réponses aux questions fréquentes.', lead: 'Trois étapes, et vous connaissez le prix avant le début du travail.' },
       contact: { title: 'Nous écrire', desc: 'Demandez un devis ou posez une question à MougaTech Solutions, à Winnipeg. Réponse en 2 heures ouvrables.', lead: 'Quelques mots suffisent. Vous recevez une réponse en 2 heures ouvrables.', edit: 'Modifier mon estimation', estTitle: 'Votre estimation' }, tagline: 'Soutien informatique à Winnipeg, en français et en anglais.', seeAll: 'Voir tous les services et prix' },
@@ -231,6 +251,26 @@ export const ui = {
       language: 'Yes, we work in English and French: messages, quotes and invoices.', who: 'The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).',
       free: 'The checkup takes 30 minutes, remotely, and it’s free. You keep one page with your three priorities.', hacked: 'Disconnect the computer from the network and Wi-Fi, pay nothing and delete nothing. Write to us from another device. If it’s outside our hours and money is at stake, call your bank too.',
       thanks: 'You’re welcome!', unknown: 'I don’t have the answer to that. I can pass it on to a person, who will reply within 2 business hours.' },
+    // Texts to review before the official launch.
+    legal: {
+      privacy: { slug: 'privacy', title: 'Privacy', desc: 'What the MougaTech Solutions website does with your information: what we receive, why, and how to have it corrected or deleted.', date: 'Updated: December 31, 2026', parts: [
+        ['What we receive', 'When you write to us: your name, your email, your phone number if you give it, your message and the estimate you made. We never ask for a password or card number on this site.'],
+        ['What it is for', 'To answer your request and prepare your quote. We don’t sell your information and we don’t add you to a mailing list.'],
+        ['What stays in your browser', 'Your estimate is kept in your tab so it follows you from page to page. It is erased when you close the tab. The site uses no advertising and no tracking tool.'],
+        ['The assistant', 'Prepared answers stay in your browser. When the window says “AI assistant”, your messages are processed by Claude, a service from Anthropic, whose servers may be outside Canada.'],
+        ['Hosting', 'The site is hosted by Netlify, which receives technical data such as your IP address to display pages and protect the service.'],
+        ['Your choices', 'Write to us to find out what we have about you, or to have it corrected or deleted.']] },
+      terms: { slug: 'terms', title: 'Terms', desc: 'The simple rules of the MougaTech Solutions website: posted prices, quotes, travel and hardware.', date: 'Updated: December 31, 2026', parts: [
+        ['Posted prices', 'They are estimates in Canadian dollars. Your written quote gives the final price. No GST is added for now.'],
+        ['The quote', 'Work starts only after you agree. If the need changes along the way, we give you the new price before we continue.'],
+        ['Travel', '$10 per visit in Winnipeg. Elsewhere in Manitoba, the price is written in your quote.'],
+        ['Hardware and licences', 'We don’t sell any. You buy them where you like, and their warranty depends on the seller or manufacturer.'],
+        ['Replies', 'We reply within 2 business hours, Monday to Friday, 8 a.m. to 6 p.m. We don’t offer 24/7 emergency service.'],
+        ['The assistant and advice on this site', 'They give general information. Only your written quote commits us.']] },
+    },
+    strong: [['English and French', 'From first message to invoice'], ['Winnipeg and remote', 'On site in Winnipeg, by quote elsewhere in Manitoba'], ['Written quote first', 'Nothing starts until you agree']],
+    form: { service: 'Service', choose: 'Choose a service', other: 'Other or not sure', where: 'Where is help needed?', places: ['Not sure', 'At my office', 'Remotely'], size: 'Number of computers', sizes: ['Choose', '1', '2 to 5', '6 to 15', '16 or more'] },
+    zone: 'Winnipeg and the rest of Manitoba, and remotely',
     pages: { services: { title: 'Services and prices', desc: 'Repair, workstations, Wi-Fi, servers, security and training in Winnipeg. Posted prices and a live total.' },
       steps: { slug: 'how-it-works', title: 'How it works', desc: 'From your first message to finished work: three steps, a written quote and answers to common questions.', lead: 'Three steps, and you know the price before the work starts.' },
       contact: { title: 'Write to us', desc: 'Ask MougaTech Solutions in Winnipeg for a quote or send a question. Reply within 2 business hours.', lead: 'A few words are enough. You get a reply within 2 business hours.', edit: 'Change my estimate', estTitle: 'Your estimate' }, tagline: 'IT support in Winnipeg, in English and French.', seeAll: 'See all services and prices' },
@@ -265,3 +305,4 @@ export const aboutUrl = (lang) => `/${lang}/${ui[lang].about.slug}/`;
 export const servicesUrl = (lang) => `/${lang}/services/`;
 export const stepsUrl = (lang) => `/${lang}/${ui[lang].pages.steps.slug}/`;
 export const contactUrl = (lang) => `/${lang}/contact/`;
+export const legalUrl = (k, lang) => `/${lang}/${ui[lang].legal[k].slug}/`;

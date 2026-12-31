@@ -3,7 +3,7 @@ import '@fontsource-variable/outfit';
 import font from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Chat from '../components/Chat.astro';
-import { ui, phone, email, other, freeUrl, aboutUrl, servicesUrl, stepsUrl, contactUrl } from '../data/site.js';
+import { ui, phone, email, other, freeUrl, aboutUrl, servicesUrl, stepsUrl, contactUrl, legalUrl } from '../data/site.js';
 const { lang, title, desc, alt, ld } = Astro.props;
 const t = ui[lang], o = other[lang];
 const here = Astro.url.pathname;
@@ -45,8 +45,8 @@ const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', 
 <main id="contenu"><slot /></main>
 <footer class="dark footer"><div class="wrap"><div><img src="/images/logo-fond-sombre.svg" alt="MougaTech Solutions" width="856" height="180" loading="lazy"><p>{t.pages.tagline}</p></div>
 <nav aria-label={t.home}>{[...links, [contactUrl(lang), t.pages.contact.title]].map(([u, n]) => <a href={u}>{n}</a>)}</nav>
-<div>{phone && <a href={phone.href}>{phone.label}</a>}<a href={`mailto:${email}`}>{email}</a><p>{t.hours}<br>{t.place}</p></div>
-<p class="end"><span>{t.slogan}</span><span>© 2026 MougaTech Solutions</span></p></div></footer>
+<div>{phone && <a href={phone.href}>{phone.label}</a>}<a href={`mailto:${email}`}>{email}</a><p>{t.hours}<br>{t.zone}</p></div>
+<p class="end"><span>{t.slogan}</span><span><a href={legalUrl("privacy", lang)}>{t.legal.privacy.title}</a> <a href={legalUrl("terms", lang)}>{t.legal.terms.title}</a></span><span>© 2026 MougaTech Solutions</span></p></div></footer>
 <Chat lang={lang} />
 <div class="bar"><a href={phone?.href ?? contactUrl(lang)}>{phone ? t.call : t.write}</a><a href={servicesUrl(lang)}>{t.myPrice}<span data-bar></span></a></div>
 <script>
