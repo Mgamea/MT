@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EntetePage from '../../components/EntetePage.astro';
+import Etapes from '../../components/Etapes.astro';
+import Formulaire from '../../components/Formulaire.astro';
+import { site, pages, autre, dire, lien } from '../../lib/site';
+export const getStaticPaths = () => pages('consultation', 'consultation');
+const { lang } = Astro.props, t = dire(lang);
+---
+<Layout lang={lang} alt={lien(autre(lang), 'consultation')} titre={t('Consultation informatique gratuite à Winnipeg', 'Free IT consultation in Winnipeg')} description={t('Trente minutes à distance, sans frais, pour les particuliers et les petites entreprises. Vous gardez une page avec vos trois priorités.', 'Thirty minutes, remotely, at no cost, for individuals and small businesses. You keep one page with your three priorities.')}>
+  <EntetePage photo="bilan" titre={t('Votre consultation initiale est gratuite.', 'Your initial consultation is free.')} intro={t('Trente minutes à distance. Vous gardez une page avec vos trois priorités, même si vous n’achetez rien.', 'Thirty minutes, remotely. You keep one page with your three priorities, even if you buy nothing.')} />
+  <section class="bande-y"><div class="cadre grid items-start gap-14 lg:grid-cols-2"><div><h2 class="t2 mb-8">{t('Comment ça se passe', 'How it works')}</h2><Etapes lang={lang} /><p class="mt-9 max-w-[52ch] text-base text-doux">{t('Une consultation gratuite par foyer ou par entreprise, du lundi au vendredi. Sans contrat et sans carte de crédit. Elle ne remplace pas un audit de sécurité complet.', 'One free consultation per household or business, Monday to Friday. No contract and no credit card. It does not replace a full security audit.')}</p></div><div class="rounded-lg bg-carte p-7 md:p-9">{site.lien_calendrier ? <a class="btn btn-orange w-full" href={site.lien_calendrier}>{t('Choisir une heure', 'Choose a time')}</a> : <Formulaire id="page" type="consultation" lang={lang} />}</div></div></section>
+</Layout>

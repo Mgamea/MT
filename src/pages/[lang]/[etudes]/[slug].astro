@@ -14,6 +14,6 @@ const { lang, c, alt } = Astro.props, d = c.data, t = dire(lang);
 <Layout lang={lang} alt={alt} titre={d.titre} description={d.resume}>
   <EntetePage titre={d.titre} intro={d.resume} retour={[t('Toutes les études de cas', 'All case studies'), lien(lang, 'etudes')]} />
   <section class="bande-y"><div class="cadre grid gap-14 lg:grid-cols-2"><div><h2 class="t2">{t('Le problème', 'The problem')}</h2><p class="mt-4 text-doux">{d.probleme}</p></div><div><h2 class="t2">{t('La solution', 'The solution')}</h2><p class="mt-4 text-doux">{d.solution}</p></div></div>
-    <div class="cadre mt-10"><div class="prose-md max-w-[62ch]" set:html={html(c.body, lang)} /><p class="mt-8 text-doux">Client : {d.client}</p>{d.pdf && <a class="btn btn-orange mt-6" href={d.pdf} download>{t('Télécharger l’étude (PDF)', 'Download the study (PDF)')}</a>}</div></section>
+    <div class="cadre mt-12"><h2 class="t2">{t('Le résultat', 'The result')}</h2><p class="mt-4 mb-8 text-doux">{d.resultat}</p><div class="prose-md max-w-[62ch]" set:html={html(c.body, lang)} /><p class="mt-8 text-doux">Client : {d.client}</p>{d.pdf && <a class="btn btn-orange mt-6" href={d.pdf} download>{t('Télécharger l’étude (PDF)', 'Download the study (PDF)')}</a>}</div></section>
   <Appel lang={lang} />
 </Layout>

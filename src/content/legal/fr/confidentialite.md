@@ -11,7 +11,7 @@ Quand vous nous écrivez : votre nom, votre courriel, votre téléphone si vous 
 
 ## À quoi ça sert
 
-À répondre à votre demande et à préparer votre soumission. Nous ne vendons pas vos renseignements et nous ne vous ajoutons pas à une liste d’envoi.
+À répondre à votre demande et à préparer votre devis. Nous ne vendons pas vos renseignements et nous ne vous ajoutons pas à une liste d’envoi.
 
 ## Ce qui reste dans votre navigateur
 

@@ -38,6 +38,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ent
   </head>
   <body>
     <a href="#contenu" class="btn btn-orange absolute left-4 top-4 z-50 -translate-y-28 focus:translate-y-0">{t('Aller au contenu', 'Skip to content')}</a>
+    {site.mode_demo && <aside aria-label={t('Aperçu', 'Preview')} class="bg-white px-4 py-2 text-center text-base text-nuit">{t('Aperçu : les textes entre [crochets] restent à compléter. Ils n’apparaissent pas sur le vrai site.', 'Preview: text in [brackets] still needs to be filled in. It does not appear on the real site.')}</aside>}
     <Header lang={lang} alt={alt} />
     <main id="contenu"><slot /></main>
     <Footer lang={lang} />

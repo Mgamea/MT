@@ -1,35 +1,33 @@
 ---
-import { site, tel, services, secteurs, etudes, telephones, autre, dire, dit, lien, type Lang } from '../lib/site';
+import Tel from './Tel.astro';
+import { contact, cta, zones, poles, services, segments, etudes, telephones, autre, dire, dit, lien, type Lang } from '../lib/site';
 
 interface Props { lang: Lang; alt: string }
 const { lang, alt } = Astro.props, t = dire(lang);
-const s = await services(lang), x = await secteurs(lang), cas = await etudes(lang), numeros = telephones(lang);
+const s = await services(lang), x = await segments(lang), cas = await etudes(lang), numeros = telephones(lang);
 type Lien = { nom: string; url: string; texte?: string };
-const parGroupe = (g: string): Lien[] => s.filter((i) => i.data.groupe === g).map((i) => ({ nom: i.data.titre, texte: i.data.resume, url: lien(lang, 'services', i.data.slug) }));
-const parType = (g: string): Lien[] => x.filter((i) => i.data.type === g).map((i) => ({ nom: i.data.titre, url: lien(lang, 'secteurs', i.data.slug) }));
+const parPole = (g: string): Lien[] => s.filter((i) => i.data.groupe === g).map((i) => ({ nom: i.data.titre, texte: i.data.resume, url: lien(lang, 'services', i.data.slug) }));
+const parType = (g: string): Lien[] => x.filter((i) => i.data.type === g).map((i) => ({ nom: i.data.titre, url: lien(lang, 'segments', i.data.slug) }));
 const ressources = lien(lang, 'ressources');
 
-// Un menu qui n'a qu'une page devient un lien direct. Ajouter un fichier Markdown suffit à l'agrandir.
+// Un pôle qui n'a qu'une page devient un lien direct. Ajouter un fichier Markdown suffit à l'agrandir.
 const menus = [
-  { nom: 'MougaTech', url: lien(lang, 'apropos'), tout: '', colonnes: [{ titre: '', liens: [{ nom: t('Qui sommes-nous', 'About us'), url: lien(lang, 'apropos') }] as Lien[] }] },
-  { nom: t('Soutien', 'Support'), url: lien(lang, 'services'), tout: t('Tous les services', 'All services'), colonnes: [{ titre: '', liens: parGroupe('soutien') }] },
-  { nom: t('Réseau et cloud', 'Network & cloud'), url: lien(lang, 'services'), tout: t('Tous les services', 'All services'), colonnes: [{ titre: '', liens: parGroupe('infrastructure') }] },
-  { nom: t('Sécurité', 'Security'), url: lien(lang, 'services'), tout: t('Tous les services', 'All services'), colonnes: [{ titre: '', liens: parGroupe('securite') }] },
-  { nom: t('Secteurs', 'Industries'), url: lien(lang, 'secteurs'), tout: t('Voir tout', 'See all'), colonnes: [{ titre: t('Par secteur', 'By industry'), liens: parType('industrie') }, { titre: t('Par taille', 'By size'), liens: parType('taille') }] },
-  { nom: t('Ressources', 'Resources'), url: ressources, tout: t('Toutes les ressources', 'All resources'), colonnes: [
-    { titre: t('À lire', 'To read'), liens: [{ nom: t('Guide gratuit', 'Free guide'), url: `${ressources}#guide` }, { nom: t('Questions fréquentes', 'Common questions'), url: `${ressources}#faq` }, ...(cas.length ? [{ nom: t('Études de cas', 'Case studies'), url: lien(lang, 'etudes') }] : [])] as Lien[] },
-    { titre: t('Villes desservies', 'Areas served'), liens: site.villes_desservies.map((v) => ({ nom: dit(v.nom, lang), url: lien(lang, 'villes', v.slug) })) as Lien[] }] },
-].map((m) => { const l = m.colonnes.flatMap((c) => c.liens); return { ...m, nom: l.length === 1 && !m.tout ? l[0].nom : m.nom, seul: l.length === 1 ? l[0].url : '' }; });
+  ...poles(lang).map((p) => ({ nom: p.nom, url: `${lien(lang, 'services')}#${p.id}`, tout: t('Tous les services', 'All services'), colonnes: [{ titre: '', liens: parPole(p.id) }] })),
+  { nom: t('Particuliers et PME', 'Home & business'), url: lien(lang, 'segments'), tout: t('Pour qui nous travaillons', 'Who we work for'), colonnes: [{ titre: t('Vous êtes', 'You are'), liens: parType('public') }, { titre: t('Par secteur', 'By industry'), liens: parType('secteur') }] },
+  { nom: t('À propos', 'About'), url: lien(lang, 'apropos'), tout: t('Qui sommes-nous', 'About us'), colonnes: [
+    { titre: 'MougaTech', liens: [{ nom: 'Contact', url: `${lien(lang, 'devis')}#demande` }, { nom: t('Guide gratuit', 'Free guide'), url: `${ressources}#guide` }, { nom: t('Questions fréquentes', 'Common questions'), url: `${ressources}#faq` }, ...(cas.length ? [{ nom: t('Études de cas', 'Case studies'), url: lien(lang, 'etudes') }] : [])] as Lien[] },
+    { titre: t('Zones desservies', 'Areas served'), liens: zones(lang).map((z) => ({ nom: z.nom, url: lien(lang, 'zones', z.slug) })) as Lien[] }] },
+].map((m) => { const l = m.colonnes.flatMap((c) => c.liens); return { ...m, seul: l.length === 1 ? l[0].url : '' }; });
 const ici = (u: string) => (Astro.url.pathname === u ? 'page' : undefined);
-const prix = lien(lang, 'prix'), rdv = lien(lang, 'rdv');
+const prix = lien(lang, 'devis'), rdv = lien(lang, 'consultation');
 ---
 <header class="sticky top-0 z-40 border-b border-trait bg-fond" data-entete>
   <div class="bg-pied text-base">
     <div class="cadre flex items-center justify-between gap-x-6 py-1">
-      <p class="hidden text-doux lg:block">{dit(site.heures.texte, lang)}</p>
+      <p class="hidden text-doux lg:block">{dit(contact.horaires, lang)}</p>
       <p class="flex min-w-0 flex-1 flex-wrap gap-x-6 lg:justify-end">
-        {numeros.map(([n, v]) => <a class="py-1 whitespace-nowrap hover:underline" href={tel(v)}>{n} : <b class="font-semibold">{v}</b></a>)}
-        <a class:list={['py-1 hover:underline', numeros.length > 0 && 'hidden lg:block']} href={`mailto:${site.email}`}>{site.email}</a>
+        {numeros.map((n) => <Tel n={n} class="py-1 whitespace-nowrap" />)}
+        <a class:list={['py-1 hover:underline', numeros.length > 0 && 'hidden lg:block']} href={`mailto:${contact.email}`}>{contact.email}</a>
       </p>
       <a class="shrink-0 py-1 font-semibold hover:underline" href={alt} lang={autre(lang)} hreflang={autre(lang)}><span class="hidden sm:inline">{t('English', 'Français')}</span><span class="sm:hidden" aria-hidden="true">{t('EN', 'FR')}</span><span class="sr-only sm:hidden">{t('English', 'Français')}</span></a>
     </div>
@@ -65,8 +63,8 @@ const prix = lien(lang, 'prix'), rdv = lien(lang, 'rdv');
       </ul>
     </nav>
     <div class="flex items-center gap-2.5">
-      <a class="btn btn-trait hidden !min-h-11 !px-3.5 !py-2 text-base whitespace-nowrap md:inline-flex" href={prix}>{dit(site.cta.prix, lang)}</a>
-      <a class="btn btn-orange hidden !min-h-11 !px-3.5 !py-2 text-base whitespace-nowrap sm:inline-flex" href={rdv} data-rdv>{dit(site.cta.rdv, lang)}</a>
+      <a class="btn btn-trait hidden !min-h-11 !px-3.5 !py-2 text-base whitespace-nowrap md:inline-flex" href={prix}>{cta(lang).devis}</a>
+      <a class="btn btn-orange hidden !min-h-11 !px-3.5 !py-2 text-base whitespace-nowrap sm:inline-flex" href={rdv} data-rdv>{cta(lang).court}</a>
       <button type="button" class="grid h-12 w-12 place-items-center rounded-md xl:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile" data-burger>
         <svg viewBox="0 0 24 24" class="w-7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
       </button>
@@ -80,7 +78,7 @@ const prix = lien(lang, 'prix'), rdv = lien(lang, 'rdv');
           <ul class="pb-3">{m.colonnes.flatMap((c) => c.liens).map((l) => <li><a class="block py-2 pl-4" href={l.url}>{l.nom}</a></li>)}<li><a class="lien inline-block py-2 pl-4" href={m.url}>{m.tout}</a></li></ul>
         </details>
       ))}
-      <div class="grid gap-3 py-5 sm:grid-cols-2"><a class="btn btn-orange" href={rdv} data-rdv>{dit(site.cta.rdv, lang)}</a><a class="btn btn-trait" href={prix}>{dit(site.cta.prix, lang)}</a></div>
+      <div class="grid gap-3 py-5 sm:grid-cols-2"><a class="btn btn-orange" href={rdv} data-rdv>{cta(lang).court}</a><a class="btn btn-trait" href={prix}>{cta(lang).devis}</a></div>
     </div>
   </nav>
 </header>

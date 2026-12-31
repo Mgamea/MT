@@ -5,7 +5,10 @@ import config from '../data/site.config.json';
 export type Lang = 'fr' | 'en';
 export const langues: Lang[] = ['fr', 'en'];
 export const autre = (l: Lang): Lang => (l === 'fr' ? 'en' : 'fr');
-export const site = config;
+// Sur la vraie adresse (« production » dans Netlify), les [textes à compléter] sont toujours cachés.
+const demo = config.mode_demo && process.env.CONTEXT !== 'production';
+export const site = { ...config, mode_demo: demo, url: config.domaine.replace(/\/$/, '') };
+export const contact = site.contact;
 /** t('Bonjour', 'Hello') : le texte dans la langue de la page. */
 export const dire = (l: Lang) => <T,>(fr: T, en: T) => (l === 'en' ? en : fr);
 /** Lit une valeur de site.config.json, traduite ({ fr, en }) ou commune aux deux langues. */
@@ -13,8 +16,8 @@ export const dit = (v: any, l: Lang): string => (v && typeof v === 'object' ? v[
 
 /* Adresses : le nom d'un fichier Markdown est le même dans fr/ et en/, son « slug » peut changer. */
 const chemins = {
-  services: ['services', 'services'], secteurs: ['secteurs', 'industries'], villes: ['villes', 'cities'], etudes: ['etudes-de-cas', 'case-studies'],
-  ressources: ['ressources', 'resources'], apropos: ['qui-sommes-nous', 'about'], rdv: ['diagnostic-gratuit', 'free-checkup'], prix: ['obtenir-un-prix', 'get-pricing'], merci: ['merci', 'thank-you'],
+  services: ['services', 'services'], segments: ['segments', 'segments'], zones: ['zones', 'zones'], etudes: ['etudes-de-cas', 'case-studies'],
+  ressources: ['ressources', 'resources'], apropos: ['qui-sommes-nous', 'about'], consultation: ['consultation-gratuite', 'free-consultation'], devis: ['demander-un-devis', 'get-a-quote'], merci: ['merci', 'thank-you'],
 } as const;
 export type Section = keyof typeof chemins;
 export const chemin = (s: Section, l: Lang) => chemins[s][l === 'fr' ? 0 : 1];
@@ -26,12 +29,23 @@ export const pages = (s: Section, cle: string) => langues.map((lang) => ({ param
 export const aRemplir = (v?: string) => !v || /\[.*\]/.test(v);
 export const sur = (v?: string) => (aRemplir(v) ? undefined : v);
 export const tel = (n: string) => `tel:+1${n.replace(/\D/g, '')}`;
-/** Les numéros à afficher : aucun si les deux sont vides, un seul s'ils sont identiques. */
-export const telephones = (l: Lang) => {
-  const t = dire(l), s = sur(site.tel_support), v = sur(site.tel_ventes);
-  if (s && v && s !== v) return [[t('Soutien', 'Support'), s], [t('Ventes', 'Sales'), v]];
-  return s || v ? [[t('Téléphone', 'Phone'), (s || v)!]] : [];
+/** Un texte à compléter se voit en mode_demo et disparaît sur le vrai site. */
+export const visible = (v?: string) => !!v && (site.mode_demo || !aRemplir(v));
+/** [libellé, numéro, lien] : aucun s'ils sont vides, un seul s'ils sont identiques. Un numéro à compléter n'a pas de lien. */
+export const telephones = (l: Lang): [string, string, string][] => {
+  const t = dire(l), { tel_support: s, tel_ventes: v } = contact, lienTel = (n: string) => (sur(n) ? tel(n) : '');
+  if (visible(s) && s === v) return [[t('Téléphone', 'Phone'), s, lienTel(s)]];
+  return ([[t('Soutien', 'Support'), s], [t('Ventes', 'Sales'), v]] as const).filter(([, n]) => visible(n)).map(([nom, n]) => [nom, n, lienTel(n)]);
 };
+export const cta = (l: Lang) => { const c = site.cta_principal; return l === 'fr' ? { devis: c.devis_fr, consultation: c.consultation_fr, court: c.consultation_court_fr } : { devis: c.devis_en, consultation: c.consultation_en, court: c.consultation_court_en }; };
+export const zones = (l: Lang) => site.zones_desservies.map((z) => ({ ...z, nom: (l === 'en' && 'nom_en' in z ? z.nom_en : z.nom) as string, resume: l === 'fr' ? z.resume_fr : z.resume_en }));
+/** Les quatre pôles du menu, dans l'ordre. */
+export const poles = (l: Lang) => { const t = dire(l); return [
+  { id: 'ti', nom: t('Services TI', 'IT Services'), texte: t('Quand ça bloque, ralentit ou disparaît.', 'When things get stuck, slow down or disappear.') },
+  { id: 'logiciels', nom: t('Logiciels', 'Software'), texte: t('Des programmes bien réglés, et des gens à l’aise avec.', 'Programs set up right, and people at ease with them.') },
+  { id: 'conseil', nom: t('Conseil', 'Consulting'), texte: t('Un avis indépendant avant de dépenser.', 'An independent opinion before you spend.') },
+  { id: 'materiel', nom: t('Matériel', 'Hardware'), texte: t('Réparer, améliorer, installer. Nous n’en vendons pas.', 'Repair, upgrade, set up. We don’t sell any.') },
+]; };
 export const argent = (n: number, l: Lang) => (l === 'en' ? `$${n}` : `${n}\u00a0$`);
 
 /** Remplace {{delais.reponse}} par la valeur de site.config.json. */
@@ -50,7 +64,7 @@ const lire = <T extends Fiche>(liste: T[], l: Lang) =>
   liste.filter((x) => x.id.startsWith(`${l}/`) && (site.mode_demo || !x.data.exemple))
     .map((x) => ({ ...x, nom: x.id.slice(3) })).sort((a, b) => (a.data.ordre ?? 0) - (b.data.ordre ?? 0));
 export const services = async (l: Lang) => lire(await getCollection('services'), l);
-export const secteurs = async (l: Lang) => lire(await getCollection('secteurs'), l);
+export const segments = async (l: Lang) => lire(await getCollection('segments'), l);
 export const etudes = async (l: Lang) => lire(await getCollection('etudes-de-cas'), l);
 export const temoignages = async (l: Lang) => lire(await getCollection('temoignages'), l);
 export const legal = async (l: Lang) => lire(await getCollection('legal'), l);
@@ -58,15 +72,14 @@ export const questions = async (l: Lang) => lire(await getCollection('faq'), l).
 export const prixDe = (d: { prix?: number; prix_premier?: number }, l: Lang) => (d.prix === undefined ? '' : argent(d.prix_premier ?? d.prix, l));
 
 /* Schema.org */
+// Organization, et LocalBusiness seulement quand une vraie adresse est écrite dans contact.adresse.
 export const entreprise = (l: Lang) => {
-  const a = site.adresse_siege;
-  return {
-    '@type': 'ProfessionalService', '@id': `${site.url}/#entreprise`, name: site.nom_marque, url: `${site.url}/${l}/`, email: site.email, logo: `${site.url}/images/logo.svg`, image: `${site.url}/images/partage.png`,
-    telephone: sur(site.tel_ventes) ?? sur(site.tel_support), description: dit(site.description, l), openingHours: site.heures.schema, availableLanguage: ['fr', 'en'],
-    address: { '@type': 'PostalAddress', streetAddress: sur(a.rue), addressLocality: a.ville, addressRegion: a.province, postalCode: sur(a.code_postal), addressCountry: a.pays },
-    areaServed: site.villes_desservies.map((v) => ({ '@type': 'City', name: dit(v.nom, l) })),
-    sameAs: Object.values(site.reseaux_sociaux).filter((u) => sur(u)),
-  };
+  const rue = sur(contact.adresse), id = `${site.url}/#entreprise`, z = zones(l);
+  const base = { '@id': id, name: site.marque, url: `${site.url}/${l}/`, email: contact.email, telephone: sur(contact.tel_support) ?? sur(contact.tel_ventes), logo: `${site.url}/images/logo.svg`, image: `${site.url}/images/partage.png`, description: dit(site.description, l), sameAs: Object.values(site.reseaux_sociaux).filter((u) => sur(u)) };
+  const zone = z.map((v) => ({ '@type': 'City', name: v.nom }));
+  if (!rue) return { '@type': 'Organization', ...base, areaServed: zone };
+  const p = z.find((v) => v.principale) ?? z[0];
+  return { '@type': ['Organization', 'LocalBusiness'], ...base, areaServed: zone, openingHours: contact.horaires_schema, geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng }, address: { '@type': 'PostalAddress', streetAddress: rue, addressLocality: p.nom, addressRegion: 'MB', postalCode: sur(contact.code_postal), addressCountry: 'CA' } };
 };
 export const faqSchema = (liste: { q: string; r: string }[]) => ({
   '@type': 'FAQPage', mainEntity: liste.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r } })),

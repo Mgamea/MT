@@ -1,10 +1,10 @@
 ---
-slug: "office-wifi"
+slug: "wifi"
 code: "wf"
 titre: "Wi-Fi installation"
 resume: "Mounting and setup, access points not included."
-ordre: 6
-groupe: "infrastructure"
+ordre: 4
+groupe: "ti"
 photo: "wf"
 prix: 59
 prix_premier: 149
@@ -12,9 +12,9 @@ unite: "first access point, then $59"
 pas: 1
 deplacement: true
 note: "Installation included. Access points and in-wall cabling not included."
-grand_titre: "Wi-Fi that reaches your whole office."
+grand_titre: "Wi-Fi that reaches everywhere, at home or at the office."
 intro: "We install and set up your network, with the access points you already have or the ones you buy."
-description: "Reliable Wi-Fi across your Winnipeg office: $149 for the first access point, $59 for each one after."
+description: "Reliable Wi-Fi across your Winnipeg home or office: $149 for the first access point, $59 for each one after."
 inclus:
   - "Choosing where the access points go"
   - "Mounting, connection and setup"

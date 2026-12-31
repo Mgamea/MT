@@ -3,8 +3,8 @@ slug: "repair"
 code: "rep"
 titre: "Device repair"
 resume: "Computers, laptops, tablets and phones."
-ordre: 4
-groupe: "soutien"
+ordre: 9
+groupe: "materiel"
 photo: "rep"
 unite: "By quote"
 pas: 1

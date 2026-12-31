@@ -1,10 +1,10 @@
 ---
-slug: "workstation-setup"
+slug: "computer-setup"
 code: "ps"
-titre: "Workstation setup"
+titre: "Computer setup"
 resume: "Configuration, software and moving your files."
-ordre: 3
-groupe: "soutien"
+ordre: 11
+groupe: "materiel"
 photo: "ps"
 prix: 79
 unite: "per computer"
@@ -22,7 +22,7 @@ inclus:
 lies:
   - "reseau-wifi"
   - "formation"
-  - "depannage-au-bureau"
+  - "depannage-sur-place"
 ---
 
 ## When to get in touch

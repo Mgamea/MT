@@ -4,7 +4,7 @@ code: "rm"
 titre: "Remote support"
 resume: "A slow computer, stuck email, a silent printer."
 ordre: 1
-groupe: "soutien"
+groupe: "ti"
 photo: "rm"
 prix: 25
 unite: "an hour"
@@ -20,7 +20,7 @@ inclus:
   - "Updates and clean-up"
   - "A summary of what was done"
 lies:
-  - "depannage-au-bureau"
+  - "depannage-sur-place"
   - "conseil-securite"
   - "formation"
 ---

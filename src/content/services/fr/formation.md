@@ -3,8 +3,8 @@ slug: "formation"
 code: "tr"
 titre: "Formation de votre équipe"
 resume: "En français ou en anglais, sur vos propres outils."
-ordre: 5
-groupe: "soutien"
+ordre: 7
+groupe: "logiciels"
 photo: "tr"
 prix: 45
 unite: "l’heure"

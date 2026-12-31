@@ -4,13 +4,13 @@ code: "cs"
 titre: "Consulting and security"
 resume: "Take stock before you buy or change."
 ordre: 8
-groupe: "securite"
+groupe: "conseil"
 photo: "cs"
 prix: 45
 unite: "an hour"
 pas: 1
 deplacement: false
-note: "Remotely or at your office."
+note: "Remotely or on site."
 grand_titre: "Clear advice, with nothing to sell you."
 intro: "We don’t sell hardware. Our advice is only about what is useful to you."
 description: "Independent advice on your technology and security in Winnipeg. $45 an hour, with no hardware to sell you."

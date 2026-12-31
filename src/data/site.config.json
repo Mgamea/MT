@@ -1,94 +1,204 @@
 {
-  "mode_demo": false,
-  "url": "https://mougatechsolutions.ca",
-  "nom_marque": "MougaTech Solutions",
-  "slogan": { "fr": "Propulsez vos idées", "en": "Empower your ideas" },
+  "mode_demo": true,
+  "marque": "MougaTech Solutions",
+  "domaine": "https://mougatechsolutions.ca/",
+  "langues_par_defaut": [
+    "fr",
+    "en"
+  ],
+  "segments_cibles": [
+    "Particuliers / Individuals",
+    "Petites entreprises / Small Businesses (PME)"
+  ],
+  "slogan": {
+    "fr": "Propulsez vos idées",
+    "en": "Empower your ideas"
+  },
   "description": {
-    "fr": "Soutien, réparation, réseau et sécurité informatique pour les entreprises de Winnipeg, en français et en anglais. Soumission écrite avant le travail.",
-    "en": "IT support, repair, networks and security for Winnipeg businesses, in English and French. A written quote before any work."
+    "fr": "Soutien informatique pour les particuliers et les petites entreprises de Winnipeg : dépannage, logiciels, conseil et matériel. En français et en anglais, avec un devis écrit.",
+    "en": "IT support for individuals and small businesses in Winnipeg: repairs, software, advice and hardware help. In English and French, with a written quote."
   },
-  "email": "contact@mougatechsolutions.ca",
-  "tel_ventes": "",
-  "tel_support": "",
-  "adresse_siege": { "rue": "", "ville": "Winnipeg", "province": "MB", "code_postal": "", "pays": "CA" },
-  "heures": {
-    "texte": { "fr": "Du lundi au vendredi, de 8 h à 18 h", "en": "Monday to Friday, 8 a.m. to 6 p.m." },
-    "schema": "Mo-Fr 08:00-18:00"
+  "contact": {
+    "tel_support": "[TEL_SUPPORT]",
+    "tel_ventes": "[TEL_VENTES]",
+    "email": "contact@mougatechsolutions.ca",
+    "adresse": "[ADRESSE]",
+    "code_postal": "",
+    "zone_locale": "Winnipeg, Manitoba",
+    "horaires": {
+      "fr": "Du lundi au vendredi, de 8 h à 18 h",
+      "en": "Monday to Friday, 8 a.m. to 6 p.m."
+    },
+    "horaires_schema": "Mo-Fr 08:00-18:00"
   },
-  "delais": { "reponse": { "fr": "2 heures ouvrables", "en": "2 business hours" } },
+  "delais": {
+    "reponse": {
+      "fr": "2 heures ouvrables",
+      "en": "2 business hours"
+    }
+  },
   "deplacement": 10,
-  "cta": {
-    "prix": { "fr": "Obtenir un prix", "en": "Get pricing" },
-    "rdv": { "fr": "Diagnostic gratuit", "en": "Free checkup" }
+  "zones_desservies": [
+    {
+      "nom": "Winnipeg",
+      "slug": "winnipeg",
+      "principale": true,
+      "resume_fr": "Winnipeg est notre base. Quand un problème ne se règle pas à distance, un technicien certifié vient chez vous ou à votre bureau, pour 10 $ de déplacement par visite.",
+      "resume_en": "Winnipeg is our base. When a problem can’t be fixed remotely, a certified technician comes to your home or office, for $10 travel per visit.",
+      "lat": 49.8951,
+      "lng": -97.1384
+    },
+    {
+      "nom": "Brandon",
+      "slug": "brandon",
+      "principale": false,
+      "resume_fr": "À Brandon, l’essentiel se règle à distance, au même prix qu’à Winnipeg. Si une visite est nécessaire, son prix est écrit dans votre devis.",
+      "resume_en": "In Brandon, most problems are fixed remotely, at the same price as in Winnipeg. If a visit is needed, its price is written in your quote.",
+      "lat": 49.8485,
+      "lng": -99.9501
+    },
+    {
+      "nom": "Steinbach",
+      "slug": "steinbach",
+      "principale": false,
+      "resume_fr": "Pour les commerces, ateliers et bureaux de Steinbach : du soutien à distance d’abord, et des visites regroupées pour limiter le déplacement.",
+      "resume_en": "For shops, workshops and offices in Steinbach: remote support first, and grouped visits to keep travel down.",
+      "lat": 49.5258,
+      "lng": -96.6839
+    },
+    {
+      "nom": "Portage-la-Prairie",
+      "nom_en": "Portage la Prairie",
+      "slug": "portage-la-prairie",
+      "principale": false,
+      "resume_fr": "À Portage-la-Prairie, nous réglons vos postes, vos accès et vos sauvegardes à distance. Une installation de réseau se planifie avec un devis écrit.",
+      "resume_en": "In Portage la Prairie, we take care of your computers, access and backups remotely. A network installation is planned with a written quote.",
+      "lat": 49.9728,
+      "lng": -98.2926
+    }
+  ],
+  "cta_principal": {
+    "devis_fr": "Demander un devis",
+    "devis_en": "Get a Quote",
+    "consultation_fr": "Consultation initiale gratuite",
+    "consultation_en": "Free Initial Consultation",
+    "consultation_court_fr": "Consultation gratuite",
+    "consultation_court_en": "Free consultation"
   },
   "lien_calendrier": "",
-  "reseaux_sociaux": { "linkedin": "", "facebook": "", "youtube": "" },
+  "etapes_consultation": [
+    {
+      "titre": {
+        "fr": "Prise de contact rapide",
+        "en": "A quick first contact"
+      },
+      "duree": {
+        "fr": "1 min",
+        "en": "1 min"
+      },
+      "texte": {
+        "fr": "Votre nom, votre courriel et ce qui vous dérange. Nous répondons en 2 heures ouvrables.",
+        "en": "Your name, your email and what is bothering you. We reply within 2 business hours."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Diagnostic des besoins",
+        "en": "A look at your needs"
+      },
+      "duree": {
+        "fr": "30 min, à distance",
+        "en": "30 min, remotely"
+      },
+      "texte": {
+        "fr": "Nous regardons ensemble l’appareil, les sauvegardes et les accès.",
+        "en": "Together we look at the device, the backups and the access."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Plan d’action clair",
+        "en": "A clear action plan"
+      },
+      "duree": {
+        "fr": "1 page",
+        "en": "1 page"
+      },
+      "texte": {
+        "fr": "Vos trois priorités, en mots simples. La page est à vous.",
+        "en": "Your three priorities, in plain words. The page is yours."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Proposition transparente",
+        "en": "A transparent proposal"
+      },
+      "duree": {
+        "fr": "sans obligation",
+        "en": "no obligation"
+      },
+      "texte": {
+        "fr": "Un devis écrit pour ce que vous voulez nous confier. Rien ne commence sans votre accord.",
+        "en": "A written quote for what you want us to handle. Nothing starts until you agree."
+      }
+    }
+  ],
+  "reseaux_sociaux": {
+    "linkedin": "",
+    "facebook": "",
+    "youtube": ""
+  },
   "certificats": {
-    "fr": ["Google IT Support", "Administration Moodle", "Administration système et réseau (LinkedIn)"],
-    "en": ["Google IT Support", "Moodle administration", "System and network administration (LinkedIn)"]
+    "fr": [
+      "Google IT Support",
+      "Administration Moodle",
+      "Administration système et réseau (LinkedIn)"
+    ],
+    "en": [
+      "Google IT Support",
+      "Moodle administration",
+      "System and network administration (LinkedIn)"
+    ]
   },
   "conformite_locale": [
     {
-      "sigle": { "fr": "LPRPDE (PIPEDA)", "en": "PIPEDA" },
-      "texte": { "fr": "Loi fédérale sur les renseignements personnels dans le secteur privé.", "en": "Federal law on personal information in the private sector." }
-    },
-    {
-      "sigle": { "fr": "PHIA (Manitoba)", "en": "PHIA (Manitoba)" },
-      "texte": { "fr": "Loi du Manitoba sur les renseignements médicaux personnels.", "en": "Manitoba law on personal health information." }
-    }
-  ],
-  "kpi": {
-    "annees_experience": { "valeur": "", "libelle": { "fr": "années d’expérience", "en": "years of experience" } },
-    "note_moyenne": { "valeur": "", "libelle": { "fr": "note moyenne des clients", "en": "average client rating" } },
-    "satisfaction_client": { "valeur": "", "libelle": { "fr": "de clients satisfaits", "en": "satisfied clients" } },
-    "distinctions": { "valeur": "", "libelle": { "fr": "distinction reçue", "en": "award received" } }
-  },
-  "reperes": [
-    { "valeur": { "fr": "2 h ouvrables", "en": "2 business hours" }, "libelle": { "fr": "pour une première réponse", "en": "to a first reply" } },
-    { "valeur": { "fr": "25 $ l’heure", "en": "$25 an hour" }, "libelle": { "fr": "pour un dépannage à distance", "en": "for remote support" } },
-    { "valeur": { "fr": "0 contrat", "en": "No contract" }, "libelle": { "fr": "obligatoire pour un dépannage", "en": "required for a repair" } },
-    { "valeur": { "fr": "2 langues", "en": "2 languages" }, "libelle": { "fr": "du premier message à la facture", "en": "from first message to invoice" } }
-  ],
-  "villes_desservies": [
-    {
-      "nom": "Winnipeg", "slug": "winnipeg", "bureau": true, "lat": 49.8951, "lng": -97.1384,
-      "description_locale": {
-        "fr": "MougaTech est basée à Winnipeg. Quand un problème ne se règle pas à distance, un technicien certifié vient à votre bureau, pour 10 $ de déplacement par visite.",
-        "en": "MougaTech is based in Winnipeg. When a problem can’t be fixed remotely, a certified technician comes to your office, for $10 travel per visit."
+      "sigle": {
+        "fr": "LPRPDE (PIPEDA)",
+        "en": "PIPEDA"
+      },
+      "texte": {
+        "fr": "Loi fédérale sur les renseignements personnels dans le secteur privé.",
+        "en": "Federal law on personal information in the private sector."
       }
     },
     {
-      "nom": "Brandon", "slug": "brandon", "bureau": false, "lat": 49.8485, "lng": -99.9501,
-      "description_locale": {
-        "fr": "À Brandon, l’essentiel se règle à distance, au même prix qu’à Winnipeg. Si une visite est nécessaire, son prix est écrit dans votre soumission.",
-        "en": "In Brandon, most problems are fixed remotely, at the same price as in Winnipeg. If a visit is needed, its price is written in your quote."
-      }
-    },
-    {
-      "nom": "Steinbach", "slug": "steinbach", "bureau": false, "lat": 49.5258, "lng": -96.6839,
-      "description_locale": {
-        "fr": "Pour les commerces, ateliers et bureaux de Steinbach : du soutien à distance d’abord, et des visites regroupées pour limiter le déplacement.",
-        "en": "For shops, workshops and offices in Steinbach: remote support first, and grouped visits to keep travel down."
-      }
-    },
-    {
-      "nom": { "fr": "Portage-la-Prairie", "en": "Portage la Prairie" }, "slug": "portage-la-prairie", "bureau": false, "lat": 49.9728, "lng": -98.2926,
-      "description_locale": {
-        "fr": "À Portage-la-Prairie, nous réglons vos postes, vos accès et vos sauvegardes à distance. Une installation de réseau se planifie avec une soumission écrite.",
-        "en": "In Portage la Prairie, we take care of your computers, access and backups remotely. A network installation is planned with a written quote."
+      "sigle": {
+        "fr": "PHIA (Manitoba)",
+        "en": "PHIA (Manitoba)"
+      },
+      "texte": {
+        "fr": "Loi du Manitoba sur les renseignements médicaux personnels.",
+        "en": "Manitoba law on personal health information."
       }
     }
-  ],
-  "etapes_decouverte": [
-    { "titre": { "fr": "Vous écrivez", "en": "You write to us" }, "duree": { "fr": "1 min", "en": "1 min" }, "texte": { "fr": "Votre nom, votre courriel et ce qui vous dérange.", "en": "Your name, your email and what is bothering you." } },
-    { "titre": { "fr": "Nous fixons un moment", "en": "We set a time" }, "duree": { "fr": "2 h ouvrables", "en": "2 business hours" }, "texte": { "fr": "Vous recevez une réponse par courriel avec une heure proposée.", "en": "You get an email reply with a suggested time." } },
-    { "titre": { "fr": "Nous regardons ensemble", "en": "We look together" }, "duree": { "fr": "30 min, à distance", "en": "30 min, remotely" }, "texte": { "fr": "Mots de passe, sauvegardes, mises à jour et accès encore ouverts.", "en": "Passwords, backups, updates and access left open." } },
-    { "titre": { "fr": "Vous gardez votre plan", "en": "You keep your plan" }, "duree": { "fr": "1 page", "en": "1 page" }, "texte": { "fr": "Vos trois priorités. Elles sont à vous, même si vous n’achetez rien.", "en": "Your three priorities. They are yours, even if you buy nothing." } }
   ],
   "guide": {
-    "titre": { "fr": "La panne du lundi matin", "en": "The Monday morning outage" },
-    "sous_titre": { "fr": "12 vérifications à faire avant qu’elle arrive", "en": "12 checks to do before it happens" },
-    "texte": { "fr": "Un guide de deux pages à remplir avec votre équipe. En une demi-heure, vous savez ce qui vous manque.", "en": "A two-page guide to fill in with your team. In half an hour, you know what is missing." },
-    "fichier": { "fr": "/pdf/guide-panne-du-lundi.pdf", "en": "/pdf/monday-outage-guide.pdf" }
+    "titre": {
+      "fr": "La panne du lundi matin",
+      "en": "The Monday morning outage"
+    },
+    "sous_titre": {
+      "fr": "12 vérifications à faire avant qu’elle arrive",
+      "en": "12 checks to do before it happens"
+    },
+    "texte": {
+      "fr": "Un guide de deux pages à remplir avec votre équipe. En une demi-heure, vous savez ce qui vous manque.",
+      "en": "A two-page guide to fill in with your team. In half an hour, you know what is missing."
+    },
+    "fichier": {
+      "fr": "/pdf/guide-panne-du-lundi.pdf",
+      "en": "/pdf/monday-outage-guide.pdf"
+    }
   }
 }

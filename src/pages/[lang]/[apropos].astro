@@ -2,14 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import EntetePage from '../../components/EntetePage.astro';
 import Appel from '../../components/Appel.astro';
-import { site, pages, autre, dire, dit, lien } from '../../lib/site';
+import { site, pages, autre, dire, dit, lien, contact } from '../../lib/site';
 export const getStaticPaths = () => pages('apropos', 'apropos');
 const { lang } = Astro.props, t = dire(lang);
 const histoire = t(
   ['Une petite entreprise a les mêmes problèmes informatiques qu’une grande, mais pas de service informatique pour les régler. Souvent, elle ne sait ni à qui s’adresser, ni combien ça va coûter.', 'Notre fondateur a installé des postes de travail et des serveurs, soutenu des utilisateurs au quotidien et rédigé des guides pour eux. Il a créé MougaTech pour offrir ce soutien aux entreprises de Winnipeg, en français et en anglais, avec des prix visibles dès le départ.'],
   ['A small business has the same computer problems as a large one, but no IT department to fix them. Often it doesn’t know who to ask or what it will cost.', 'Our founder has set up workstations and servers, supported users day to day and written guides for them. He started MougaTech to bring that support to Winnipeg businesses, in English and French, with prices you can see up front.']);
 const engagements = t(
-  [['Le prix avant le travail', 'Vous recevez une soumission écrite. Rien ne commence sans votre accord.'], ['Une réponse en 2 heures ouvrables', 'Du lundi au vendredi, de 8 h à 18 h.'], ['Des mots simples', 'Nous expliquons le problème sans jargon, en français ou en anglais.'], ['Vos accès restent à vous', 'La configuration de votre réseau et vos accès vous sont remis.'], ['Des conseils sans vente cachée', 'Nous ne vendons pas de matériel. Nous n’avons rien à gagner sur ce que vous achetez.']],
+  [['Le prix avant le travail', 'Vous recevez un devis écrit. Rien ne commence sans votre accord.'], ['Une réponse en 2 heures ouvrables', 'Du lundi au vendredi, de 8 h à 18 h.'], ['Des mots simples', 'Nous expliquons le problème sans jargon, en français ou en anglais.'], ['Vos accès restent à vous', 'La configuration de votre réseau et vos accès vous sont remis.'], ['Des conseils sans vente cachée', 'Nous ne vendons pas de matériel. Nous n’avons rien à gagner sur ce que vous achetez.']],
   [['The price before the work', 'You get a written quote. Nothing starts until you agree.'], ['A reply within 2 business hours', 'Monday to Friday, 8 a.m. to 6 p.m.'], ['Plain words', 'We explain the problem without jargon, in English or French.'], ['Your access stays yours', 'You are given your network setup and your access.'], ['Advice with nothing to sell', 'We don’t sell hardware. We gain nothing from what you buy.']]);
 const limites = t(['Pas de service 24/7. Le soir et la fin de semaine, votre message est lu le jour ouvrable suivant.', 'Pas de vente d’ordinateurs ni de licences.', 'Pas de contrat obligatoire pour un dépannage.'], ['No 24/7 service. Evening and weekend messages are read the next business day.', 'No sales of computers or licences.', 'No contract required for a repair.']);
 ---

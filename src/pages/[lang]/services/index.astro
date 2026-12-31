@@ -3,14 +3,17 @@ import Layout from '../../../layouts/Layout.astro';
 import EntetePage from '../../../components/EntetePage.astro';
 import Photo from '../../../components/Photo.astro';
 import Appel from '../../../components/Appel.astro';
-import { langues, autre, dire, lien, services, prixDe, type Lang } from '../../../lib/site';
+import { langues, autre, dire, lien, services, poles, prixDe, type Lang } from '../../../lib/site';
 export const getStaticPaths = () => langues.map((lang) => ({ params: { lang } }));
-const lang = Astro.params.lang as Lang, t = dire(lang), offre = await services(lang);
+const lang = Astro.params.lang as Lang, t = dire(lang), offre = await services(lang), liste = poles(lang);
 ---
-<Layout lang={lang} alt={lien(autre(lang), 'services')} titre={t('Services informatiques à Winnipeg', 'IT services in Winnipeg')} description={t('Dépannage, réparation, postes, Wi-Fi, serveurs, sécurité et formation à Winnipeg, avec des tarifs affichés.', 'Support, repair, computers, Wi-Fi, servers, security and training in Winnipeg, with posted rates.')}>
-  <EntetePage titre={t('Nos services', 'Our services')} intro={t('Des services seulement, sans matériel à vendre. Chaque travail commence par une soumission écrite.', 'Services only, with no hardware to sell. Every job starts with a written quote.')}><p class="mt-7"><a class="btn btn-orange" href={lien(lang, 'prix')}>{t('Calculer mon prix', 'Work out my price')}</a></p></EntetePage>
-  <section class="bande-y"><ul class="cadre grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-    {offre.map(({ data: d }) => <li><a class="group block" href={lien(lang, 'services', d.slug)}><span class="block aspect-3/2 overflow-hidden rounded-md"><Photo nom={d.photo} sizes="(min-width:1024px) 32vw, (min-width:640px) 48vw, 100vw" /></span><h2 class="t3 mt-4 group-hover:underline">{d.titre}</h2><p class="mt-1.5 text-doux">{d.resume}</p><p class="mt-2">{d.prix === undefined ? d.unite : <><b class="font-semibold">{prixDe(d, lang)}</b> <span class="text-doux">{d.unite}</span></>}</p></a></li>)}
-  </ul></section>
+<Layout lang={lang} alt={lien(autre(lang), 'services')} titre={t('Services informatiques à Winnipeg', 'IT services in Winnipeg')} description={t('Services TI, logiciels, conseil et matériel à Winnipeg, pour les particuliers et les petites entreprises.', 'IT services, software, consulting and hardware help in Winnipeg, for individuals and small businesses.')}>
+  <EntetePage titre={t('Nos services', 'Our services')} intro={t('Pour la maison et la petite entreprise. Chaque travail commence par un devis écrit.', 'For homes and small businesses. Every job starts with a written quote.')}>
+    <ul class="mt-7 flex flex-wrap gap-x-7 gap-y-2">{liste.map((p) => <li><a class="lien inline-block py-1.5" href={`#${p.id}`}>{p.nom}</a></li>)}</ul>
+  </EntetePage>
+  {liste.map((p) => <section class="bande-y even:bg-bande" id={p.id}><div class="cadre">
+    <h2 class="t2">{p.nom}</h2><p class="mt-3 text-xl text-doux">{p.texte}</p>
+    <ul class="mt-9 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">{offre.filter((s) => s.data.groupe === p.id).map(({ data: d }) => <li><a class="group block" href={lien(lang, 'services', d.slug)}><span class="block aspect-3/2 overflow-hidden rounded-md"><Photo nom={d.photo} sizes="(min-width:1024px) 32vw, (min-width:640px) 48vw, 100vw" /></span><h3 class="t3 mt-4 group-hover:underline">{d.titre}</h3><p class="mt-1.5 text-doux">{d.resume}</p><p class="mt-2">{d.prix === undefined ? d.unite : <><b class="font-semibold">{prixDe(d, lang)}</b> <span class="text-doux">{d.unite}</span></>}</p></a></li>)}</ul>
+  </div></section>)}
   <Appel lang={lang} />
 </Layout>

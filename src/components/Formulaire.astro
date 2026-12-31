@@ -1,18 +1,19 @@
 ---
 // Formulaires reçus par Netlify Forms. Si Netlify ne les prend pas en charge, scripts/formulaires.ts ouvre le courriel du visiteur.
-import { site, services, legal, dire, dit, type Lang } from '../lib/site';
-interface Props { id: string; type: 'diagnostic' | 'prix'; lang: Lang }
+import { contact, cta, services, legal, dire, type Lang } from '../lib/site';
+interface Props { id: string; type: 'consultation' | 'devis'; lang: Lang }
 const { id, type, lang } = Astro.props, t = dire(lang), liste = await services(lang);
-const label = 'mt-4 block text-base font-medium', prix = type === 'prix';
+const label = 'mt-4 block text-base font-medium', devis = type === 'devis';
 const confidentialite = (await legal(lang)).find((p) => p.nom === 'confidentialite')!;
 ---
-<form name={type} method="POST" action={`/${lang}/${t('merci', 'thank-you')}/`} data-netlify="true" netlify-honeypot="site_web" data-courriel={site.email} data-secours={t('Il reste une étape : envoyez le message qui vient de s’ouvrir dans votre application de courriel. Rien ne s’ouvre ? Écrivez à', 'One step left: send the message that just opened in your email app. Nothing opened? Write to')}>
+<form name={type} method="POST" action={`/${lang}/${t('merci', 'thank-you')}/`} data-netlify="true" netlify-honeypot="site_web" data-courriel={contact.email} data-secours={t('Il reste une étape : envoyez le message qui vient de s’ouvrir dans votre application de courriel. Rien ne s’ouvre ? Écrivez à', 'One step left: send the message that just opened in your email app. Nothing opened? Write to')}>
   <input type="hidden" name="form-name" value={type} /><input type="hidden" name="langue" value={lang} />
   <p hidden><label>{t('Laissez ce champ vide', 'Leave this empty')} <input name="site_web" tabindex="-1" autocomplete="off" /></label></p>
   <label class={`${label} !mt-0`} for={`${id}-nom`}>{t('Nom', 'Name')}</label><input class="champ" id={`${id}-nom`} name="nom" autocomplete="name" required />
   <label class={label} for={`${id}-courriel`}>{t('Courriel', 'Email')}</label><input class="champ" id={`${id}-courriel`} name="courriel" type="email" autocomplete="email" required />
+  <fieldset class="mt-4"><legend class="text-base font-medium">{t('C’est pour', 'This is for')}</legend><div class="mt-1 flex flex-wrap gap-x-7">{[['maison', t('La maison', 'Home')], ['entreprise', t('Une entreprise', 'A business')]].map(([k, n], i) => <label class="flex min-h-11 items-center gap-2.5 text-base"><input type="radio" name="client" value={n} checked={i === 0} class="h-5 w-5 accent-orange" id={`${id}-${k}`} />{n}</label>)}</div></fieldset>
   <label class={label} for={`${id}-tel`}>{t('Votre téléphone (facultatif)', 'Your phone (optional)')}</label><input class="champ" id={`${id}-tel`} name="telephone" type="tel" autocomplete="tel" />
-  {prix ? (
+  {devis ? (
     <>
       <label class={label} for={`${id}-service`}>Service</label>
       <select class="champ" id={`${id}-service`} name="service"><option>{t('Autre ou je ne sais pas', 'Other or not sure')}</option>{liste.map((s) => <option data-code={s.data.code}>{s.data.titre}</option>)}</select>
@@ -27,7 +28,7 @@ const confidentialite = (await legal(lang)).find((p) => p.nom === 'confidentiali
       <label class={label} for={`${id}-besoin`}>{t('Ce qui vous dérange (facultatif)', 'What is bothering you (optional)')}</label><textarea class="champ" id={`${id}-besoin`} name="besoin" rows="2"></textarea>
     </>
   )}
-  <button class="btn btn-orange mt-6 w-full">{prix ? t('Demander une soumission', 'Request a quote') : t('Demander mon diagnostic gratuit', 'Book my free checkup')}</button>
+  <button class="btn btn-orange mt-6 w-full">{devis ? cta(lang).devis : t('Demander ma consultation gratuite', 'Book my free consultation')}</button>
   <p class="mt-4 rounded-md bg-white p-4 text-base text-nuit" role="status" data-etat hidden></p>
   <p class="mt-3 text-base text-doux">{t('Vos coordonnées servent seulement à vous répondre.', 'We use your details only to reply to you.')} <a class="underline" href={`/${lang}/${confidentialite.data.slug}/`}>{confidentialite.data.titre}</a></p>
 </form>

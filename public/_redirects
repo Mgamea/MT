@@ -1,12 +1,17 @@
-/fr/bilan-gratuit/*        /fr/diagnostic-gratuit/       301
-/fr/comment-ca-se-passe/*  /fr/ressources/               301
-/fr/comment-ca-fonctionne/* /fr/ressources/              301
-/en/how-it-works/*         /en/resources/                301
-/fr/reparation/*           /fr/services/reparation/      301
-/en/repair/*               /en/services/repair/          301
-/fr/contact/*              /fr/obtenir-un-prix/          301
-/en/contact/*              /en/get-pricing/              301
-/contact                   /en/get-pricing/              301
-/contact.html              /en/get-pricing/              301
-/                          /fr/                          302  Language=fr
-/                          /en/                          302
+/fr/bilan-gratuit/*         /fr/consultation-gratuite/     301
+/fr/diagnostic-gratuit/*    /fr/consultation-gratuite/     301
+/en/free-checkup/*          /en/free-consultation/         301
+/fr/comment-ca-se-passe/*   /fr/ressources/                301
+/fr/comment-ca-fonctionne/* /fr/ressources/                301
+/en/how-it-works/*          /en/resources/                 301
+/fr/reparation/*            /fr/services/reparation/       301
+/en/repair/*                /en/services/repair/           301
+/fr/services/depannage-au-bureau/* /fr/services/depannage-sur-place/ 301
+/en/services/office-wifi/*  /en/services/wifi/             301
+/en/services/workstation-setup/* /en/services/computer-setup/ 301
+/fr/contact/*               /fr/demander-un-devis/         301
+/en/contact/*               /en/get-a-quote/               301
+/contact                    /en/get-a-quote/               301
+/contact.html               /en/get-a-quote/               301
+/                           /fr/                           302  Language=fr
+/                           /en/                           302

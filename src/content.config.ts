@@ -9,15 +9,15 @@ const exemple = z.boolean().default(false);
 export const collections = {
   services: defineCollection({ loader: md('services'), schema: z.object({
     slug: z.string(), code: z.string(), titre: z.string(), resume: z.string(), ordre: z.number(),
-    groupe: z.enum(['soutien', 'infrastructure', 'securite']), photo: z.string(),
-    // Sans « prix », le site affiche « unite » (par exemple « Sur soumission »). prix_premier : prix de la première unité, si différent.
+    groupe: z.enum(['ti', 'logiciels', 'conseil', 'materiel']), photo: z.string(),
+    // Sans « prix », le site affiche « unite » (par exemple « Sur devis »). prix_premier : prix de la première unité, si différent.
     prix: z.number().optional(), prix_premier: z.number().optional(), unite: z.string(), pas: z.number(), deplacement: z.boolean(), note: z.string(),
     grand_titre: z.string(), intro: z.string(), description: z.string(), inclus: z.array(z.string()), lies: z.array(z.string()),
   }) }),
-  secteurs: defineCollection({ loader: md('secteurs'), schema: z.object({
+  segments: defineCollection({ loader: md('segments'), schema: z.object({
     slug: z.string(),
     titre: z.string(), resume: z.string(), ordre: z.number(),
-    type: z.enum(['industrie', 'taille']),
+    type: z.enum(['public', 'secteur']),
     enjeux: z.array(z.object({ titre: z.string(), texte: z.string() })),
     services: z.array(z.string()),
     faq: z.array(z.object({ question: z.string(), reponse: z.string() })).default([]),
@@ -25,7 +25,7 @@ export const collections = {
   'etudes-de-cas': defineCollection({ loader: md('etudes-de-cas'), schema: z.object({
     slug: z.string(),
     titre: z.string(), client: z.string(), secteur: z.string(), ordre: z.number(),
-    resume: z.string(), probleme: z.string(), solution: z.string(),
+    resume: z.string(), probleme: z.string(), solution: z.string(), resultat: z.string(),
     pdf: z.string().optional(), exemple,
   }) }),
   temoignages: defineCollection({ loader: md('temoignages'), schema: z.object({

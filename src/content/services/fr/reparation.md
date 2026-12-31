@@ -3,16 +3,16 @@ slug: "reparation"
 code: "rep"
 titre: "Réparation d’appareils"
 resume: "Ordinateurs, portables, tablettes et téléphones."
-ordre: 4
-groupe: "soutien"
+ordre: 9
+groupe: "materiel"
 photo: "rep"
-unite: "Sur soumission"
+unite: "Sur devis"
 pas: 1
 deplacement: false
-note: "Vous recevez une soumission écrite avant toute réparation."
+note: "Vous recevez un devis écrit avant toute réparation."
 grand_titre: "Réparation d’ordinateurs, de portables, de tablettes et de téléphones."
 intro: "Dites-nous quel appareil ne va pas et ce qui se passe. Vous connaissez le prix avant que la réparation commence."
-description: "Réparation d’ordinateurs, de portables, de tablettes et de téléphones à Winnipeg, en français et en anglais. Soumission écrite avant toute réparation."
+description: "Réparation d’ordinateurs, de portables, de tablettes et de téléphones à Winnipeg, en français et en anglais. Devis écrit avant toute réparation."
 inclus:
   - "Ordinateurs : Ne démarre plus, s’éteint ou redémarre seul, lenteur, virus, Windows bloqué, pièce défectueuse"
   - "Portables : Écran cassé ou noir, batterie qui ne tient plus, clavier ou prise de charge, surchauffe et bruit"
@@ -27,7 +27,7 @@ lies:
 ## Comment ça se fait
 
 1. **Décrivez l’appareil.** La marque, le modèle et le problème. Quelques mots suffisent.
-2. **Recevez la soumission.** Le prix du travail et de la pièce, s’il en faut une. Rien n’est commandé sans votre accord.
+2. **Recevez le devis.** Le prix du travail et de la pièce, s’il en faut une. Rien n’est commandé sans votre accord.
 3. **Reprenez votre appareil.** Nous le testons avec vous avant de vous le rendre.
 
 ## Avant de nous le confier

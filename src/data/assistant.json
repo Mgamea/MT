@@ -3,13 +3,13 @@
     "open": "Poser une question",
     "title": "Assistant MougaTech",
     "note": "Assistant automatisé. Vos messages restent dans votre navigateur.",
-    "noteAi": "Assistant IA. Vos messages sont traités par Claude (Anthropic). Il peut se tromper : la soumission écrite fait foi. N’écrivez pas de mot de passe.",
+    "noteAi": "Assistant IA. Vos messages sont traités par Claude (Anthropic). Il peut se tromper : le devis écrit fait foi. N’écrivez pas de mot de passe.",
     "wait": "Un instant…",
     "close": "Fermer l’assistant",
     "input": "Votre question",
     "send": "Envoyer",
     "hello": "Bonjour ! Je peux vous donner un prix, expliquer un service ou vous mettre en contact avec nous.",
-    "add": "Ajouter à ma soumission",
+    "add": "Ajouter à mon devis",
     "see": "Voir le service",
     "added": "C’est ajouté à votre estimation.",
     "request": "Envoyer ma demande",
@@ -18,19 +18,19 @@
     "pass": "Transmettre ma question",
     "pick": "Quel service vous intéresse ?",
     "broken": "Le plus rapide est le dépannage à distance. Si l’ordinateur ne démarre plus, il faut une visite.",
-    "travel": "Le déplacement coûte 10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre soumission. À distance, il n’y en a pas.",
+    "travel": "Le déplacement coûte 10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre devis. À distance, il n’y en a pas.",
     "hours": "Nous travaillons du lundi au vendredi, de 8 h à 18 h, et nous répondons en 2 heures ouvrables. Nous n’offrons pas de service 24/7.",
     "contact": "Laissez-nous un message ou écrivez à contact@mougatechsolutions.ca. Nous répondons en 2 heures ouvrables, du lundi au vendredi.",
     "hardware": "Nous ne vendons pas de matériel. Nous installons et configurons celui que vous avez déjà ou que vous achetez ailleurs.",
-    "tax": "Aucune TPS n’est ajoutée pour le moment. Le prix final est écrit dans votre soumission.",
+    "tax": "Aucune TPS n’est ajoutée pour le moment. Le prix final est écrit dans votre devis.",
     "area": "Nous servons Winnipeg et le reste du Manitoba. Le dépannage à distance est aussi possible.",
-    "language": "Oui, nous travaillons en français et en anglais : échanges, soumissions et factures.",
+    "language": "Oui, nous travaillons en français et en anglais : échanges, devis et factures.",
     "who": "Le travail est fait par un technicien certifié : Google IT Support, administration Moodle, et administration système et réseau (LinkedIn).",
-    "free": "Le diagnostic dure 30 minutes, à distance, et il est gratuit. Vous gardez une page avec vos trois priorités.",
+    "free": "La consultation initiale dure 30 minutes, à distance, et elle est gratuite. Vous gardez une page avec vos trois priorités.",
     "hacked": "Débranchez l’ordinateur du réseau et du Wi-Fi, ne payez rien et n’effacez rien. Écrivez-nous depuis un autre appareil. Si c’est en dehors de nos heures et que de l’argent est en jeu, appelez aussi votre banque.",
     "thanks": "Avec plaisir !",
     "unknown": "Je n’ai pas la réponse à cette question. Je peux la transmettre à une personne, qui vous répondra en 2 heures ouvrables.",
-    "repair": "Oui, nous réparons les ordinateurs, les portables, les tablettes et les téléphones. Le prix est écrit dans une soumission avant toute réparation.",
+    "repair": "Oui, nous réparons les ordinateurs, les portables, les tablettes et les téléphones. Le prix est écrit dans un devis avant toute réparation.",
     "start": [
       [
         "prices",
@@ -42,7 +42,7 @@
       ],
       [
         "free",
-        "Diagnostic gratuit"
+        "Consultation gratuite"
       ],
       [
         "contact",
@@ -77,7 +77,7 @@
     "area": "We serve Winnipeg and the rest of Manitoba. Remote support is also available.",
     "language": "Yes, we work in English and French: messages, quotes and invoices.",
     "who": "The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).",
-    "free": "The checkup takes 30 minutes, remotely, and it’s free. You keep one page with your three priorities.",
+    "free": "The initial consultation takes 30 minutes, remotely, and it’s free. You keep one page with your three priorities.",
     "hacked": "Disconnect the computer from the network and Wi-Fi, pay nothing and delete nothing. Write to us from another device. If it’s outside our hours and money is at stake, call your bank too.",
     "thanks": "You’re welcome!",
     "unknown": "I don’t have the answer to that. I can pass it on to a person, who will reply within 2 business hours.",
@@ -93,7 +93,7 @@
       ],
       [
         "free",
-        "Free checkup"
+        "Free consultation"
       ],
       [
         "contact",

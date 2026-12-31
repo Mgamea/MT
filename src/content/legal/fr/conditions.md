@@ -1,21 +1,21 @@
 ---
 slug: "conditions"
 titre: "Conditions"
-description: "Les règles simples du site de MougaTech Solutions : prix affichés, soumission, déplacement et matériel."
+description: "Les règles simples du site de MougaTech Solutions : prix affichés, devis, déplacement et matériel."
 date: "Mise à jour : 31 décembre 2026"
 ---
 
 ## Les prix affichés
 
-Ce sont des estimations en dollars canadiens. Votre soumission écrite donne le prix final. Aucune TPS n’est ajoutée pour le moment.
+Ce sont des estimations en dollars canadiens. Votre devis écrit donne le prix final. Aucune TPS n’est ajoutée pour le moment.
 
-## La soumission
+## Le devis
 
 Le travail commence seulement après votre accord. Si le besoin change en cours de route, nous vous donnons le nouveau prix avant de continuer.
 
 ## Le déplacement
 
-10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre soumission.
+10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre devis.
 
 ## Le matériel et les licences
 
@@ -27,4 +27,4 @@ Nous répondons en 2 heures ouvrables, du lundi au vendredi, de 8 h à 18 h. Nou
 
 ## L’assistant et les conseils du site
 
-Ils donnent une information générale. Seule votre soumission écrite nous engage.
+Ils donnent une information générale. Seule votre devis écrit nous engage.

@@ -9,7 +9,7 @@ const charger = async () => { D ??= await fetch(`/assistant/${lang}.json`).then(
 const topics = [
   ['hacked', /pirat|hacke|hacked|ransom|rancon|arnaqu|scam|fraud|virus.*(argent|banque|money|bank)/],
   ['repair', /(telephone|cellulaire|\bcell|\bphones?\b|iphone|android|samsung|tablet|ipad)|(ecran|screen|batterie|battery|clavier|keyboard|charg).*(casse|broken|crack|fissur|noir|black|port|plus|won t|dead|faible|weak|remplac|replac)|(casse|broken|crack|fissur|remplac|replac).*(ecran|screen|batterie|battery|clavier|keyboard)|repar(er|ez|ation)|\brepairs?\b/],
-  ['free', /bilan|diagnostic gratuit|checkup|check up|gratuit|\bfree\b/],
+  ['free', /bilan|consultation|diagnostic gratuit|checkup|check up|gratuit|\bfree\b/],
   ['travel', /deplacement|travel|kilomet|frais de route/],
   ['tax', /\btaxe?s?\b|\btps\b|\btvd\b|\bgst\b|\brst\b|\bpst\b/],
   ['hours', /24 ?\/ ?7|24h|horaire|heures? d ouverture|ouvert|\bhours\b|\bopen\b|week ?end|fin de semaine|samedi|dimanche|saturday|sunday|\bdelai|response time|how fast|combien de temps/],
@@ -20,6 +20,9 @@ const topics = [
   ['contact', /contact|numero|phone number|(par|by|votre|your) (tele)?phone\b|appel|\bcall\b|parler|\btalk\b|speak|humain|human|quelqu un|someone|rendez|appointment|courriel vous|email you/],
 ];
 const kinds = [
+  ['sv', /sauvegarde|backup|(photo|fichier|file).*(perdu|lost|recuper|recover)/],
+  ['mn', /mise a niveau|upgrade|memoire|\bram\b|\bssd\b|windows 1[01]/],
+  ['log', /logiciel|software|programme|\bapp(lication)?s?\b|office 365|microsoft 365/],
   ['wf', /wi ?-?fi|internet|\bborne|point d acces|access point|sans fil|wireless/],
   ['pj', /serveur|server|infonuag|\bcloud|azure|\baws\b|google cloud|migration|sauvegarde|backup|reseau|network/],
   ['tr', /formation|former|training|\btrain\b|moodle|\bcours\b|course/],
@@ -44,11 +47,12 @@ function choices(list) {
 }
 const menu = () => choices(c.start.map(([k, l]) => [l, () => answer(k)]));
 const write = (text) => { const m = document.querySelector('#demande textarea'); if (m) { if (!m.value.includes(text)) m.value = [m.value.trim(), text].filter(Boolean).join('\n'); } else try { sessionStorage.setItem('mt-message', text); } catch {} return !!m; };
-const phones = () => D.telephones.map(([n, v, href]) => [`${n} : ${v}`, href]);
+const phones = () => D.telephones.filter((x) => x[2]).map(([n, v, href]) => [`${n} : ${v}`, href]);
 
 function service(k) {
   const s = D.services.find((x) => x.code === k);
   say(s.ligne);
+  if (!s.prix) return choices([[c.request, `${D.urls.prix}?service=${k}`], [c.see, s.url], [c.more, menu]]);
   choices([[c.add, () => {
     try { const q = JSON.parse(sessionStorage.getItem('mt-devis') || '{}'); if (!q[k]) q[k] = 1; sessionStorage.setItem('mt-devis', JSON.stringify(q)); } catch {}
     document.dispatchEvent(new CustomEvent('mt-ajout'));
@@ -56,8 +60,8 @@ function service(k) {
   }], [c.see, s.url], [c.more, menu]]);
 }
 function answer(k) {
-  if (k === 'prices') { say(c.pick); return choices(D.services.map((x) => [x.nom, () => (x.prix ? service(x.code) : answer('repair'))])); }
-  if (k === 'broken') { say(c.broken); return choices(D.services.filter((x) => ['rm', 'os', 'rep'].includes(x.code)).map((x) => [x.nom, () => (x.prix ? service(x.code) : answer('repair'))])); }
+  if (k === 'prices') { say(c.pick); return choices(D.services.map((x) => [x.nom, () => (x.code === 'rep' ? answer('repair') : service(x.code))])); }
+  if (k === 'broken') { say(c.broken); return choices(D.services.filter((x) => ['rm', 'os', 'rep'].includes(x.code)).map((x) => [x.nom, () => (x.code === 'rep' ? answer('repair') : service(x.code))])); }
   if (k === 'free') { say(c.free); return choices([[c.start[2][1], D.urls.rdv], [c.more, menu]]); }
   if (k === 'repair') { say(c.repair); return choices([[c.request, `${D.urls.prix}?service=rep`], [c.see, D.services.find((x) => x.code === 'rep').url], [c.more, menu]]); }
   say(c[k]);

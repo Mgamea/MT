@@ -4,13 +4,13 @@ code: "cs"
 titre: "Conseil et sécurité"
 resume: "Faire le point avant d’acheter ou de changer."
 ordre: 8
-groupe: "securite"
+groupe: "conseil"
 photo: "cs"
 prix: 45
 unite: "l’heure"
 pas: 1
 deplacement: false
-note: "À distance ou à votre bureau."
+note: "À distance ou sur place."
 grand_titre: "Un avis clair, sans rien à vous vendre."
 intro: "Nous ne vendons pas de matériel. Nos conseils portent seulement sur ce qui vous est utile."
 description: "Un avis indépendant sur votre informatique et votre sécurité, à Winnipeg. 45 $ l’heure, sans matériel à vous vendre."

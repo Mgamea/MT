@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EntetePage from '../../components/EntetePage.astro';
+import Estimation from '../../components/Estimation.astro';
+import Formulaire from '../../components/Formulaire.astro';
+import Tel from '../../components/Tel.astro';
+import { site, contact, visible, pages, autre, dire, dit, lien, telephones } from '../../lib/site';
+export const getStaticPaths = () => pages('devis', 'devis');
+const { lang } = Astro.props, t = dire(lang), terme = 'text-base text-doux';
+---
+<Layout lang={lang} alt={lien(autre(lang), 'devis')} titre={t('Devis et tarifs', 'Quotes and rates')} description={t('Calculez votre prix pour un dépannage, un ordinateur ou un Wi-Fi à Winnipeg, puis demandez un devis écrit.', 'Work out your price for support, a computer or Wi-Fi in Winnipeg, then ask for a written quote.')}>
+  <EntetePage titre={t('Un prix clair avant de commencer', 'A clear price before we start')} intro={t('Les tarifs sont des points de départ. Votre devis écrit confirme le prix.', 'Rates are starting points. Your written quote confirms the price.')} />
+  <section class="bande-y"><div class="cadre"><Estimation lang={lang} /></div></section>
+  <section class="bande-y bg-bande" id="demande"><div class="cadre grid items-start gap-14 lg:grid-cols-2">
+    <div><h2 class="t2">{t('Parlons de votre besoin', 'Tell us what you need')}</h2><p class="mt-5 max-w-[44ch] text-xl leading-normal text-doux">{t(`Quelques mots suffisent. Vous recevez une réponse en ${site.delais.reponse.fr}.`, `A few words are enough. You get a reply within ${site.delais.reponse.en}.`)}</p>
+      <dl class="mt-8 divide-y divide-trait border-y border-trait">
+        {telephones(lang).map((n) => <div class="py-4"><dt class={terme}>{n[0]}</dt><dd class="text-xl"><Tel n={n} seul /></dd></div>)}
+        <div class="py-4"><dt class={terme}>{t('Courriel', 'Email')}</dt><dd class="text-xl [overflow-wrap:anywhere]"><a class="lien" href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+        <div class="py-4"><dt class={terme}>{t('Heures', 'Hours')}</dt><dd>{dit(contact.horaires, lang)}</dd></div>
+        <div class="py-4"><dt class={terme}>{t('Lieu', 'Location')}</dt><dd>{visible(contact.adresse) && <>{contact.adresse}<br /></>}{contact.zone_locale}. {t('Ailleurs au Manitoba : à distance.', 'Elsewhere in Manitoba: remotely.')}</dd></div>
+      </dl></div>
+    <div class="rounded-lg bg-carte p-7 md:p-9"><Formulaire id="devis" type="devis" lang={lang} /></div>
+  </div></section>
+</Layout>

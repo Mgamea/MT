@@ -4,7 +4,7 @@ code: "rm"
 titre: "Dépannage à distance"
 resume: "Un ordinateur lent, un courriel bloqué, une imprimante muette."
 ordre: 1
-groupe: "soutien"
+groupe: "ti"
 photo: "rm"
 prix: 25
 unite: "l’heure"
@@ -20,7 +20,7 @@ inclus:
   - "Mises à jour et nettoyage"
   - "Un résumé de ce qui a été fait"
 lies:
-  - "depannage-au-bureau"
+  - "depannage-sur-place"
   - "conseil-securite"
   - "formation"
 ---
