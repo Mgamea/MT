@@ -3,7 +3,7 @@ slug: "on-site-support"
 code: "os"
 titre: "On-site support"
 resume: "When you need someone there."
-ordre: 2
+ordre: 6
 groupe: "ti"
 photo: "os"
 prix: 45

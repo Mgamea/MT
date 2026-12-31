@@ -3,9 +3,9 @@ slug: "computer-setup"
 code: "ps"
 titre: "Computer setup"
 resume: "Configuration, software and moving your files."
-ordre: 11
+ordre: 15
 groupe: "materiel"
-photo: "ps"
+photo: "ins"
 prix: 79
 unite: "per computer"
 pas: 1

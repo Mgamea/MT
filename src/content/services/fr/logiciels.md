@@ -3,7 +3,7 @@ slug: "installation-de-logiciels"
 code: "log"
 titre: "Installation et réglage de logiciels"
 resume: "Vos programmes installés, réglés et expliqués."
-ordre: 6
+ordre: 10
 groupe: "logiciels"
 photo: "log"
 unite: "Sur devis"

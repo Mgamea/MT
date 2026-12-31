@@ -3,7 +3,7 @@ slug: "sauvegarde-de-donnees"
 code: "sv"
 titre: "Sauvegarde de données"
 resume: "Une copie sûre de vos photos, dossiers et courriels."
-ordre: 3
+ordre: 7
 groupe: "ti"
 photo: "sv"
 prix: 49
@@ -22,7 +22,7 @@ inclus:
 lies:
   - "serveurs-infonuagique"
   - "conseil-securite"
-  - "reparation"
+  - "reparation-ordinateur-fixe"
 ---
 
 ## Quand faire appel à nous

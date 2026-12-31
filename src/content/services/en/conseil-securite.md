@@ -3,7 +3,7 @@ slug: "consulting-security"
 code: "cs"
 titre: "Consulting and security"
 resume: "Take stock before you buy or change."
-ordre: 8
+ordre: 12
 groupe: "conseil"
 photo: "cs"
 prix: 45

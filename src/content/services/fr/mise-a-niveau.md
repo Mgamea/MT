@@ -3,7 +3,7 @@ slug: "mise-a-niveau"
 code: "mn"
 titre: "Mise à niveau d’un ordinateur"
 resume: "Redonner de la vitesse avant de remplacer."
-ordre: 10
+ordre: 14
 groupe: "materiel"
 photo: "mn"
 unite: "Sur devis"
@@ -19,7 +19,7 @@ inclus:
   - "Passage à un système plus récent"
   - "Vos fichiers et programmes gardés, quand c’est possible"
 lies:
-  - "reparation"
+  - "reparation-portable"
   - "installation-de-postes"
   - "sauvegarde"
 ---

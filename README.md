@@ -30,7 +30,7 @@ Tout est dans `src/data/site.config.json`, au bloc `contact` :
 | Les couleurs | le bloc `@theme` de `src/styles/global.css` |
 
 - Un même contenu garde **le même nom de fichier** dans `fr/` et `en/`. Seul `slug`, la fin de l'adresse, peut changer.
-- `groupe` place un service dans un pôle du menu : `ti`, `logiciels`, `conseil` ou `materiel`.
+- `groupe` place un service dans un pôle du menu : `reparation`, `ti`, `logiciels`, `conseil` ou `materiel`.
 - **Changer un prix :** modifiez `prix` dans les deux langues, ainsi que `description` si le prix y est écrit. Sans `prix`, le site affiche « Sur devis ».
 - **Premier témoignage :** remplacez un fichier `temoignages/…/exemple-*.md` par les vrais mots du client, avec son accord écrit, et enlevez `exemple: true`. Même chose pour les études de cas.
 

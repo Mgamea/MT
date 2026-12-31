@@ -3,7 +3,7 @@ slug: "serveurs-infonuagique"
 code: "pj"
 titre: "Serveur, réseau ou infonuagique"
 resume: "Mise en place, migration et sauvegardes."
-ordre: 5
+ordre: 9
 groupe: "ti"
 photo: "pj"
 prix: 49

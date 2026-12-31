@@ -3,7 +3,7 @@ slug: "reseau-wifi"
 code: "wf"
 titre: "Installation du Wi-Fi"
 resume: "Pose et réglage, points d’accès non compris."
-ordre: 4
+ordre: 8
 groupe: "ti"
 photo: "wf"
 prix: 59

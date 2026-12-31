@@ -3,7 +3,7 @@ slug: "remote-support"
 code: "rm"
 titre: "Remote support"
 resume: "A slow computer, stuck email, a silent printer."
-ordre: 1
+ordre: 5
 groupe: "ti"
 photo: "rm"
 prix: 25

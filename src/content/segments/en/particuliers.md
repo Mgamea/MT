@@ -13,7 +13,8 @@ enjeux:
     texte: "You can ask the same question twice. Nobody rolls their eyes."
 services:
   - "depannage-a-distance"
-  - "reparation"
+  - "reparation-telephone"
+  - "reparation-portable"
   - "sauvegarde"
   - "mise-a-niveau"
 faq:

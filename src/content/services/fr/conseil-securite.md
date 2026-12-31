@@ -3,7 +3,7 @@ slug: "conseil-securite"
 code: "cs"
 titre: "Conseil et sécurité"
 resume: "Faire le point avant d’acheter ou de changer."
-ordre: 8
+ordre: 12
 groupe: "conseil"
 photo: "cs"
 prix: 45

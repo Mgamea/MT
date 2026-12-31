@@ -3,7 +3,7 @@ slug: "data-backup"
 code: "sv"
 titre: "Data backup"
 resume: "A safe copy of your photos, files and email."
-ordre: 3
+ordre: 7
 groupe: "ti"
 photo: "sv"
 prix: 49
@@ -22,7 +22,7 @@ inclus:
 lies:
   - "serveurs-infonuagique"
   - "conseil-securite"
-  - "reparation"
+  - "reparation-ordinateur-fixe"
 ---
 
 ## When to get in touch

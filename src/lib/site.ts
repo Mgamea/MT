@@ -39,12 +39,13 @@ export const telephones = (l: Lang): [string, string, string][] => {
 };
 export const cta = (l: Lang) => { const c = site.cta_principal; return l === 'fr' ? { devis: c.devis_fr, consultation: c.consultation_fr, court: c.consultation_court_fr } : { devis: c.devis_en, consultation: c.consultation_en, court: c.consultation_court_en }; };
 export const zones = (l: Lang) => site.zones_desservies.map((z) => ({ ...z, nom: (l === 'en' && 'nom_en' in z ? z.nom_en : z.nom) as string, resume: l === 'fr' ? z.resume_fr : z.resume_en }));
-/** Les quatre pôles du menu, dans l'ordre. */
+/** Les pôles du menu, dans l'ordre. */
 export const poles = (l: Lang) => { const t = dire(l); return [
+  { id: 'reparation', nom: t('Réparation', 'Repair'), texte: t('Téléphones, tablettes, ordinateurs portables et fixes.', 'Phones, tablets, laptops and desktop computers.') },
   { id: 'ti', nom: t('Services TI', 'IT Services'), texte: t('Quand ça bloque, ralentit ou disparaît.', 'When things get stuck, slow down or disappear.') },
   { id: 'logiciels', nom: t('Logiciels', 'Software'), texte: t('Des programmes bien réglés, et des gens à l’aise avec.', 'Programs set up right, and people at ease with them.') },
   { id: 'conseil', nom: t('Conseil', 'Consulting'), texte: t('Un avis indépendant avant de dépenser.', 'An independent opinion before you spend.') },
-  { id: 'materiel', nom: t('Matériel', 'Hardware'), texte: t('Réparer, améliorer, installer. Nous n’en vendons pas.', 'Repair, upgrade, set up. We don’t sell any.') },
+  { id: 'materiel', nom: t('Matériel', 'Hardware'), texte: t('Améliorer, installer, conseiller. Nous n’en vendons pas.', 'Upgrades, setup, advice. We don’t sell any.') },
 ]; };
 export const argent = (n: number, l: Lang) => (l === 'en' ? `$${n}` : `${n}\u00a0$`);
 

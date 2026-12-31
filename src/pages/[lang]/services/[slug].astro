@@ -22,7 +22,7 @@ const schema = [{ '@type': 'Service', name: d.titre, description: d.description,
     <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-orange" href={`${lien(lang, 'devis')}?service=${d.code}`}>{cta(lang).devis}</a><a class="btn btn-trait" href={lien(lang, 'consultation')} data-rdv>{cta(lang).court}</a></div>
   </EntetePage>
   <section class="bande-y"><div class="cadre grid items-start gap-14 lg:grid-cols-[1.6fr_1fr]">
-    <div><h2 class="t2">{d.code === 'rep' ? t('Ce que nous réparons', 'What we repair') : t('Ce qui est compris', 'What’s included')}</h2><ul class="mt-6 divide-y divide-trait border-y border-trait">{d.inclus.map((x) => <li class="py-4">{x}</li>)}</ul>
+    <div><h2 class="t2">{d.groupe === 'reparation' ? t('Ce que nous réparons', 'What we repair') : t('Ce qui est compris', 'What’s included')}</h2><ul class="mt-6 divide-y divide-trait border-y border-trait">{d.inclus.map((x) => <li class="py-4">{x}</li>)}</ul>
       <div class="prose-md mt-12 max-w-[62ch]" set:html={html(s.body, lang)} /></div>
     <aside class="rounded-lg bg-carte p-8"><h2 class="t3">{t('Tarif', 'Rate')}</h2>{d.prix === undefined ? <p class="mt-3 text-2xl font-semibold">{d.unite}</p> : <p class="mt-3"><b class="block text-4xl leading-tight font-semibold">{prixDe(d, lang)}</b><span class="text-doux">{d.unite}</span></p>}
       <p class="mt-4 text-doux">{d.note}</p>{d.deplacement && <p class="mt-2 text-doux">{t(`Ajoutez ${argent(site.deplacement, lang)} de déplacement par visite à Winnipeg.`, `Add ${argent(site.deplacement, lang)} travel per visit in Winnipeg.`)}</p>}</aside>

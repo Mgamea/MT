@@ -3,7 +3,7 @@ slug: "depannage-sur-place"
 code: "os"
 titre: "Dépannage sur place"
 resume: "Quand il faut quelqu’un sur place."
-ordre: 2
+ordre: 6
 groupe: "ti"
 photo: "os"
 prix: 45

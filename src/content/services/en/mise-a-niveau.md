@@ -3,7 +3,7 @@ slug: "upgrades"
 code: "mn"
 titre: "Computer upgrade"
 resume: "Get the speed back before you replace it."
-ordre: 10
+ordre: 14
 groupe: "materiel"
 photo: "mn"
 unite: "By quote"
@@ -19,7 +19,7 @@ inclus:
   - "Moving to a newer operating system"
   - "Your files and programs kept, when possible"
 lies:
-  - "reparation"
+  - "reparation-portable"
   - "installation-de-postes"
   - "sauvegarde"
 ---

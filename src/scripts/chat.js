@@ -60,10 +60,10 @@ function service(k) {
   }], [c.see, s.url], [c.more, menu]]);
 }
 function answer(k) {
-  if (k === 'prices') { say(c.pick); return choices(D.services.map((x) => [x.nom, () => (x.code === 'rep' ? answer('repair') : service(x.code))])); }
-  if (k === 'broken') { say(c.broken); return choices(D.services.filter((x) => ['rm', 'os', 'rep'].includes(x.code)).map((x) => [x.nom, () => (x.code === 'rep' ? answer('repair') : service(x.code))])); }
+  if (k === 'prices') { say(c.pick); return choices([...D.services.filter((x) => x.groupe !== 'reparation').map((x) => [x.nom, () => service(x.code)]), [c.repairMenu, () => answer('repair')]]); }
+  if (k === 'broken') { say(c.broken); return choices([...D.services.filter((x) => ['rm', 'os'].includes(x.code)).map((x) => [x.nom, () => service(x.code)]), [c.repairMenu, () => answer('repair')]]); }
   if (k === 'free') { say(c.free); return choices([[c.start[2][1], D.urls.rdv], [c.more, menu]]); }
-  if (k === 'repair') { say(c.repair); return choices([[c.request, `${D.urls.prix}?service=rep`], [c.see, D.services.find((x) => x.code === 'rep').url], [c.more, menu]]); }
+  if (k === 'repair') { say(c.repair); return choices([...D.services.filter((x) => x.groupe === 'reparation').map((x) => [x.nom, () => service(x.code)]), [c.more, menu]]); }
   say(c[k]);
   if (k === 'contact' || k === 'hacked') return choices([...phones(), [c.writeUs, `${D.urls.prix}#demande`], [c.more, menu]]);
   return menu();

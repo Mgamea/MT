@@ -12,7 +12,7 @@ enjeux:
   - titre: "Les appareils perdus"
     texte: "Nous réglons le verrouillage et l’effacement à distance avant la perte."
 services:
-  - "reparation"
+  - "reparation-tablette"
   - "serveurs-infonuagique"
   - "depannage-a-distance"
 faq:

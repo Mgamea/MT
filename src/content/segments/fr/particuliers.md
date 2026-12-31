@@ -13,7 +13,8 @@ enjeux:
     texte: "Vous pouvez reposer la même question. Personne ne lève les yeux au ciel."
 services:
   - "depannage-a-distance"
-  - "reparation"
+  - "reparation-telephone"
+  - "reparation-portable"
   - "sauvegarde"
   - "mise-a-niveau"
 faq:

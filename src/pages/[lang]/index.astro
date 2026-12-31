@@ -48,6 +48,12 @@ const engagements = t(
     </ul>
   </div></section>
 
+  <!-- Réparation -->
+  <section class="bande-y bg-pied"><div class="cadre grid items-center gap-x-16 gap-y-9 lg:grid-cols-[1fr_1.5fr]">
+    <div><h2 class="t2">{t('Un appareil à réparer ?', 'Have a device to repair?')}</h2><p class="mt-4 max-w-[38ch] text-doux">{t('Choisissez votre appareil. Vous recevez un devis écrit avant toute réparation.', 'Choose your device. You get a written quote before any repair.')}</p></div>
+    <ul class="divide-y divide-trait border-y border-trait">{offre.filter((s) => s.data.groupe === 'reparation').map((s) => <li><a class="group flex items-center gap-5 py-4" href={lien(lang, 'services', s.data.slug)}><span class="block h-20 w-28 shrink-0 overflow-hidden rounded-md"><Photo nom={s.data.photo} sizes="7rem" /></span><span><b class="block text-xl leading-snug font-semibold group-hover:underline">{s.data.titre}</b><span class="mt-0.5 block text-base text-doux">{s.data.resume}</span></span></a></li>)}</ul>
+  </div></section>
+
   <!-- Particuliers et PME -->
   <section class="bande-y"><div class="cadre">
     <h2 class="t2 max-w-[22ch]">{t('Chez vous ou dans votre entreprise', 'At home or in your business')}</h2>
@@ -61,7 +67,7 @@ const engagements = t(
   </div></section>
 
   <!-- Méthode -->
-  <section class="bande-y bg-pied"><div class="cadre">
+  <section class="bande-y bg-bande"><div class="cadre">
     <h2 class="t2">{t('Comment nous vous accompagnons', 'How we work with you')}</h2>
     <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0">{methode.map(([n, x], i) => <li class="relative md:pr-10"><span class="absolute top-[1.4rem] left-0 hidden h-0.5 w-full bg-orange md:block" aria-hidden="true"></span><span class="relative grid h-12 w-12 place-items-center rounded-full bg-orange text-xl font-bold text-nuit">{i + 1}</span><h3 class="t3 mt-5">{n}</h3><p class="mt-2 text-doux">{x}</p></li>)}</ol>
     <a class="btn btn-orange mt-12" href={lien(lang, 'consultation')} data-rdv>{c.consultation}</a>
@@ -82,7 +88,7 @@ const engagements = t(
   </div></section>
 
   <!-- FAQ -->
-  <section class="bande-y bg-bande" id="faq"><div class="cadre grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.9fr]">
+  <section class="bande-y bg-pied" id="faq"><div class="cadre grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.9fr]">
     <div><h2 class="t2">{t('Vos questions, sans jargon', 'Your questions, no jargon')}</h2><p class="mt-4 text-doux">{t('Il en manque une ?', 'Is one missing?')} <a class="lien text-clair" href={`${lien(lang, 'devis')}#demande`}>{t('Écrivez-nous', 'Write to us')}</a>.</p></div>
     <Faq lang={lang} questions={faq} />
   </div></section>

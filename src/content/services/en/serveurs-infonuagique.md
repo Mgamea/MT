@@ -3,7 +3,7 @@ slug: "servers-cloud"
 code: "pj"
 titre: "Server, network or cloud"
 resume: "Setup, migration and backups."
-ordre: 5
+ordre: 9
 groupe: "ti"
 photo: "pj"
 prix: 49

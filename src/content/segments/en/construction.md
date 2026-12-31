@@ -12,7 +12,7 @@ enjeux:
   - titre: "Lost devices"
     texte: "We set up remote lock and erase before anything goes missing."
 services:
-  - "reparation"
+  - "reparation-tablette"
   - "serveurs-infonuagique"
   - "depannage-a-distance"
 faq:

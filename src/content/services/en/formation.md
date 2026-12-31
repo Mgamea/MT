@@ -3,7 +3,7 @@ slug: "training"
 code: "tr"
 titre: "Team training"
 resume: "In English or French, on your own tools."
-ordre: 7
+ordre: 11
 groupe: "logiciels"
 photo: "tr"
 prix: 45

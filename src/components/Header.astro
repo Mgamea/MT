@@ -13,7 +13,7 @@ const ressources = lien(lang, 'ressources');
 // Un pôle qui n'a qu'une page devient un lien direct. Ajouter un fichier Markdown suffit à l'agrandir.
 const menus = [
   ...poles(lang).map((p) => ({ nom: p.nom, url: `${lien(lang, 'services')}#${p.id}`, tout: t('Tous les services', 'All services'), colonnes: [{ titre: '', liens: parPole(p.id) }] })),
-  { nom: t('Particuliers et PME', 'Home & business'), url: lien(lang, 'segments'), tout: t('Pour qui nous travaillons', 'Who we work for'), colonnes: [{ titre: t('Vous êtes', 'You are'), liens: parType('public') }, { titre: t('Par secteur', 'By industry'), liens: parType('secteur') }] },
+  { nom: t('Pour qui', 'Who it’s for'), url: lien(lang, 'segments'), tout: t('Pour qui nous travaillons', 'Who we work for'), colonnes: [{ titre: t('Vous êtes', 'You are'), liens: parType('public') }, { titre: t('Par secteur', 'By industry'), liens: parType('secteur') }] },
   { nom: t('À propos', 'About'), url: lien(lang, 'apropos'), tout: t('Qui sommes-nous', 'About us'), colonnes: [
     { titre: 'MougaTech', liens: [{ nom: 'Contact', url: `${lien(lang, 'devis')}#demande` }, { nom: t('Guide gratuit', 'Free guide'), url: `${ressources}#guide` }, { nom: t('Questions fréquentes', 'Common questions'), url: `${ressources}#faq` }, ...(cas.length ? [{ nom: t('Études de cas', 'Case studies'), url: lien(lang, 'etudes') }] : [])] as Lien[] },
     { titre: t('Zones desservies', 'Areas served'), liens: zones(lang).map((z) => ({ nom: z.nom, url: lien(lang, 'zones', z.slug) })) as Lien[] }] },
@@ -33,14 +33,14 @@ const prix = lien(lang, 'devis'), rdv = lien(lang, 'consultation');
     </div>
   </div>
   <div class="cadre flex items-center justify-between gap-4 py-3">
-    <a class="shrink-0" href={lien(lang)}><img src="/images/logo-fond-sombre.svg" alt={t('MougaTech Solutions, accueil', 'MougaTech Solutions, home')} width="856" height="180" class="h-auto w-44" /></a>
+    <a class="shrink-0" href={lien(lang)}><img src="/images/logo-fond-sombre.svg" alt={t('MougaTech Solutions, accueil', 'MougaTech Solutions, home')} width="856" height="180" class="h-auto w-40" /></a>
     <nav class="hidden xl:block" aria-label={t('Menu principal', 'Main menu')}>
       <ul class="flex items-center text-base font-medium">
         {menus.map((m, i) => (
           <li>
-            {m.seul ? <a class="block rounded-md px-2 py-2.5 whitespace-nowrap hover:bg-carte aria-[current]:underline aria-[current]:decoration-orange aria-[current]:decoration-2 aria-[current]:underline-offset-8" href={m.seul} aria-current={ici(m.seul)}>{m.nom}</a> : (
+            {m.seul ? <a class="block rounded-md px-1.5 py-2.5 whitespace-nowrap hover:bg-carte aria-[current]:underline aria-[current]:decoration-orange aria-[current]:decoration-2 aria-[current]:underline-offset-8" href={m.seul} aria-current={ici(m.seul)}>{m.nom}</a> : (
               <>
-                <button type="button" class="flex items-center gap-1.5 rounded-md px-2 py-2.5 whitespace-nowrap hover:bg-carte aria-expanded:bg-carte" aria-expanded="false" aria-controls={`menu-${i}`} data-menu>
+                <button type="button" class="flex items-center gap-1.5 rounded-md px-1.5 py-2.5 whitespace-nowrap hover:bg-carte aria-expanded:bg-carte" aria-expanded="false" aria-controls={`menu-${i}`} data-menu>
                   {m.nom}<svg viewBox="0 0 12 8" class="w-3" aria-hidden="true"><path d="M1 1.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
                 </button>
                 <div id={`menu-${i}`} hidden data-panneau class="absolute inset-x-0 top-full border-y border-trait bg-carte shadow-2xl">
@@ -63,8 +63,8 @@ const prix = lien(lang, 'devis'), rdv = lien(lang, 'consultation');
       </ul>
     </nav>
     <div class="flex items-center gap-2.5">
-      <a class="btn btn-trait hidden !min-h-11 !px-3.5 !py-2 text-base whitespace-nowrap md:inline-flex" href={prix}>{cta(lang).devis}</a>
-      <a class="btn btn-orange hidden !min-h-11 !px-3.5 !py-2 text-base whitespace-nowrap sm:inline-flex" href={rdv} data-rdv>{cta(lang).court}</a>
+      <a class="btn btn-trait hidden !min-h-11 !px-3 !py-2 text-base whitespace-nowrap md:inline-flex" href={prix}>{cta(lang).devis}</a>
+      <a class="btn btn-orange hidden !min-h-11 !px-3 !py-2 text-base whitespace-nowrap sm:inline-flex" href={rdv} data-rdv>{cta(lang).court}</a>
       <button type="button" class="grid h-12 w-12 place-items-center rounded-md xl:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile" data-burger>
         <svg viewBox="0 0 24 24" class="w-7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
       </button>

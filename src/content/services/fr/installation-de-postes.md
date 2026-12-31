@@ -3,9 +3,9 @@ slug: "installation-de-postes"
 code: "ps"
 titre: "Installation d’un ordinateur"
 resume: "Configuration, logiciels et transfert de vos fichiers."
-ordre: 11
+ordre: 15
 groupe: "materiel"
-photo: "ps"
+photo: "ins"
 prix: 79
 unite: "par ordinateur"
 pas: 1

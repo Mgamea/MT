@@ -3,7 +3,7 @@ slug: "depannage-a-distance"
 code: "rm"
 titre: "Dépannage à distance"
 resume: "Un ordinateur lent, un courriel bloqué, une imprimante muette."
-ordre: 1
+ordre: 5
 groupe: "ti"
 photo: "rm"
 prix: 25

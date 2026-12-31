@@ -48,7 +48,8 @@
         "contact",
         "Nous joindre"
       ]
-    ]
+    ],
+    "repairMenu": "Réparer un appareil"
   },
   "en": {
     "open": "Ask a question",
@@ -99,6 +100,7 @@
         "contact",
         "Contact Us"
       ]
-    ]
+    ],
+    "repairMenu": "Repair a device"
   }
 }

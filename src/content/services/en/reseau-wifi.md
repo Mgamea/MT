@@ -3,7 +3,7 @@ slug: "wifi"
 code: "wf"
 titre: "Wi-Fi installation"
 resume: "Mounting and setup, access points not included."
-ordre: 4
+ordre: 8
 groupe: "ti"
 photo: "wf"
 prix: 59
