@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
-import Art from '../../components/Art.astro';
+import Photo from '../../components/Photo.astro';
 import Step from '../../components/Step.astro';
 import { ui, services, order, phone, money, first, url, other, freeUrl, aboutUrl } from '../../data/site.js';
 export const getStaticPaths = () => ['fr', 'en'].map((lang) => ({ params: { lang } }));
@@ -9,19 +9,19 @@ const { lang } = Astro.params, t = ui[lang];
 const sum = t.quoteLines.reduce((s, l) => s + l[1], 0);
 ---
 <Base lang={lang} title={t.title} desc={t.desc} alt={`/${other[lang]}/`}>
-<section class="hero home"><div class="wrap"><div class="txt"><h1>{t.h1}</h1><p class="lead">{t.sub}</p>
-<div class="acts"><a class="btn" href="#prix">{t.ctaPrice}</a><a class="btn line" href={phone?.href ?? "#contact"}>{phone ? `${t.ctaCall} ${phone.label}` : t.write}</a></div><p class="reply">{t.reply}</p></div><Art k="hero" /></div></section>
-<section class="ask"><div class="wrap"><h2>{t.needsTitle}</h2><div class="needs">{t.needs.map(([k, a, b]) => <a href="#prix" data-besoin={k}><b>{a}</b><small>{b}</small></a>)}</div></div></section>
+<section class="hero home"><Photo k="accueil" first /><div class="wrap"><div class="txt"><h1>{t.h1}</h1><p class="lead">{t.sub}</p>
+<div class="acts"><a class="btn" href="#prix">{t.ctaPrice}</a><a class="btn line" href={phone?.href ?? "#contact"}>{phone ? `${t.ctaCall} ${phone.label}` : t.write}</a></div><p class="reply">{t.reply}</p></div></div></section>
+<section class="ask"><div class="wrap"><h2>{t.needsTitle}</h2><div class="needs">{t.needs.map(([k, a, b]) => <a href="#prix" data-besoin={k}><Photo k={k} sizes="(max-width:900px) 50vw, 25vw" /><b>{a}</b><small>{b}</small></a>)}</div></div></section>
 
 <section class="sec wrap" id="prix"><h2>{t.navServices}</h2><p class="soft" style="margin-top:14px;font-size:20px;max-width:34em">{t.pricesSub}</p>
 <div class="prices"><ul class="rows">{order.map((k) => { const s = services[k][lang]; return <li class="row"><div><h3><a href={url(k, lang)}>{s.name}</a></h3><p class="soft">{s.short}</p></div><div class="pq"><div><b>{money(first(k), lang)}</b><small>{s.unit}</small></div><Step k={k} t={t} name={s.name} /></div></li>; })}</ul>
 <aside class="est" aria-label={t.estTitle}><h3>{t.estTitle}</h3><p id="vide">{t.empty}</p><ul id="lignes"></ul><div class="sum">{t.total}<output data-total aria-live="polite">{money(0, lang)}</output></div><a class="btn" href="#contact">{t.ask}</a><p>{t.final}</p></aside></div></section>
 
-<section class="band"><div class="wrap"><Art k="free" /><div><h2 class="h32">{t.free.band}</h2><p>{t.free.bandText}</p></div><a class="btn" href={freeUrl(lang)}>{t.free.cta}</a></div></section>
+<section class="band"><Photo k="pj" /><div class="wrap"><div><h2 class="h32">{t.free.band}</h2><p>{t.free.bandText}</p></div><a class="btn" href={freeUrl(lang)}>{t.free.cta}</a></div></section>
 
 <section class="sec" id="etapes" style="padding-bottom:0"><div class="wrap"><h2>{t.navSteps}</h2><ol class="steps">{t.steps.map(([a, b]) => <li><h3>{a}</h3><p class="soft">{b}</p></li>)}</ol></div></section>
 
-<section class="sec wrap us"><div><h2>{t.about.teaser}</h2><p class="soft" style="margin-top:18px;font-size:20px">{t.about.teaserText}</p><p style="margin-top:22px;font-size:20px;font-weight:500"><a href={aboutUrl(lang)}>{t.about.teaserLink}</a></p></div></section>
+<section class="sec wrap us"><Photo k="winnipeg" sizes="(max-width:900px) 100vw, 50vw" /><div><h2>{t.about.teaser}</h2><p class="soft" style="margin-top:18px;font-size:20px">{t.about.teaserText}</p><p style="margin-top:22px;font-size:20px;font-weight:500"><a href={aboutUrl(lang)}>{t.about.teaserLink}</a></p></div></section>
 
 <section class="sec mist"><div class="wrap two"><div><h2 class="h32">{t.quoteTitle}</h2><div class="paper"><div><div class="top"><img src="/images/logo.svg" alt="MougaTech Solutions" width="856" height="180" loading="lazy"><b>{t.quoteName}</b></div>{t.quoteLines.map(([a, b]) => <div class="ln"><span>{a}</span><span>{money(b, lang)}</span></div>)}<div class="ln tot"><span>{t.total}</span><span>{money(sum, lang)}</span></div></div></div><p class="soft" style="margin-top:22px">{t.certs}</p></div>
 <div><h2 class="h32" style="margin-bottom:20px">{t.faqTitle}</h2>{t.faq.map(([a, b], i) => <details class="faq" open={i === 0}><summary>{a}</summary><p>{b}</p></details>)}</div></div></section>
