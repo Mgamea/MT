@@ -1,9 +1,13 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { ui, email, other, legalUrl } from '../../data/site.js';
-export const getStaticPaths = () => ['fr', 'en'].flatMap((lang) => ['privacy', 'terms'].map((k) => ({ params: { lang, legal: ui[lang].legal[k].slug }, props: { k } })));
-const { lang } = Astro.params, { k } = Astro.props, p = ui[lang].legal[k];
+import Layout from '../../layouts/Layout.astro';
+import EntetePage from '../../components/EntetePage.astro';
+import { site, langues, autre, html, legal } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await Promise.all(langues.map(async (lang) => { const ailleurs = await legal(autre(lang)); return (await legal(lang)).map((p) => ({ params: { lang, legal: p.data.slug }, props: { lang, p, alt: `/${autre(lang)}/${ailleurs.find((x) => x.nom === p.nom)!.data.slug}/` } })); }))).flat();
+}
+const { lang, p, alt } = Astro.props;
 ---
-<Base lang={lang} title={`${p.title} | MougaTech Solutions`} desc={p.desc} alt={legalUrl(k, other[lang])}>
-<section class="wrap page legal"><h1>{p.title}</h1><p class="soft">{p.date}</p>{p.parts.map(([a, b]) => <div><h2>{a}</h2><p>{b}</p></div>)}<p><a href={`mailto:${email}`}>{email}</a></p></section>
-</Base>
+<Layout lang={lang} alt={alt} titre={p.data.titre} description={p.data.description}>
+  <EntetePage titre={p.data.titre} intro={p.data.date} />
+  <section class="bande-y"><div class="cadre"><div class="prose-md max-w-[62ch]" set:html={html(p.body, lang)} /><p class="mt-10"><a class="lien" href={`mailto:${site.email}`}>{site.email}</a></p></div></section>
+</Layout>

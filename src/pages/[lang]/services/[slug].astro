@@ -1,15 +1,32 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import Photo from '../../../components/Photo.astro';
-import { ui, services, order, money, first, url, other, servicesUrl, contactUrl } from '../../../data/site.js';
-export const getStaticPaths = () => ['fr', 'en'].flatMap((lang) => order.map((k) => ({ params: { lang, slug: services[k][lang].slug }, props: { k } })));
-const { lang } = Astro.params, { k } = Astro.props, t = ui[lang], s = services[k][lang];
-const site = ['os', 'ps', 'wf'].includes(k);
-const ld = { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.desc, areaServed: 'Winnipeg', provider: { '@id': new URL('/#org', Astro.site).href }, offers: { '@type': 'Offer', price: first(k), priceCurrency: 'CAD' } };
+import Layout from '../../../layouts/Layout.astro';
+import EntetePage from '../../../components/EntetePage.astro';
+import Appel from '../../../components/Appel.astro';
+import { site, langues, autre, dire, dit, lien, html, argent, services, prixDe } from '../../../lib/site';
+export async function getStaticPaths() {
+  return (await Promise.all(langues.map(async (lang) => {
+    const offre = await services(lang), ailleurs = await services(autre(lang));
+    return offre.map((s) => {
+      const voisin = ailleurs.find((x) => x.nom === s.nom);
+      if (!voisin) throw new Error(`Traduction manquante : services/${autre(lang)}/${s.nom}.md`);
+      const lies = s.data.lies.map((n) => { const x = offre.find((o) => o.nom === n); if (!x) throw new Error(`Service inconnu dans services/${s.id}.md : ${n}`); return x; });
+      return { params: { lang, slug: s.data.slug }, props: { lang, s, lies, alt: lien(autre(lang), 'services', voisin.data.slug) } };
+    });
+  }))).flat();
+}
+const { lang, s, lies, alt } = Astro.props, d = s.data, t = dire(lang);
+const schema = [{ '@type': 'Service', name: d.titre, description: d.description, provider: { '@id': `${site.url}/#entreprise` }, areaServed: ['Winnipeg', 'Manitoba'], ...(d.prix !== undefined && { offers: { '@type': 'Offer', price: d.prix_premier ?? d.prix, priceCurrency: 'CAD', description: d.unite } }) }];
 ---
-<Base lang={lang} title={`${s.title} | MougaTech Solutions`} desc={s.desc} alt={url(k, other[lang])} ld={ld}>
-<section class="hero"><Photo k={k} first /><div class="wrap"><div class="txt"><h1>{s.h1}</h1><p class="lead">{s.intro}</p></div></div></section>
-<div class="calcbar"><div class="wrap calc" data-page={k}><p><b><span class="t">{money(first(k), lang)}</span> {s.unit}</b><br>{s.note}{site && ' ' + t.trip}</p><a class="btn" href={contactUrl(lang)}>{t.ask}</a></div></div>
-<section class="sec wrap two"><div><h2>{t.incTitle}</h2><ul class="inc">{s.included.map((x) => <li>{x}</li>)}</ul></div><div><h2>{t.whenTitle}</h2><p style="margin-top:26px;font-size:20px">{s.when}</p><p class="soft" style="margin-top:18px;font-size:20px">{t.doubt}</p></div></section>
-<section class="mist sec" style="padding-block:clamp(48px,5vw,72px)"><div class="wrap"><h2 class="h32">{t.relTitle}</h2><div class="rel">{services[k].related.map((r) => <a href={url(r, lang)}><span>{services[r][lang].name}</span></a>)}</div><p style="margin-top:22px"><a href={servicesUrl(lang)}>{t.allServices}</a></p></div></section>
-</Base>
+<Layout lang={lang} alt={alt} titre={t(`${d.titre} à Winnipeg`, `${d.titre} in Winnipeg`)} description={d.description} schema={schema}>
+  <EntetePage titre={d.grand_titre} intro={d.intro} photo={d.photo} retour={[t('Tous les services', 'All services'), lien(lang, 'services')]}>
+    <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-orange" href={`${lien(lang, 'prix')}?service=${d.code}`}>{t('Demander une soumission', 'Request a quote')}</a><a class="btn btn-trait" href={lien(lang, 'rdv')} data-rdv>{dit(site.cta.rdv, lang)}</a></div>
+  </EntetePage>
+  <section class="bande-y"><div class="cadre grid items-start gap-14 lg:grid-cols-[1.6fr_1fr]">
+    <div><h2 class="t2">{d.code === 'rep' ? t('Ce que nous réparons', 'What we repair') : t('Ce qui est compris', 'What’s included')}</h2><ul class="mt-6 divide-y divide-trait border-y border-trait">{d.inclus.map((x) => <li class="py-4">{x}</li>)}</ul>
+      <div class="prose-md mt-12 max-w-[62ch]" set:html={html(s.body, lang)} /></div>
+    <aside class="rounded-lg bg-carte p-8"><h2 class="t3">{t('Tarif', 'Rate')}</h2>{d.prix === undefined ? <p class="mt-3 text-2xl font-semibold">{d.unite}</p> : <p class="mt-3"><b class="block text-4xl leading-tight font-semibold">{prixDe(d, lang)}</b><span class="text-doux">{d.unite}</span></p>}
+      <p class="mt-4 text-doux">{d.note}</p>{d.deplacement && <p class="mt-2 text-doux">{t(`Ajoutez ${argent(site.deplacement, lang)} de déplacement par visite à Winnipeg.`, `Add ${argent(site.deplacement, lang)} travel per visit in Winnipeg.`)}</p>}</aside>
+  </div>
+  <div class="cadre mt-16"><h2 class="t3">{t('Souvent demandé avec ce service', 'Often requested with this service')}</h2><ul class="mt-4 flex flex-wrap gap-x-8 gap-y-2">{lies.map((x) => <li><a class="lien inline-block py-1.5" href={lien(lang, 'services', x.data.slug)}>{x.data.titre}</a></li>)}</ul></div></section>
+  <Appel lang={lang} />
+</Layout>

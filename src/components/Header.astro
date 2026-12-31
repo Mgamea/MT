@@ -1,0 +1,104 @@
+---
+import { site, tel, services, secteurs, etudes, telephones, autre, dire, dit, lien, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; alt: string }
+const { lang, alt } = Astro.props, t = dire(lang);
+const s = await services(lang), x = await secteurs(lang), cas = await etudes(lang), numeros = telephones(lang);
+type Lien = { nom: string; url: string; texte?: string };
+const parGroupe = (g: string): Lien[] => s.filter((i) => i.data.groupe === g).map((i) => ({ nom: i.data.titre, texte: i.data.resume, url: lien(lang, 'services', i.data.slug) }));
+const parType = (g: string): Lien[] => x.filter((i) => i.data.type === g).map((i) => ({ nom: i.data.titre, url: lien(lang, 'secteurs', i.data.slug) }));
+const ressources = lien(lang, 'ressources');
+
+// Un menu qui n'a qu'une page devient un lien direct. Ajouter un fichier Markdown suffit à l'agrandir.
+const menus = [
+  { nom: 'MougaTech', url: lien(lang, 'apropos'), tout: '', colonnes: [{ titre: '', liens: [{ nom: t('Qui sommes-nous', 'About us'), url: lien(lang, 'apropos') }] as Lien[] }] },
+  { nom: t('Soutien', 'Support'), url: lien(lang, 'services'), tout: t('Tous les services', 'All services'), colonnes: [{ titre: '', liens: parGroupe('soutien') }] },
+  { nom: t('Réseau et cloud', 'Network & cloud'), url: lien(lang, 'services'), tout: t('Tous les services', 'All services'), colonnes: [{ titre: '', liens: parGroupe('infrastructure') }] },
+  { nom: t('Sécurité', 'Security'), url: lien(lang, 'services'), tout: t('Tous les services', 'All services'), colonnes: [{ titre: '', liens: parGroupe('securite') }] },
+  { nom: t('Secteurs', 'Industries'), url: lien(lang, 'secteurs'), tout: t('Voir tout', 'See all'), colonnes: [{ titre: t('Par secteur', 'By industry'), liens: parType('industrie') }, { titre: t('Par taille', 'By size'), liens: parType('taille') }] },
+  { nom: t('Ressources', 'Resources'), url: ressources, tout: t('Toutes les ressources', 'All resources'), colonnes: [
+    { titre: t('À lire', 'To read'), liens: [{ nom: t('Guide gratuit', 'Free guide'), url: `${ressources}#guide` }, { nom: t('Questions fréquentes', 'Common questions'), url: `${ressources}#faq` }, ...(cas.length ? [{ nom: t('Études de cas', 'Case studies'), url: lien(lang, 'etudes') }] : [])] as Lien[] },
+    { titre: t('Villes desservies', 'Areas served'), liens: site.villes_desservies.map((v) => ({ nom: dit(v.nom, lang), url: lien(lang, 'villes', v.slug) })) as Lien[] }] },
+].map((m) => { const l = m.colonnes.flatMap((c) => c.liens); return { ...m, nom: l.length === 1 && !m.tout ? l[0].nom : m.nom, seul: l.length === 1 ? l[0].url : '' }; });
+const ici = (u: string) => (Astro.url.pathname === u ? 'page' : undefined);
+const prix = lien(lang, 'prix'), rdv = lien(lang, 'rdv');
+---
+<header class="sticky top-0 z-40 border-b border-trait bg-fond" data-entete>
+  <div class="bg-pied text-base">
+    <div class="cadre flex items-center justify-between gap-x-6 py-1">
+      <p class="hidden text-doux lg:block">{dit(site.heures.texte, lang)}</p>
+      <p class="flex min-w-0 flex-1 flex-wrap gap-x-6 lg:justify-end">
+        {numeros.map(([n, v]) => <a class="py-1 whitespace-nowrap hover:underline" href={tel(v)}>{n} : <b class="font-semibold">{v}</b></a>)}
+        <a class:list={['py-1 hover:underline', numeros.length > 0 && 'hidden lg:block']} href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <a class="shrink-0 py-1 font-semibold hover:underline" href={alt} lang={autre(lang)} hreflang={autre(lang)}><span class="hidden sm:inline">{t('English', 'Français')}</span><span class="sm:hidden" aria-hidden="true">{t('EN', 'FR')}</span><span class="sr-only sm:hidden">{t('English', 'Français')}</span></a>
+    </div>
+  </div>
+  <div class="cadre flex items-center justify-between gap-4 py-3">
+    <a class="shrink-0" href={lien(lang)}><img src="/images/logo-fond-sombre.svg" alt={t('MougaTech Solutions, accueil', 'MougaTech Solutions, home')} width="856" height="180" class="h-auto w-44" /></a>
+    <nav class="hidden xl:block" aria-label={t('Menu principal', 'Main menu')}>
+      <ul class="flex items-center text-base font-medium">
+        {menus.map((m, i) => (
+          <li>
+            {m.seul ? <a class="block rounded-md px-2 py-2.5 whitespace-nowrap hover:bg-carte aria-[current]:underline aria-[current]:decoration-orange aria-[current]:decoration-2 aria-[current]:underline-offset-8" href={m.seul} aria-current={ici(m.seul)}>{m.nom}</a> : (
+              <>
+                <button type="button" class="flex items-center gap-1.5 rounded-md px-2 py-2.5 whitespace-nowrap hover:bg-carte aria-expanded:bg-carte" aria-expanded="false" aria-controls={`menu-${i}`} data-menu>
+                  {m.nom}<svg viewBox="0 0 12 8" class="w-3" aria-hidden="true"><path d="M1 1.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+                </button>
+                <div id={`menu-${i}`} hidden data-panneau class="absolute inset-x-0 top-full border-y border-trait bg-carte shadow-2xl">
+                  <div class="cadre flex gap-14 py-9">
+                    <div class="w-60 shrink-0"><p class="t3 font-semibold">{m.nom}</p><a class="lien mt-3 inline-block text-base" href={m.url}>{m.tout}</a></div>
+                    {m.colonnes.map((c) => (
+                      <div class={c.titre ? 'min-w-56' : 'flex-1'}>
+                        {c.titre && <p class="mb-2 text-base text-doux">{c.titre}</p>}
+                        <ul class:list={['gap-x-10', !c.titre && 'grid grid-cols-2 gap-y-2']}>
+                          {c.liens.map((l) => <li><a class="block py-1.5 text-base leading-snug font-semibold hover:underline" href={l.url} aria-current={ici(l.url)}>{l.nom}{l.texte && <span class="mt-0.5 block font-normal text-doux">{l.texte}</span>}</a></li>)}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2.5">
+      <a class="btn btn-trait hidden !min-h-11 !px-3.5 !py-2 text-base whitespace-nowrap md:inline-flex" href={prix}>{dit(site.cta.prix, lang)}</a>
+      <a class="btn btn-orange hidden !min-h-11 !px-3.5 !py-2 text-base whitespace-nowrap sm:inline-flex" href={rdv} data-rdv>{dit(site.cta.rdv, lang)}</a>
+      <button type="button" class="grid h-12 w-12 place-items-center rounded-md xl:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile" data-burger>
+        <svg viewBox="0 0 24 24" class="w-7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="menu-mobile" hidden aria-label={t('Menu mobile', 'Mobile menu')} class="max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-trait bg-carte xl:hidden">
+    <div class="cadre py-4">
+      {menus.map((m) => m.seul ? <a class="block border-b border-trait py-3.5 font-semibold" href={m.seul}>{m.nom}</a> : (
+        <details class="group border-b border-trait">
+          <summary class="flex list-none items-center justify-between py-3.5 font-semibold [&::-webkit-details-marker]:hidden">{m.nom}<span class="text-2xl leading-none group-open:rotate-45" aria-hidden="true">+</span></summary>
+          <ul class="pb-3">{m.colonnes.flatMap((c) => c.liens).map((l) => <li><a class="block py-2 pl-4" href={l.url}>{l.nom}</a></li>)}<li><a class="lien inline-block py-2 pl-4" href={m.url}>{m.tout}</a></li></ul>
+        </details>
+      ))}
+      <div class="grid gap-3 py-5 sm:grid-cols-2"><a class="btn btn-orange" href={rdv} data-rdv>{dit(site.cta.rdv, lang)}</a><a class="btn btn-trait" href={prix}>{dit(site.cta.prix, lang)}</a></div>
+    </div>
+  </nav>
+</header>
+<script>
+  const entete = document.querySelector<HTMLElement>('[data-entete]')!;
+  const boutons = [...entete.querySelectorAll<HTMLButtonElement>('[data-menu]')];
+  const panneau = (b: HTMLElement) => document.getElementById(b.getAttribute('aria-controls')!)!;
+  const ouvrir = (cible?: HTMLButtonElement) => boutons.forEach((b) => { const oui = b === cible; b.setAttribute('aria-expanded', String(oui)); panneau(b).hidden = !oui; });
+  boutons.forEach((b) => b.addEventListener('click', () => ouvrir(b.getAttribute('aria-expanded') === 'true' ? undefined : b)));
+  const burger = entete.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const mobile = (oui: boolean) => { burger.setAttribute('aria-expanded', String(oui));  panneau(burger).hidden = !oui; };
+  burger.addEventListener('click', () => mobile(burger.getAttribute('aria-expanded') !== 'true'));
+  entete.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) { ouvrir(); mobile(false); } });
+  document.addEventListener('click', (e) => { if (!entete.contains(e.target as Node)) ouvrir(); });
+  document.addEventListener('focusin', (e) => { if (!entete.contains(e.target as Node)) ouvrir(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const actif = boutons.find((b) => b.getAttribute('aria-expanded') === 'true');
+    if (actif) { ouvrir(); actif.focus(); } else if (burger.getAttribute('aria-expanded') === 'true') { mobile(false); burger.focus(); }
+  });
+</script>

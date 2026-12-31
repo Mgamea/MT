@@ -1,6 +1,12 @@
-/fr/bilan-gratuit/*        /fr/diagnostic-gratuit/     301
-/fr/comment-ca-se-passe/*  /fr/comment-ca-fonctionne/  301
-/contact       /en/contact/  301
-/contact.html  /en/contact/  301
-/              /fr/          302  Language=fr
-/              /en/          302
+/fr/bilan-gratuit/*        /fr/diagnostic-gratuit/       301
+/fr/comment-ca-se-passe/*  /fr/ressources/               301
+/fr/comment-ca-fonctionne/* /fr/ressources/              301
+/en/how-it-works/*         /en/resources/                301
+/fr/reparation/*           /fr/services/reparation/      301
+/en/repair/*               /en/services/repair/          301
+/fr/contact/*              /fr/obtenir-un-prix/          301
+/en/contact/*              /en/get-pricing/              301
+/contact                   /en/get-pricing/              301
+/contact.html              /en/get-pricing/              301
+/                          /fr/                          302  Language=fr
+/                          /en/                          302

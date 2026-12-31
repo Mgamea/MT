@@ -1,8 +1,5 @@
 ---
-import '@fontsource-variable/outfit';
-import '../styles/global.css';
-import { ui } from '../data/site.js';
+import Layout from '../layouts/Layout.astro';
+import EntetePage from '../components/EntetePage.astro';
 ---
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | MougaTech Solutions</title><meta name="robots" content="noindex"></head>
-<body><main class="wrap sec"><img src="/images/logo.svg" alt="MougaTech Solutions" width="188" height="40"><h1 style="margin-top:40px">{ui.fr.notFound}</h1><p><a href="/fr/">{ui.fr.back}</a></p><h2 lang="en" style="margin-top:32px;font-size:28px">{ui.en.notFound}</h2><p lang="en"><a href="/en/">{ui.en.back}</a></p></main></body></html>
+<Layout lang="fr" alt="/en/" titre="Page introuvable / Page not found" description="Cette page n’existe pas. This page does not exist." index={false}><EntetePage titre="Cette page n’existe pas." intro="This page does not exist."><p class="mt-8 flex flex-wrap gap-3"><a class="btn btn-orange" href="/fr/">Retour à l’accueil</a><a class="btn btn-trait" href="/en/" lang="en">Back to the home page</a></p></EntetePage></Layout>

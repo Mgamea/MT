@@ -1,0 +1,36 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import EntetePage from '../../../components/EntetePage.astro';
+import Appel from '../../../components/Appel.astro';
+import Faq from '../../../components/Faq.astro';
+import { site, langues, autre, chemin, dire, lien, html, texte, faqSchema, secteurs, services, etudes } from '../../../lib/site';
+export async function getStaticPaths() {
+  return (await Promise.all(langues.map(async (lang) => {
+    const ailleurs = await secteurs(autre(lang));
+    return (await secteurs(lang)).map((s) => {
+      const voisin = ailleurs.find((x) => x.nom === s.nom);
+      if (!voisin) throw new Error(`Traduction manquante : secteurs/${autre(lang)}/${s.nom}.md`);
+      return { params: { lang, secteurs: chemin('secteurs', lang), slug: s.data.slug }, props: { lang, s, alt: lien(autre(lang), 'secteurs', voisin.data.slug) } };
+    });
+  }))).flat();
+}
+const { lang, s, alt } = Astro.props, d = s.data, t = dire(lang), tous = await services(lang);
+const offre = d.services.map((n) => { const x = tous.find((o) => o.nom === n); if (!x) throw new Error(`Service inconnu dans secteurs/${s.id}.md : ${n}`); return x; });
+const cas = (await etudes(lang)).filter((c) => c.data.secteur === s.nom);
+const schema = [
+  { '@type': 'Service', name: `${t('Services informatiques :', 'IT services:')} ${d.titre}`, description: d.resume, audience: { '@type': 'BusinessAudience', name: d.titre }, provider: { '@id': `${site.url}/#entreprise` }, areaServed: ['Winnipeg', 'Manitoba'] },
+  ...(d.faq.length ? [faqSchema(d.faq.map((x) => ({ q: x.question, r: texte(x.reponse, lang) })))] : []),
+];
+---
+<Layout lang={lang} alt={alt} titre={t(`${d.titre} : soutien informatique à Winnipeg`, `${d.titre}: IT support in Winnipeg`)} description={d.resume} schema={schema}>
+  <EntetePage titre={d.titre} intro={d.resume} retour={[t('Tous les secteurs', 'All industries'), lien(lang, 'secteurs')]} />
+  <section class="bande-y"><div class="cadre"><h2 class="t2">{t('Ce qui compte pour vous', 'What matters to you')}</h2>
+    <div class="mt-10 grid gap-10 md:grid-cols-3">{d.enjeux.map((e) => <div class="border-t border-bord pt-5"><h3 class="t3">{e.titre}</h3><p class="mt-2 text-doux">{e.texte}</p></div>)}</div>
+    <div class="mt-12 max-w-[56ch] text-xl" set:html={html(s.body, lang)} /></div></section>
+  <section class="bande-y bg-bande"><div class="cadre grid gap-14 lg:grid-cols-2">
+    <div><h2 class="t2">{t('Par où commencer', 'Where to start')}</h2><ul class="mt-6 divide-y divide-trait border-y border-trait">{offre.map((o) => <li><a class="group block py-5" href={lien(lang, 'services', o.data.slug)}><b class="font-semibold group-hover:underline">{o.data.titre}</b><span class="block text-doux">{o.data.resume}</span></a></li>)}</ul></div>
+    <div>{d.faq.length > 0 && <><h2 class="t2 mb-6">{t('Question fréquente', 'Common question')}</h2><Faq lang={lang} questions={d.faq.map((x) => ({ q: x.question, md: x.reponse }))} /></>}
+      {cas.map((c) => <p class="mt-8">{t('Étude de cas :', 'Case study:')} <a class="lien" href={lien(lang, 'etudes', c.data.slug)}>{c.data.titre}</a></p>)}</div>
+  </div></section>
+  <Appel lang={lang} />
+</Layout>

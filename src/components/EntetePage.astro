@@ -1,0 +1,15 @@
+---
+import Photo from './Photo.astro';
+interface Props { titre: string; intro: string; retour?: [string, string]; photo?: string }
+const { titre, intro, retour, photo } = Astro.props;
+---
+<section class:list={['relative overflow-hidden bg-bande', photo && 'bg-fond']}>
+  {photo && <div class="h-60 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[68%]"><Photo nom={photo} premiere sizes="(min-width:1024px) 68vw, 100vw" /></div>}
+  {photo && <div class="voile absolute inset-0 hidden lg:block"></div>}
+  <div class:list={['cadre relative', photo ? 'py-10 lg:flex lg:min-h-[30rem] lg:flex-col lg:justify-center lg:py-20' : 'py-14 md:py-18']}>
+    {retour && <p class="mb-5 text-base"><a class="lien" href={retour[1]}>{retour[0]}</a></p>}
+    <h1 class="max-w-[18ch] text-[clamp(2.3rem,4.4vw,3.7rem)] leading-[1.04]">{titre}</h1>
+    <p class="mt-5 max-w-[34ch] text-xl leading-normal text-doux md:max-w-[42ch]">{intro}</p>
+    <slot />
+  </div>
+</section>
