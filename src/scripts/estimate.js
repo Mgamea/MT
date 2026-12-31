@@ -1,4 +1,4 @@
-import { ui, rates as base, services, order, money, email } from '../data/site.js';
+import { ui, api, rates as base, services, order, money, email } from '../data/site.js';
 
 const lang = document.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'fr';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -48,16 +48,18 @@ draw();
 if (form) {
   const m = form.elements.message; let t = '';
   try { t = sessionStorage.getItem('mt-message') || ''; sessionStorage.removeItem('mt-message'); } catch {}
-  if (!t && new URLSearchParams(location.search).get('sujet') === 'bilan') t = T.free;
+  const sujet = new URLSearchParams(location.search).get('sujet');
+  if (!t && sujet === 'bilan') t = T.free;
+  if (sujet === 'reparation') { if (!t) t = T.repair; form.elements.service.value = T.repairName; }
   if (t && !m.value) m.value = t;
 }
 
 // Les tarifs changés dans la gestion privée remplacent ceux du site, quand elle est installée.
-fetch('/mougatech/api.php?a=public').then((r) => (r.ok && /json/.test(r.headers.get('content-type')) ? r.json() : null)).then((j) => { if (j?.rates) { Object.assign(rates, j.rates); draw(); } }).catch(() => {});
+if (api) fetch(`${api}?a=public`).then((r) => (r.ok && /json/.test(r.headers.get('content-type')) ? r.json() : null)).then((j) => { if (j?.rates) { Object.assign(rates, j.rates); draw(); } }).catch(() => {});
 
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const v = Object.fromEntries(new FormData(form)), box = form.querySelector('.msg'), b = form.querySelector('.btn');
+  const raw = new FormData(form), v = Object.fromEntries(raw), box = form.querySelector('.msg'), b = form.querySelector('.btn');
   const say = (m) => { box.textContent = m; box.hidden = false; };
   if (!v.name.trim() || !/^\S+@\S+\.\S+$/.test(v.email)) { say(T.fields); (v.name.trim() ? form.elements.email : form.elements.name).focus(); return; }
   if (lines().length) v.service = '';
@@ -65,13 +67,21 @@ form?.addEventListener('submit', async (e) => {
   if (v.client) v.message = [`(${T.client})`, v.message].join('\n').trim();
   const info = ['service', 'where', 'size'].filter((k) => v[k]).map((k) => `${T[k]}${/\?$/.test(T[k]) ? '' : lang === 'fr' ? ' :' : ':'} ${v[k]}`);
   v.message = [info.join('\n'), v.message.trim()].filter(Boolean).join('\n\n');
-  for (const k of ['client', 'service', 'where', 'size']) delete v[k];
+  for (const k of ['client', 'service', 'where', 'size', 'form-name', 'estimation', 'lang']) delete v[k];
   const label = b.textContent; b.disabled = true; b.textContent = T.sending;
   let done = '';
   try {
-    const r = await fetch('/mougatech/api.php?a=request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...v, qty: q, lang }) });
-    const j = await r.json();
-    if (r.ok && j.ok) { done = T.ok; form.reset(); q = {}; draw(); } else done = T[j.error] || '';
+    if (api) {
+      const r = await fetch(`${api}?a=request`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...v, qty: q, lang }) });
+      const j = await r.json();
+      done = r.ok && j.ok ? T.ok : T[j.error] || '';
+    } else if (!form.hasAttribute('data-netlify')) {
+      // Netlify retire l’attribut data-netlify quand il prend le formulaire en charge. S’il est encore là, le courriel prend le relais.
+      raw.set('estimation', lines().length ? [...lines().map(([a, c]) => `${a} : ${money(c, lang)}`), `${T.total} : ${money(total(), lang)}`].join('\n') : '');
+      const r = await fetch(form.getAttribute('action') || location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(raw).toString() });
+      if (r.ok) done = T.ok;
+    }
+    if (done === T.ok) { form.reset(); q = {}; draw(); }
   } catch {}
   b.disabled = false; b.textContent = label;
   if (done) return say(done);

@@ -1,13 +1,13 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Step from '../../../components/Step.astro';
-import { ui, services, order, money, first, url, other, servicesUrl, contactUrl, freeUrl } from '../../../data/site.js';
+import { ui, services, order, money, first, url, other, servicesUrl, contactUrl, freeUrl, repairUrl } from '../../../data/site.js';
 export const getStaticPaths = () => ['fr', 'en'].map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params, t = ui[lang], p = t.pages.services;
 ---
 <Base lang={lang} title={`${p.title} | MougaTech Solutions`} desc={p.desc} alt={servicesUrl(other[lang])}>
 <section class="wrap page"><h1>{p.title}</h1><p class="soft" style="margin-top:14px;font-size:20px;max-width:34em">{t.pricesSub}</p>
-<div class="prices"><ul class="rows">{order.map((k) => { const s = services[k][lang]; return <li class="row"><div><h2><a href={url(k, lang)}>{s.name}</a></h2><p class="soft">{s.short}</p></div><div class="pq"><p>{money(first(k), lang)} {s.unit}</p><Step k={k} t={t} name={s.name} /></div></li>; })}</ul>
+<div class="prices"><ul class="rows">{order.map((k) => { const s = services[k][lang]; return <li class="row"><div><h2><a href={url(k, lang)}>{s.name}</a></h2><p class="soft">{s.short}</p></div><div class="pq"><p>{money(first(k), lang)} {s.unit}</p><Step k={k} t={t} name={s.name} /></div></li>; })}<li class="row"><div><h2><a href={repairUrl(lang)}>{t.repair.nav}</a></h2><p class="soft">{t.repair.short}</p></div><div class="pq"><p>{t.repair.price}</p><a class="plus" href={`${contactUrl(lang)}?sujet=reparation`}>{t.repair.cta}</a></div></li></ul>
 <aside class="est calm" id="vide"><h2>{t.empty}</h2><p>{t.emptyText}</p><a class="btn line" href={contactUrl(lang)}>{t.write}</a><p><a href={freeUrl(lang)}>{t.navFree}</a></p></aside>
 <aside class="est" id="devis" hidden aria-label={t.estTitle}><h2>{t.estTitle}</h2><ul id="lignes"></ul><div class="sum">{t.total}<output data-total aria-live="polite">{money(0, lang)}</output></div><a class="btn" href={contactUrl(lang)}>{t.ask}</a><p>{t.final}</p></aside></div></section>
 

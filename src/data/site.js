@@ -5,6 +5,8 @@ export const email = 'contact@mougatechsolutions.ca';
 
 // Prix en dollars. wb : mise en place du Wi-Fi, ajoutée une fois. tv : déplacement, par visite.
 export const rates = { rm: 25, os: 45, ps: 79, wf: 59, wb: 90, pj: 49, cs: 45, tr: 45, tv: 10 };
+// Adresse de la partie privée PHP, si elle est installée un jour : '/mougatech/api.php'. Vide sur Netlify.
+export const api = '';
 export const order = ['rm', 'os', 'ps', 'wf', 'pj', 'cs', 'tr'];
 
 export const other = { fr: 'en', en: 'fr' };
@@ -147,7 +149,7 @@ export const services = {
 
 export const ui = {
   fr: {
-    title: 'MougaTech Solutions, soutien informatique à Winnipeg', desc: 'Installation, dépannage et sécurité informatique pour les entreprises de Winnipeg, en français et en anglais. Prix affichés, dès 25 $ l’heure.',
+    title: 'MougaTech Solutions, soutien informatique à Winnipeg', desc: 'Installation, dépannage et sécurité informatique pour les entreprises de Winnipeg, en français et en anglais. Soumission écrite avant le travail.',
     navAbout: 'À propos',
     about: { slug: 'qui-sommes-nous', title: 'Qui sommes-nous', desc: 'MougaTech Solutions est une jeune entreprise de Winnipeg : un technicien certifié, bilingue, des prix affichés et un seul interlocuteur.',
       h1: 'Qui sommes-nous', lead: 'Une jeune entreprise de Winnipeg, menée par un technicien certifié. Vous écrivez, c’est lui qui répond et c’est lui qui fait le travail.',
@@ -156,6 +158,18 @@ export const ui = {
       notTitle: 'Ce que nous ne faisons pas', not: ['Pas de service 24/7. Le soir et la fin de semaine, votre message est lu le jour ouvrable suivant.', 'Pas de vente d’ordinateurs ni de licences.', 'Pas de contrat obligatoire pour un dépannage.'],
       certTitle: 'Certificats', certs: ['Google IT Support', 'Administration Moodle', 'Administration système et réseau (LinkedIn)'],
       cta: 'Parler de votre besoin', teaser: 'Vous parlez directement à la personne qui fait le travail.', teaserText: 'MougaTech est une jeune entreprise de Winnipeg dirigée par un technicien certifié. Aucune file d’attente, aucun transfert : une seule personne qui connaît votre parc informatique.', teaserLink: 'Découvrir MougaTech' },
+    // Réparation d’appareils : pas de prix fixe, une soumission écrite après le diagnostic.
+    repair: { slug: 'reparation', nav: 'Réparation', title: 'Réparation d’ordinateurs, de portables, de tablettes et de téléphones à Winnipeg', desc: 'Réparation d’ordinateurs, de portables, de tablettes et de téléphones à Winnipeg, en français et en anglais. Soumission écrite avant toute réparation.',
+      h1: 'Réparation d’ordinateurs, de portables, de tablettes et de téléphones.', intro: 'Dites-nous quel appareil ne va pas et ce qui se passe. Vous connaissez le prix avant que la réparation commence.', cta: 'Décrire mon appareil',
+      home: 'Un appareil à réparer ?', homeText: 'Ordinateurs, portables, tablettes et téléphones. Vous recevez une soumission écrite avant toute réparation.', link: 'Voir la réparation',
+      listTitle: 'Ce que nous réparons', list: [
+        ['Ordinateurs', ['Ne démarre plus', 'S’éteint ou redémarre seul', 'Lenteur, virus, Windows bloqué', 'Pièce défectueuse']],
+        ['Portables', ['Écran cassé ou noir', 'Batterie qui ne tient plus', 'Clavier ou prise de charge', 'Surchauffe et bruit']],
+        ['Tablettes', ['Vitre ou écran cassé', 'Batterie faible', 'Ne charge plus', 'Reste bloquée au démarrage']],
+        ['Téléphones', ['Écran cassé', 'Batterie faible', 'Ne charge plus', 'Transfert vers un nouveau téléphone']]],
+      stepsTitle: 'Comment ça se fait', steps: [['1. Décrivez l’appareil', 'La marque, le modèle et le problème. Quelques mots suffisent.'], ['2. Recevez la soumission', 'Le prix du travail et de la pièce, s’il en faut une. Rien n’est commandé sans votre accord.'], ['3. Reprenez votre appareil', 'Nous le testons avec vous avant de vous le rendre.']],
+      noteTitle: 'Avant de nous le confier', note: ['Gardez une copie de vos fichiers et de vos photos si l’appareil s’allume encore.', 'Retirez la carte SIM et la carte mémoire.', 'N’écrivez jamais votre mot de passe dans un message.', 'Si la batterie est gonflée ou chaude, ne la chargez plus et dites-le-nous tout de suite.'],
+      short: 'Ordinateurs, portables, tablettes et téléphones.', price: 'Sur soumission', chat: 'Oui, nous réparons les ordinateurs, les portables, les tablettes et les téléphones. Le prix est écrit dans une soumission avant toute réparation.', message: 'Réparation\nAppareil et modèle : \nProblème : ' },
     navFree: 'Diagnostic gratuit', client: 'Je suis déjà client',
     free: { slug: 'diagnostic-gratuit', title: 'Diagnostic informatique gratuit à Winnipeg', desc: 'Un diagnostic informatique gratuit de 30 minutes, à distance, pour les entreprises de Winnipeg. Vous gardez une page avec vos trois priorités.',
       h1: 'Un diagnostic informatique gratuit de 30 minutes.', intro: 'Nous regardons ensemble l’essentiel, à distance. Vous gardez une page avec vos trois priorités, même si vous n’achetez rien.', cta: 'Demander mon diagnostic gratuit',
@@ -186,7 +200,7 @@ export const ui = {
         ['À quoi ça sert', 'À répondre à votre demande et à préparer votre soumission. Nous ne vendons pas vos renseignements et nous ne vous ajoutons pas à une liste d’envoi.'],
         ['Ce qui reste dans votre navigateur', 'Votre estimation est gardée dans votre onglet pour vous suivre d’une page à l’autre. Elle s’efface quand vous le fermez. Le site n’utilise ni publicité ni outil de suivi.'],
         ['L’assistant', 'Les réponses préparées restent dans votre navigateur. Quand la fenêtre indique « Assistant IA », vos messages sont traités par Claude, un service d’Anthropic, dont les serveurs peuvent être hors du Canada.'],
-        ['L’hébergement', 'Le site est hébergé par Netlify, qui reçoit des données techniques comme votre adresse IP pour afficher les pages et protéger le service.'],
+        ['L’hébergement', 'Le site est hébergé par Netlify, qui reçoit votre formulaire pour nous le transmettre, et des données techniques comme votre adresse IP pour afficher les pages et protéger le service.'],
         ['Vos choix', 'Écrivez-nous pour savoir ce que nous avons sur vous, le faire corriger ou le faire supprimer.']] },
       terms: { slug: 'conditions', title: 'Conditions', desc: 'Les règles simples du site de MougaTech Solutions : prix affichés, soumission, déplacement et matériel.', date: 'Mise à jour : 31 décembre 2026', parts: [
         ['Les prix affichés', 'Ce sont des estimations en dollars canadiens. Votre soumission écrite donne le prix final. Aucune TPS n’est ajoutée pour le moment.'],
@@ -213,7 +227,7 @@ export const ui = {
     quoteTitle: 'Vous savez ce que vous payez avant de commencer.', quoteName: 'Exemple de soumission', quoteLines: [['Installation du Wi-Fi, 2 points d’accès', 208], ['Installation d’un poste', 79], ['Déplacement à Winnipeg', 10]],
     certs: 'Le travail est fait par un technicien certifié : Google IT Support, administration Moodle, et administration système et réseau (LinkedIn).',
     faqTitle: 'Questions fréquentes',
-    faq: [['Le prix affiché est-il final ?', 'C’est une estimation. Le prix final est écrit dans votre soumission, avant le début du travail. Aucune TPS n’est ajoutée pour le moment.'], ['Facturez-vous le déplacement ?', 'Oui, 10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre soumission. Le dépannage à distance n’a pas de frais de déplacement.'], ['Vendez-vous du matériel ?', 'Non, nous offrons seulement des services. Nous installons et configurons le matériel que vous avez déjà ou que vous achetez ailleurs.'], ['Travaillez-vous en anglais ?', 'Oui. Les échanges, les soumissions et les factures se font en français ou en anglais.']],
+    faq: [['Le prix affiché est-il final ?', 'C’est une estimation. Le prix final est écrit dans votre soumission, avant le début du travail. Aucune TPS n’est ajoutée pour le moment.'], ['Facturez-vous le déplacement ?', 'Oui, 10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre soumission. Le dépannage à distance n’a pas de frais de déplacement.'], ['Vendez-vous du matériel ?', 'Non, nous offrons seulement des services. Nous installons et configurons le matériel que vous avez déjà ou que vous achetez ailleurs. Pour une réparation, la pièce nécessaire est écrite dans votre soumission.'], ['Travaillez-vous en anglais ?', 'Oui. Les échanges, les soumissions et les factures se font en français ou en anglais.']],
     contactTitle: 'Parlons de votre besoin', hours: 'Du lundi au vendredi, 8 h à 18 h', place: 'Winnipeg, Manitoba',
     name: 'Nom', mail: 'Courriel', tel: 'Téléphone (facultatif)', need: 'Votre besoin', joined: 'Estimation jointe à la demande :', send: 'Envoyer ma demande', privacy: 'Vos coordonnées servent seulement à répondre à cette demande.',
     slogan: 'Propulsez vos idées', incTitle: 'Ce qui est compris', whenTitle: 'Quand faire appel à nous', doubt: 'Un doute ? Décrivez votre situation, nous vous répondons en 2 heures ouvrables.', relTitle: 'Souvent demandé avec ce service', trip: 'Ajoutez 10 $ de déplacement par visite.', allServices: 'Tous les services et tarifs',
@@ -221,7 +235,7 @@ export const ui = {
     js: { lang: 'fr', travel: 'Déplacement à Winnipeg', sending: 'Envoi en cours…', ok: 'Merci ! Votre demande est reçue. Nous vous écrirons à l’adresse indiquée.', fields: 'Entrez votre nom et un courriel valide.', empty: 'Choisissez un service ou décrivez votre besoin.', busy: 'Trop de demandes pour le moment. Écrivez-nous par courriel.', mail: 'Il reste une étape : envoyez votre demande avec votre application de courriel.', open: 'Ouvrir mon courriel', or: 'ou écrivez à', subject: 'Demande de soumission', total: 'Total' },
   },
   en: {
-    title: 'MougaTech Solutions, IT support in Winnipeg', desc: 'Setup, repair and security for Winnipeg businesses, in English and French. Posted prices, from $25 an hour.',
+    title: 'MougaTech Solutions, IT support in Winnipeg', desc: 'Setup, repair and security for Winnipeg businesses, in English and French. A written quote before any work.',
     navAbout: 'About Us',
     about: { slug: 'about', title: 'About us', desc: 'MougaTech Solutions is a young Winnipeg business: one certified, bilingual technician, posted prices and a single point of contact.',
       h1: 'About us', lead: 'A young Winnipeg business led by a certified technician. When you write, he answers, and he does the work.',
@@ -230,6 +244,17 @@ export const ui = {
       notTitle: 'What we don’t do', not: ['No 24/7 service. Evening and weekend messages are read the next business day.', 'No sales of computers or licences.', 'No contract required for a repair.'],
       certTitle: 'Certificates', certs: ['Google IT Support', 'Moodle administration', 'System and network administration (LinkedIn)'],
       cta: 'Tell us what you need', teaser: 'You talk to the person who does the work.', teaserText: 'MougaTech is a young Winnipeg business led by a certified technician. No queues, no transfers—just one dedicated tech who knows your setup.', teaserLink: 'Meet MougaTech' },
+    repair: { slug: 'repair', nav: 'Repair', title: 'Computer, laptop, tablet and phone repair in Winnipeg', desc: 'Computer, laptop, tablet and phone repair in Winnipeg, in English and French. A written quote before any repair.',
+      h1: 'Computer, laptop, tablet and phone repair.', intro: 'Tell us which device is giving you trouble and what it does. You know the price before the repair starts.', cta: 'Describe my device',
+      home: 'Have a device to repair?', homeText: 'Computers, laptops, tablets and phones. You get a written quote before any repair.', link: 'See device repair',
+      listTitle: 'What we repair', list: [
+        ['Computers', ['Won’t start', 'Shuts down or restarts by itself', 'Slow, infected or stuck in Windows', 'Faulty part']],
+        ['Laptops', ['Broken or black screen', 'Battery that no longer lasts', 'Keyboard or charging port', 'Overheating and noise']],
+        ['Tablets', ['Cracked glass or screen', 'Weak battery', 'Won’t charge', 'Stuck on startup']],
+        ['Phones', ['Broken screen', 'Weak battery', 'Won’t charge', 'Moving to a new phone']]],
+      stepsTitle: 'How it goes', steps: [['1. Describe the device', 'The brand, the model and the problem. A few words are enough.'], ['2. Get the quote', 'The price of the work, and of the part if one is needed. Nothing is ordered until you approve.'], ['3. Take your device back', 'We test it with you before we return it.']],
+      noteTitle: 'Before you hand it over', note: ['Keep a copy of your files and photos if the device still turns on.', 'Take out the SIM card and memory card.', 'Never write your password in a message.', 'If the battery is swollen or hot, stop charging it and tell us right away.'],
+      short: 'Computers, laptops, tablets and phones.', price: 'By quote', chat: 'Yes, we repair computers, laptops, tablets and phones. The price is written in a quote before any repair.', message: 'Repair\nDevice and model: \nProblem: ' },
     navFree: 'Free Checkup', client: 'I’m already a client',
     free: { slug: 'free-checkup', title: 'Free IT checkup in Winnipeg', desc: 'A free 30-minute remote IT checkup for Winnipeg businesses. You keep a one-page summary with your three priorities.',
       h1: 'A free 30-minute IT checkup.', intro: 'We go over the essentials together, remotely. You keep one page with your three priorities, even if you buy nothing.', cta: 'Book my free checkup',
@@ -258,7 +283,7 @@ export const ui = {
         ['What it is for', 'To answer your request and prepare your quote. We don’t sell your information and we don’t add you to a mailing list.'],
         ['What stays in your browser', 'Your estimate is kept in your tab so it follows you from page to page. It is erased when you close the tab. The site uses no advertising and no tracking tool.'],
         ['The assistant', 'Prepared answers stay in your browser. When the window says “AI assistant”, your messages are processed by Claude, a service from Anthropic, whose servers may be outside Canada.'],
-        ['Hosting', 'The site is hosted by Netlify, which receives technical data such as your IP address to display pages and protect the service.'],
+        ['Hosting', 'The site is hosted by Netlify, which receives your form to pass it on to us, and technical data such as your IP address to display pages and protect the service.'],
         ['Your choices', 'Write to us to find out what we have about you, or to have it corrected or deleted.']] },
       terms: { slug: 'terms', title: 'Terms', desc: 'The simple rules of the MougaTech Solutions website: posted prices, quotes, travel and hardware.', date: 'Updated: December 31, 2026', parts: [
         ['Posted prices', 'They are estimates in Canadian dollars. Your written quote gives the final price. No GST is added for now.'],
@@ -285,7 +310,7 @@ export const ui = {
     quoteTitle: 'You know what you’ll pay before we start.', quoteName: 'Quote, example', quoteLines: [['Wi-Fi installation, 2 access points', 208], ['Workstation setup', 79], ['Travel in Winnipeg', 10]],
     certs: 'The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).',
     faqTitle: 'Common questions',
-    faq: [['Is the posted price final?', 'It is an estimate. The final price is written in your quote before any work starts. No GST is added for now.'], ['Do you charge for travel?', 'Yes, $10 per visit in Winnipeg. Elsewhere in Manitoba, the price is written in your quote. Remote support has no travel fee.'], ['Do you sell hardware?', 'No, we offer services only. We install and set up the hardware you already have or buy elsewhere.'], ['Do you work in French?', 'Yes. Conversations, quotes and invoices are available in English or French.']],
+    faq: [['Is the posted price final?', 'It is an estimate. The final price is written in your quote before any work starts. No GST is added for now.'], ['Do you charge for travel?', 'Yes, $10 per visit in Winnipeg. Elsewhere in Manitoba, the price is written in your quote. Remote support has no travel fee.'], ['Do you sell hardware?', 'No, we offer services only. We install and set up the hardware you already have or buy elsewhere. For a repair, any part needed is written in your quote.'], ['Do you work in French?', 'Yes. Conversations, quotes and invoices are available in English or French.']],
     contactTitle: 'Tell us what you need', hours: 'Monday to Friday, 8 a.m. to 6 p.m.', place: 'Winnipeg, Manitoba',
     name: 'Name', mail: 'Email', tel: 'Phone (optional)', need: 'What you need', joined: 'Estimate attached to your request:', send: 'Send my request', privacy: 'We use your details only to answer this request.',
     slogan: 'Empower your ideas', incTitle: 'What’s included', whenTitle: 'When to get in touch', doubt: 'Not sure? Describe your situation and we’ll reply within 2 business hours.', relTitle: 'Often requested with this service', trip: 'Add $10 travel per visit.', allServices: 'All services & pricing',
@@ -306,3 +331,4 @@ export const servicesUrl = (lang) => `/${lang}/services/`;
 export const stepsUrl = (lang) => `/${lang}/${ui[lang].pages.steps.slug}/`;
 export const contactUrl = (lang) => `/${lang}/contact/`;
 export const legalUrl = (k, lang) => `/${lang}/${ui[lang].legal[k].slug}/`;
+export const repairUrl = (lang) => `/${lang}/${ui[lang].repair.slug}/`;
