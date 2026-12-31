@@ -1,4 +1,4 @@
 ---
 const { k, t, name, n = 0 } = Astro.props;
 ---
-<div class="step" role="group" aria-label={name}><button type="button" data-k={k} data-d="-1" aria-label={`${t.less} : ${name}`}>−</button><output data-q={k}>{n}</output><button type="button" data-k={k} data-d="1" aria-label={`${t.more} : ${name}`}>+</button></div>
+<button type="button" class="plus" data-k={k} data-d="1" data-add={k} aria-label={`${t.addTo} : ${name}`}>{t.addTo}</button><div class="step" hidden data-step={k} role="group" aria-label={name}><button type="button" data-k={k} data-d="-1" aria-label={`${t.less} : ${name}`}>−</button><output data-q={k}>{n}</output><button type="button" data-k={k} data-d="1" aria-label={`${t.more} : ${name}`}>+</button></div>

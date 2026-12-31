@@ -8,18 +8,18 @@ const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g
 
 const topics = [
   ['hacked', /pirat|hacke|hacked|ransom|rancon|arnaqu|scam|fraud|virus.*(argent|banque|money|bank)/],
-  ['free', /bilan|checkup|check up|gratuit|\bfree\b/],
+  ['free', /bilan|diagnostic gratuit|checkup|check up|gratuit|\bfree\b/],
   ['travel', /deplacement|travel|kilomet|frais de route/],
   ['tax', /\btaxe?s?\b|\btps\b|\btvd\b|\bgst\b|\brst\b|\bpst\b/],
   ['hours', /24 ?\/ ?7|24h|horaire|heures? d ouverture|ouvert|\bhours\b|\bopen\b|week ?end|fin de semaine|samedi|dimanche|saturday|sunday|\bdelai|response time|how fast|combien de temps/],
-  ['hardware', /materiel|hardware|(vend|sell|achet|\bbuy).*(ordinateur|computer|laptop|portable|imprimante|printer|routeur|router|borne)/],
+  ['hardware', /materiel|hardware|(vend|sell|achet|\bbuy).*(ordinateur|computer|laptop|portable|imprimante|printer|routeur|router|borne|point d acces)/],
   ['language', /anglais|francais|english|french|bilingu/],
   ['area', /brandon|steinbach|selkirk|\bville|region|\barea\b|manitoba|\bou (etes|vous)|where are|adresse|address|located/],
   ['who', /certifi|qualifi|diplom|qui (etes|fait)|who (are|does)|experience/],
   ['contact', /contact|numero|phone number|(par|by|votre|your) (tele)?phone\b|appel|\bcall\b|parler|\btalk\b|speak|humain|human|quelqu un|someone|rendez|appointment|courriel vous|email you/],
 ];
 const kinds = [
-  ['wf', /wi ?-?fi|internet|\bborne|access point|sans fil|wireless/],
+  ['wf', /wi ?-?fi|internet|\bborne|point d acces|access point|sans fil|wireless/],
   ['pj', /serveur|server|infonuag|\bcloud|azure|\baws\b|google cloud|migration|sauvegarde|backup|reseau|network/],
   ['tr', /formation|former|training|\btrain\b|moodle|\bcours\b|course/],
   ['ps', /nouvel ordinateur|nouveau (poste|portable|pc)|new (computer|laptop|pc)|(install|config|set ?up|ajout|add).*(poste|ordinateur|computer|laptop|workstation|\bpc\b)|workstation/],

@@ -1,4 +1,4 @@
-import { rates as base, services, order, money, email } from '../data/site.js';
+import { ui, rates as base, services, order, money, email } from '../data/site.js';
 
 const lang = document.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'fr';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -14,7 +14,7 @@ const num = (n) => String(n).replace('.', lang === 'fr' ? ',' : '.');
 const form = $('#demande'), T = form ? JSON.parse(form.dataset.t) : {};
 const lines = () => {
   const l = order.filter((k) => q[k]).map((k) => [`${services[k][lang].name} × ${num(q[k])}`, amount(k, q[k])]);
-  if (trip()) l.push([T.travel, trip()]);
+  if (trip()) l.push([ui[lang].travel, trip()]);
   return l;
 };
 let kept = !page || !!q[page]; // une simple visite n’ajoute pas le service au devis
@@ -24,12 +24,14 @@ function draw() {
   const l = lines(), sum = money(total(), lang);
   $$('[data-q]').forEach((o) => { o.textContent = num(q[o.dataset.q] || 0); });
   $$('[data-total]').forEach((o) => { o.textContent = sum; });
+  $$('[data-add]').forEach((o) => { o.hidden = !!q[o.dataset.add]; });
+  $$('[data-step]').forEach((o) => { o.hidden = !q[o.dataset.step]; });
   const list = $('#lignes');
   if (list) {
     list.replaceChildren(...l.map(([a, b]) => { const li = document.createElement('li'); for (const x of [a, money(b, lang)]) { const s = document.createElement('span'); s.textContent = x; li.append(s); } return li; }));
-    if ($('#vide')) $('#vide').hidden = !!l.length;
+    if ($('#vide')) { $('#vide').hidden = !!l.length; $('#devis').hidden = !l.length; }
   }
-  if (page) $('.calc .t').textContent = money(amount(page, q[page] || 0), lang);
+  if (page) $('.calc .t').textContent = money(amount(page, 1), lang);
   if ($('#jointe')) { $('#jointe').hidden = !l.length; $('[data-choix]').hidden = !!l.length; }
   if ($('[data-bar]')) $('[data-bar]').textContent = l.length ? (lang === 'fr' ? ' : ' : ': ') + sum : '';
 }
@@ -37,12 +39,12 @@ if (page && !q[page]) q[page] = 1;
 document.addEventListener('click', (e) => {
   if (e.target.closest('.calc .btn')) { kept = true; draw(); }
   const b = e.target.closest('[data-d]');
-  if (b) { const k = b.dataset.k; kept = true; q[k] = Math.min(200, Math.max(page === k ? stepOf(k) : 0, (q[k] || 0) + b.dataset.d * stepOf(k))); draw(); }
+  if (b) { const k = b.dataset.k; kept = true; q[k] = Math.min(200, b.dataset.add ? 1 : Math.max(0, (q[k] || 0) + b.dataset.d * stepOf(k))); draw(); if (b.hidden || !b.offsetParent) $(q[k] ? `[data-step=${k}] [data-d="1"]` : `[data-add=${k}]`)?.focus(); }
 });
 // L’assistant ajoute un service par cet évènement et reçoit le nouveau total.
 document.addEventListener('mt-ajout', (e) => { const k = e.detail.k; if (k === page) kept = true; if (!q[k]) q[k] = 1; draw(); e.detail.total = money(total(), lang); });
 draw();
-// Message préparé ailleurs (assistant ou bilan gratuit), à relire avant l’envoi.
+// Message préparé ailleurs (assistant ou diagnostic gratuit), à relire avant l’envoi.
 if (form) {
   const m = form.elements.message; let t = '';
   try { t = sessionStorage.getItem('mt-message') || ''; sessionStorage.removeItem('mt-message'); } catch {}
