@@ -9,11 +9,10 @@ const { lang } = Astro.params, t = ui[lang];
 <section class="hero home"><Photo k="accueil" first /><div class="wrap"><div class="txt"><h1>{t.h1}</h1><p class="lead">{t.sub}</p>
 <div class="acts"><a class="btn" href={servicesUrl(lang)}>{t.ctaPrice}</a><a class="btn line" href={phone?.href ?? contactUrl(lang)}>{phone ? `${t.ctaCall} ${phone.label}` : t.write}</a></div><p class="reply">{t.reply}</p></div></div></section>
 <section class="wrap"><ul class="strong">{t.strong.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul></section>
-<section class="ask" style="padding-bottom:var(--gap)"><div class="wrap"><h2>{t.needsTitle}</h2><div class="needs">{t.needs.map(([k, a, b]) => <a href={url(k, lang)}><Photo k={k} sizes="(max-width:900px) 50vw, 25vw" /><b>{a}</b><small>{b}</small></a>)}</div><p style="margin-top:30px;font-size:20px;font-weight:500"><a href={servicesUrl(lang)}>{t.pages.seeAll} →</a></p></div></section>
+<section class="sec wrap us"><Photo k="winnipeg" sizes="(max-width:900px) 100vw, 50vw" /><div><h2>{t.about.teaser}</h2><p class="soft" style="margin-top:18px;font-size:20px">{t.about.teaserText}</p><p style="margin-top:22px;font-size:20px;font-weight:500"><a href={aboutUrl(lang)}>{t.about.teaserLink}</a></p></div></section>
+<section class="ask" style="padding-block:0 var(--gap)"><div class="wrap"><h2>{t.needsTitle}</h2><div class="needs">{t.needs.map(([k, a, b]) => <a href={url(k, lang)}><Photo k={k} sizes="(max-width:900px) 50vw, 25vw" /><b>{a}</b><small>{b}</small></a>)}</div><p style="margin-top:30px;font-size:20px;font-weight:500"><a href={servicesUrl(lang)}>{t.pages.seeAll} →</a></p></div></section>
 
 <section class="band"><Photo k="pj" /><div class="wrap"><div><h2 class="h32">{t.free.band}</h2><p>{t.free.bandText}</p></div><a class="btn" href={freeUrl(lang)}>{t.free.cta}</a></div></section>
-
-<section class="sec wrap us"><Photo k="winnipeg" sizes="(max-width:900px) 100vw, 50vw" /><div><h2>{t.about.teaser}</h2><p class="soft" style="margin-top:18px;font-size:20px">{t.about.teaserText}</p><p style="margin-top:22px;font-size:20px;font-weight:500"><a href={aboutUrl(lang)}>{t.about.teaserLink}</a></p></div></section>
 
 {t.testimonials.length > 0 && <section class="mist sec"><div class="wrap"><h2>{t.testimonialsTitle}</h2><div class="said">{t.testimonials.map((x) => <figure><blockquote>{x.text}</blockquote><figcaption><b>{x.name}</b><br>{x.company}</figcaption></figure>)}</div></div></section>}
 </Base>

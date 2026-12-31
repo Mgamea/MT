@@ -7,7 +7,7 @@ import { ui, phone, email, other, freeUrl, aboutUrl, servicesUrl, stepsUrl, cont
 const { lang, title, desc, alt, ld } = Astro.props;
 const t = ui[lang], o = other[lang];
 const here = Astro.url.pathname;
-const links = [[servicesUrl(lang), t.navServices], [stepsUrl(lang), t.navSteps], [freeUrl(lang), t.navFree], [aboutUrl(lang), t.navAbout]];
+const links = [[aboutUrl(lang), t.navAbout], [servicesUrl(lang), t.navServices], [stepsUrl(lang), t.navSteps], [freeUrl(lang), t.navFree]];
 const cur = (u) => (here === u ? 'page' : undefined);
 const abs = (p) => new URL(p, Astro.site).href;
 const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': abs('/#org'), name: 'MougaTech Solutions', url: abs(`/${lang}/`), logo: abs('/images/logo.svg'), image: abs('/images/partage.png'), ...(phone && { telephone: phone.href.slice(4) }), email, areaServed: ['Winnipeg', 'Manitoba'], address: { '@type': 'PostalAddress', addressLocality: 'Winnipeg', addressRegion: 'MB', addressCountry: 'CA' }, openingHours: 'Mo-Fr 08:00-18:00', availableLanguage: ['fr', 'en'] };
