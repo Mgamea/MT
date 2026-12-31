@@ -228,7 +228,7 @@ export const ui = {
       contact: 'Leave us a message or write to contact@mougatechsolutions.ca. We reply within 2 business hours, Monday to Friday.',
       hardware: 'We don’t sell hardware. We install and set up what you already have or buy elsewhere.',
       tax: 'No GST is added for now. The final price is written in your quote.', area: 'We serve Winnipeg and the rest of Manitoba. Remote support is also available.',
-      language: 'Yes, we work in English and French: calls, quotes and invoices.', who: 'The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).',
+      language: 'Yes, we work in English and French: messages, quotes and invoices.', who: 'The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).',
       free: 'The checkup takes 30 minutes, remotely, and it’s free. You keep one page with your three priorities.', hacked: 'Disconnect the computer from the network and Wi-Fi, pay nothing and delete nothing. Write to us from another device. If it’s outside our hours and money is at stake, call your bank too.',
       thanks: 'You’re welcome!', unknown: 'I don’t have the answer to that. I can pass it on to a person, who will reply within 2 business hours.' },
     pages: { services: { title: 'Services and prices', desc: 'Repair, workstations, Wi-Fi, servers, security and training in Winnipeg. Posted prices and a live total.' },
