@@ -10,7 +10,7 @@ const sum = t.quoteLines.reduce((s, l) => s + l[1], 0);
 ---
 <Base lang={lang} title={t.title} desc={t.desc} alt={`/${other[lang]}/`}>
 <section class="hero home"><div class="wrap"><div class="txt"><h1>{t.h1}</h1><p class="lead">{t.sub}</p>
-<div class="acts"><a class="btn" href="#prix">{t.ctaPrice}</a><a class="btn line" href={phone.href}>{t.ctaCall} {phone.label}</a></div><p class="reply">{t.reply}</p></div><Art k="hero" /></div></section>
+<div class="acts"><a class="btn" href="#prix">{t.ctaPrice}</a><a class="btn line" href={phone?.href ?? "#contact"}>{phone ? `${t.ctaCall} ${phone.label}` : t.write}</a></div><p class="reply">{t.reply}</p></div><Art k="hero" /></div></section>
 <section class="ask"><div class="wrap"><h2>{t.needsTitle}</h2><div class="needs">{t.needs.map(([k, a, b]) => <a href="#prix" data-besoin={k}><b>{a}</b><small>{b}</small></a>)}</div></div></section>
 
 <section class="sec wrap" id="prix"><h2>{t.navServices}</h2><p class="soft" style="margin-top:14px;font-size:20px;max-width:34em">{t.pricesSub}</p>

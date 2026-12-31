@@ -54,7 +54,7 @@ function answer(k) {
   if (k === 'broken') { say(c.broken); return choices(['rm', 'os'].map((x) => [services[x][lang].name, () => service(x)])); }
   if (k === 'free') { say(c.free); return choices([[ui[lang].free.cta, freeUrl(lang)], [c.more, menu]]); }
   say(c[k]);
-  if (k === 'contact' || k === 'hacked') return choices([[c.callUs, phone.href], [c.writeUs, '#contact'], [c.more, menu]]);
+  if (k === 'contact' || k === 'hacked') return choices([...(phone ? [[`${c.callUs} ${phone.label}`, phone.href]] : []), [c.writeUs, '#contact'], [c.more, menu]]);
   return menu();
 }
 function reply(text) {
@@ -67,7 +67,7 @@ function reply(text) {
   if (/^\W*(bonjour|bonsoir|salut|allo|hello|hi|hey|good (morning|afternoon))\W*$/.test(p)) { say(c.hello); return menu(); }
   say(c.unknown);
   const pass = el('a', '', c.pass); pass.href = '#contact';
-  choices([[c.callUs, phone.href], [c.more, menu]]);
+  choices([...(phone ? [[`${c.callUs} ${phone.label}`, phone.href]] : []), [c.more, menu]]);
   pass.addEventListener('click', () => { write(text); toggle(false); });
   log.querySelector('.opts').prepend(pass);
 }

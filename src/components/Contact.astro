@@ -4,7 +4,7 @@ const { lang, message = '' } = Astro.props; const t = ui[lang];
 ---
 <section class="dark sec" id="contact"><div class="wrap">
 <div class="two">
-<div><h2>{t.contactTitle}</h2><a class="big" href={phone.href}>{phone.label}</a><a class="m" href={`mailto:${email}`}>{email}</a><p class="ice">{t.hours}<br>{t.place}</p></div>
+<div><h2>{t.contactTitle}</h2>{phone && <a class="big" href={phone.href}>{phone.label}</a>}<a class="m" href={`mailto:${email}`}>{email}</a><p class="ice">{t.hours}<br>{t.place}</p></div>
 <form id="demande" novalidate data-t={JSON.stringify({ ...t.js, client: t.client })}>
 <label>{t.name}<input name="name" autocomplete="name" maxlength="100" required></label>
 <div class="pair"><label>{t.mail}<input name="email" type="email" autocomplete="email" maxlength="160" required></label><label>{t.tel}<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label></div>
