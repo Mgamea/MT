@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
-import { ui, phone, url, other, freeUrl, aboutUrl, servicesUrl, contactUrl } from '../../data/site.js';
+import { ui, phone, url, other, freeUrl, aboutUrl, servicesUrl, contactUrl, repairUrl } from '../../data/site.js';
 export const getStaticPaths = () => ['fr', 'en'].map((lang) => ({ params: { lang } }));
 const { lang } = Astro.params, t = ui[lang];
 ---
@@ -11,6 +11,8 @@ const { lang } = Astro.params, t = ui[lang];
 <section class="wrap"><ul class="strong">{t.strong.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul></section>
 <section class="sec wrap us"><Photo k="winnipeg" sizes="(max-width:900px) 100vw, 50vw" /><div><h2>{t.about.teaser}</h2><p class="soft" style="margin-top:18px;font-size:20px">{t.about.teaserText}</p><p style="margin-top:22px;font-size:20px;font-weight:500"><a href={aboutUrl(lang)}>{t.about.teaserLink}</a></p></div></section>
 <section class="ask" style="padding-block:0 var(--gap)"><div class="wrap"><h2>{t.needsTitle}</h2><div class="needs">{t.needs.map(([k, a, b]) => <a href={url(k, lang)}><Photo k={k} sizes="(max-width:900px) 50vw, 25vw" /><b>{a}</b><small>{b}</small></a>)}</div><p style="margin-top:30px;font-size:20px;font-weight:500"><a href={servicesUrl(lang)}>{t.pages.seeAll} →</a></p></div></section>
+
+<section class="mist sec"><div class="wrap us"><div><h2>{t.repair.home}</h2><p class="soft" style="margin-top:18px;font-size:20px">{t.repair.homeText}</p><p class="kinds">{t.repair.list.map(([a]) => <span>{a}</span>)}</p><p style="margin-top:26px"><a class="btn line" href={repairUrl(lang)}>{t.repair.link}</a></p></div><Photo k="rep" sizes="(max-width:900px) 100vw, 50vw" /></div></section>
 
 <section class="band"><Photo k="pj" /><div class="wrap"><div><h2 class="h32">{t.free.band}</h2><p>{t.free.bandText}</p></div><a class="btn" href={freeUrl(lang)}>{t.free.cta}</a></div></section>
 

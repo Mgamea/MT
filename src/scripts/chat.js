@@ -1,5 +1,5 @@
 // Assistant automatique : il répond seulement avec les textes et les prix de src/data/site.js.
-import { ui, services, order, money, first, url, freeUrl, contactUrl, phone } from '../data/site.js';
+import { ui, services, order, money, first, url, freeUrl, contactUrl, repairUrl, phone } from '../data/site.js';
 
 const lang = document.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'fr';
 const c = ui[lang].chat, $ = (i) => document.getElementById(i);
@@ -8,6 +8,7 @@ const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g
 
 const topics = [
   ['hacked', /pirat|hacke|hacked|ransom|rancon|arnaqu|scam|fraud|virus.*(argent|banque|money|bank)/],
+  ['repair', /(telephone|cellulaire|\bcell|\bphones?\b|iphone|android|samsung|tablet|ipad)|(ecran|screen|batterie|battery|clavier|keyboard|charg).*(casse|broken|crack|fissur|noir|black|port|plus|won t|dead|faible|weak|remplac|replac)|(casse|broken|crack|fissur|remplac|replac).*(ecran|screen|batterie|battery|clavier|keyboard)|repar(er|ez|ation)|\brepairs?\b/],
   ['free', /bilan|diagnostic gratuit|checkup|check up|gratuit|\bfree\b/],
   ['travel', /deplacement|travel|kilomet|frais de route/],
   ['tax', /\btaxe?s?\b|\btps\b|\btvd\b|\bgst\b|\brst\b|\bpst\b/],
@@ -53,13 +54,14 @@ function answer(k) {
   if (k === 'prices') { say(c.pick); return choices(order.map((x) => [services[x][lang].name, () => service(x)])); }
   if (k === 'broken') { say(c.broken); return choices(['rm', 'os'].map((x) => [services[x][lang].name, () => service(x)])); }
   if (k === 'free') { say(c.free); return choices([[ui[lang].free.cta, freeUrl(lang)], [c.more, menu]]); }
+  if (k === 'repair') { const r = ui[lang].repair; say(r.chat); return choices([[r.cta, `${contactUrl(lang)}?sujet=reparation`], [r.link, repairUrl(lang)], [c.more, menu]]); }
   say(c[k]);
   if (k === 'contact' || k === 'hacked') return choices([...(phone ? [[`${c.callUs} ${phone.label}`, phone.href]] : []), [c.writeUs, contactUrl(lang)], [c.more, menu]]);
   return menu();
 }
 function reply(text) {
   const p = plain(text);
-  const topic = topics.find(([, r]) => r.test(p)), kind = kinds.find(([, r]) => r.test(p));
+  const topic = /numero|phone number|votre telephone|your phone/.test(p) ? topics.find(([k]) => k === 'contact') : topics.find(([, r]) => r.test(p)), kind = kinds.find(([, r]) => r.test(p));
   if (topic) return answer(topic[0]);
   if (kind) return service(kind[0]);
   if (/prix|tarif|combien|cout|price|\bcost|how much|\brate|devis|quote|service/.test(p)) return answer('prices');

@@ -4,6 +4,7 @@ export const photos = {
   accueil: ['1691435828932-911a7801adfb', 'dyUp7WPu5q4', '78% 50%'],
   winnipeg: ['1579454577332-6c8a8f99a23c', 'sM0q8DxTkWQ', '60% 30%'],
   bilan: ['1663932210347-164a05ed0ccd', '_MauPmUJJ08', '50% 35%'],
+  rep: ['1735875530804-d661ca2001da', 'J_tkqH61vHA', '52% 55%'],
   rm: ['1537141764123-3e635688d381', 'YucomIwAKXQ', '50% 50%'],
   os: ['1753964724380-2c5ae02512a8', 'bFjTqonnpK4', '60% 60%'],
   ps: ['1604754742629-3e5728249d73', 'sMKUYIasyDM', '65% 45%'],

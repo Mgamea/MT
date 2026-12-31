@@ -7,10 +7,11 @@ const { lang } = Astro.params, t = ui[lang], p = t.pages.contact;
 <Base lang={lang} title={`${p.title} | MougaTech Solutions`} desc={p.desc} alt={contactUrl(other[lang])}>
 <section class="wrap two contact"><div><h1>{t.contactTitle}</h1><p class="lead">{p.lead}</p>{phone && <a class="big" href={phone.href}>{phone.label}</a>}<p class="m"><a href={`mailto:${email}`}>{email}</a></p><p class="soft">{t.hours}<br>{t.zone}</p><p class="soft">{t.certs}</p>
 <aside class="est" id="jointe" hidden><h2>{p.estTitle}</h2><ul id="lignes"></ul><div class="sum">{t.total}<output data-total></output></div><p><a href={servicesUrl(lang)}>{p.edit}</a></p></aside></div>
-<form id="demande" novalidate data-t={JSON.stringify({ ...t.js, client: t.client, service: t.form.service, where: t.form.where, size: t.form.size, free: t.free.message })}>
+<form id="demande" name="demande" method="POST" data-netlify="true" netlify-honeypot="website" novalidate data-t={JSON.stringify({ ...t.js, client: t.client, service: t.form.service, where: t.form.where, size: t.form.size, free: t.free.message, repair: t.repair.message, repairName: t.repair.nav })}>
+<input type="hidden" name="form-name" value="demande"><input type="hidden" name="estimation"><input type="hidden" name="lang" value={lang}>
 <label>{t.name}<input name="name" autocomplete="name" maxlength="100" required></label>
 <div class="pair"><label>{t.mail}<input name="email" type="email" autocomplete="email" maxlength="160" required></label><label>{t.tel}<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label></div>
-<label data-choix>{t.form.service}<select name="service"><option value="">{t.form.choose}</option>{order.map((k) => <option>{services[k][lang].name}</option>)}<option>{t.form.other}</option></select></label>
+<label data-choix>{t.form.service}<select name="service"><option value="">{t.form.choose}</option>{order.map((k) => <option>{services[k][lang].name}</option>)}<option value={t.repair.nav}>{`${t.repair.nav} : ${t.repair.short}`}</option><option>{t.form.other}</option></select></label>
 <div class="pair"><label>{t.form.where}<select name="where">{t.form.places.map((x, i) => <option value={i ? x : ''}>{x}</option>)}</select></label><label>{t.form.size}<select name="size">{t.form.sizes.map((x, i) => <option value={i ? x : ''}>{x}</option>)}</select></label></div>
 <label>{t.need}<textarea name="message" rows="4" maxlength="1600"></textarea></label>
 <label class="check"><input type="checkbox" name="client" value="1"> {t.client}</label>
