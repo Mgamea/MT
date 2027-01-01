@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /mougatech/
+
+Sitemap: https://mougatechsolutions.ca/sitemap-index.xml

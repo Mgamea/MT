@@ -1,0 +1,1 @@
+var e=document.getElementById(`rdv`);document.addEventListener(`click`,t=>{t.target.closest(`[data-rdv]`)&&!t.ctrlKey&&!t.metaKey?(t.preventDefault(),e.showModal()):t.target===e&&e.close()}),new MutationObserver(()=>document.documentElement.classList.toggle(`overflow-hidden`,e.open)).observe(e,{attributes:!0,attributeFilter:[`open`]});
