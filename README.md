@@ -43,6 +43,10 @@ npm run dev
 npm run build
 ```
 
+## Brouillon sur GitHub Pages
+
+La branche `gh-pages` contient le brouillon visible à https://mgamea.github.io/MT/. Elle est produite par `npm run build && node scripts/github-pages.mjs dossier` : ne la modifiez pas à la main. La branche `main` reste réservée à la version finale.
+
 ## Netlify
 
 - Formulaires : activez « Form detection » et une alerte par courriel. Avant cela, le site ouvre l'application de courriel du visiteur.
