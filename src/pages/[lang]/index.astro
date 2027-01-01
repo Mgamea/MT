@@ -50,7 +50,7 @@ const engagements = t(
 
   <!-- Réparation -->
   <section class="bande-y bg-pied"><div class="cadre grid items-center gap-x-16 gap-y-9 lg:grid-cols-[1fr_1.5fr]">
-    <div><h2 class="t2">{t('Un appareil à réparer ?', 'Have a device to repair?')}</h2><p class="mt-4 max-w-[38ch] text-doux">{t('Choisissez votre appareil. Vous recevez un devis écrit avant toute réparation.', 'Choose your device. You get a written quote before any repair.')}</p></div>
+    <div><h2 class="t2">{t('Un appareil à réparer ?', 'Have a device to repair?')}</h2><p class="mt-4 max-w-[38ch] text-doux">{t('Choisissez votre appareil. Vous recevez un devis écrit avant toute réparation. Nous ne réparons ni les iPhone ni les Mac.', 'Choose your device. You get a written quote before any repair. We don’t repair iPhones or Macs.')}</p></div>
     <ul class="divide-y divide-trait border-y border-trait">{offre.filter((s) => s.data.groupe === 'reparation').map((s) => <li><a class="group flex items-center gap-5 py-4" href={lien(lang, 'services', s.data.slug)}><span class="block h-20 w-28 shrink-0 overflow-hidden rounded-md"><Photo nom={s.data.photo} sizes="7rem" /></span><span><b class="block text-xl leading-snug font-semibold group-hover:underline">{s.data.titre}</b><span class="mt-0.5 block text-base text-doux">{s.data.resume}</span></span></a></li>)}</ul>
   </div></section>
 

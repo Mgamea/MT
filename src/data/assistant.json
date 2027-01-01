@@ -30,7 +30,7 @@
     "hacked": "Débranchez l’ordinateur du réseau et du Wi-Fi, ne payez rien et n’effacez rien. Écrivez-nous depuis un autre appareil. Si c’est en dehors de nos heures et que de l’argent est en jeu, appelez aussi votre banque.",
     "thanks": "Avec plaisir !",
     "unknown": "Je n’ai pas la réponse à cette question. Je peux la transmettre à une personne, qui vous répondra en 2 heures ouvrables.",
-    "repair": "Oui, nous réparons les ordinateurs, les portables, les tablettes et les téléphones. Le prix est écrit dans un devis avant toute réparation.",
+    "repair": "Nous réparons les ordinateurs, les portables, les tablettes et les téléphones, mais pas les iPhone ni les Mac. Le prix est écrit dans un devis avant toute réparation. Communiquez avec nous pour convenir de la remise de l’appareil.",
     "start": [
       [
         "prices",
@@ -49,7 +49,8 @@
         "Nous joindre"
       ]
     ],
-    "repairMenu": "Réparer un appareil"
+    "repairMenu": "Réparer un appareil",
+    "apple": "Désolé, nous ne réparons ni les iPhone ni les Mac. Pour un autre appareil, nous pouvons vous aider."
   },
   "en": {
     "open": "Ask a question",
@@ -82,7 +83,7 @@
     "hacked": "Disconnect the computer from the network and Wi-Fi, pay nothing and delete nothing. Write to us from another device. If it’s outside our hours and money is at stake, call your bank too.",
     "thanks": "You’re welcome!",
     "unknown": "I don’t have the answer to that. I can pass it on to a person, who will reply within 2 business hours.",
-    "repair": "Yes, we repair computers, laptops, tablets and phones. The price is written in a quote before any repair.",
+    "repair": "We repair computers, laptops, tablets and phones, but not iPhones or Macs. The price is written in a quote before any repair. Contact us to arrange getting the device to us.",
     "start": [
       [
         "prices",
@@ -101,6 +102,7 @@
         "Contact Us"
       ]
     ],
-    "repairMenu": "Repair a device"
+    "repairMenu": "Repair a device",
+    "apple": "Sorry, we don’t repair iPhones or Macs. We can help with other devices."
   }
 }

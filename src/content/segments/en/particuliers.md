@@ -19,7 +19,7 @@ services:
   - "mise-a-niveau"
 faq:
   - question: "Do I have to bring my computer in?"
-    reponse: "Not always. Many problems are fixed remotely, with your permission and while you watch. If not, we agree together on how to proceed."
+    reponse: "Not always. Many problems are fixed remotely, with your permission and while you watch. If not, contact us and we agree on a place and time."
 ---
 
 You don’t need to know the right words. Tell us what you see on the screen, and we start from there.

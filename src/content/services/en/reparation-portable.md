@@ -18,6 +18,7 @@ inclus:
   - "Battery that no longer lasts"
   - "Keyboard or charging port"
   - "Overheating and noise"
+exclusion: "We don’t repair Macs."
 lies:
   - "mise-a-niveau"
   - "sauvegarde"
@@ -28,7 +29,8 @@ lies:
 
 1. **Describe the device.** The brand, the model and the problem. A few words are enough.
 2. **Get the quote.** The price of the work, and of the part if one is needed. Nothing is ordered until you approve.
-3. **Take your device back.** We test it with you before we return it.
+3. **Get the device to us.** [Contact us](/en/get-a-quote/?service=rp) to agree on a place and time.
+4. **Take your device back.** We test it with you before we return it.
 
 ## Before you hand it over
 

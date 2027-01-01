@@ -12,7 +12,7 @@ export const collections = {
     groupe: z.enum(['reparation', 'ti', 'logiciels', 'conseil', 'materiel']), photo: z.string(),
     // Sans « prix », le site affiche « unite » (par exemple « Sur devis »). prix_premier : prix de la première unité, si différent.
     prix: z.number().optional(), prix_premier: z.number().optional(), unite: z.string(), pas: z.number(), deplacement: z.boolean(), note: z.string(),
-    grand_titre: z.string(), intro: z.string(), description: z.string(), inclus: z.array(z.string()), lies: z.array(z.string()),
+    grand_titre: z.string(), intro: z.string(), description: z.string(), inclus: z.array(z.string()), exclusion: z.string().optional(), lies: z.array(z.string()),
   }) }),
   segments: defineCollection({ loader: md('segments'), schema: z.object({
     slug: z.string(),

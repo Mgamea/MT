@@ -28,7 +28,8 @@ lies:
 
 1. **Décrivez l’appareil.** La marque, le modèle et le problème. Quelques mots suffisent.
 2. **Recevez le devis.** Le prix du travail et de la pièce, s’il en faut une. Rien n’est commandé sans votre accord.
-3. **Reprenez votre appareil.** Nous le testons avec vous avant de vous le rendre.
+3. **Remettez-nous l’appareil.** [Communiquez avec nous](/fr/demander-un-devis/?service=rta) pour convenir du lieu et du moment.
+4. **Reprenez votre appareil.** Nous le testons avec vous avant de vous le rendre.
 
 ## Avant de nous le confier
 

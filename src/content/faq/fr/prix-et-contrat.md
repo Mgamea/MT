@@ -1,6 +1,6 @@
 ---
 question: "Le prix affiché est-il final ? Faut-il un contrat ?"
-ordre: 5
+ordre: 6
 accueil: true
 ---
 

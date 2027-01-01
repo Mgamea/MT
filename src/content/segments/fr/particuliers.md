@@ -19,7 +19,7 @@ services:
   - "mise-a-niveau"
 faq:
   - question: "Dois-je apporter mon ordinateur ?"
-    reponse: "Pas toujours. Beaucoup de problèmes se règlent à distance, avec votre accord et sous vos yeux. Sinon, nous convenons ensemble de la façon de faire."
+    reponse: "Pas toujours. Beaucoup de problèmes se règlent à distance, avec votre accord et sous vos yeux. Sinon, communiquez avec nous et nous convenons du lieu et du moment."
 ---
 
 Vous n’avez pas besoin de connaître les bons mots. Racontez ce que vous voyez à l’écran, et nous partons de là.

@@ -1,6 +1,6 @@
 ---
 question: "Is the posted price final? Do I need a contract?"
-ordre: 5
+ordre: 6
 accueil: true
 ---
 

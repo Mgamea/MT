@@ -8,7 +8,8 @@ const charger = async () => { D ??= await fetch(`/assistant/${lang}.json`).then(
 
 const topics = [
   ['hacked', /pirat|hacke|hacked|ransom|rancon|arnaqu|scam|fraud|virus.*(argent|banque|money|bank)/],
-  ['repair', /(telephone|cellulaire|\bcell|\bphones?\b|iphone|android|samsung|tablet|ipad)|(ecran|screen|batterie|battery|clavier|keyboard|charg).*(casse|broken|crack|fissur|noir|black|port|plus|won t|dead|faible|weak|remplac|replac)|(casse|broken|crack|fissur|remplac|replac).*(ecran|screen|batterie|battery|clavier|keyboard)|repar(er|ez|ation)|\brepairs?\b/],
+  ['apple', /iphone|\b(i?mac|macbook)s?\b.*(repar|repair|\bfix|ecran|screen|batter|clavier|keyboard|charg|casse|broken|allume|demarre|start|turn on)|(repar|repair|\bfix|ecran|screen|batter|clavier|keyboard|charg|casse|broken).*\b(i?mac|macbook)s?\b/],
+  ['repair', /(telephone|cellulaire|\bcell|\bphones?\b|android|samsung|tablet|ipad)|(ecran|screen|batterie|battery|clavier|keyboard|charg).*(casse|broken|crack|fissur|noir|black|port|plus|won t|dead|faible|weak|remplac|replac)|(casse|broken|crack|fissur|remplac|replac).*(ecran|screen|batterie|battery|clavier|keyboard)|repar(er|ez|ation)|\brepairs?\b/],
   ['free', /bilan|consultation|diagnostic gratuit|checkup|check up|gratuit|\bfree\b/],
   ['travel', /deplacement|travel|kilomet|frais de route/],
   ['tax', /\btaxe?s?\b|\btps\b|\btvd\b|\bgst\b|\brst\b|\bpst\b/],
