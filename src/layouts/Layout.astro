@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ModaleRdv from '../components/ModaleRdv.astro';
 import Assistant from '../components/Assistant.astro';
-import { site, entreprise, autre, dire, type Lang } from '../lib/site';
+import { site, langues, entreprise, autre, dire, type Lang } from '../lib/site';
 
 // « alt » : la même page dans l'autre langue.
 interface Props { lang: Lang; titre: string; description: string; alt: string; schema?: object[]; index?: boolean }
@@ -25,7 +25,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ent
     <link rel="canonical" href={url} />
     <link rel="alternate" hreflang={lang} href={url} />
     <link rel="alternate" hreflang={autre(lang)} href={abs(alt)} />
-    <link rel="alternate" hreflang="x-default" href={lang === 'en' ? url : abs(alt)} />
+    <link rel="alternate" hreflang="x-default" href={lang === langues[0] ? url : abs(alt)} />
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <meta name="theme-color" content="#262a30" />

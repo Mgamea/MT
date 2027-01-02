@@ -3,7 +3,7 @@ slug: "training"
 code: "tr"
 titre: "Team training"
 resume: "In English or French, on your own tools."
-ordre: 13
+ordre: 14
 groupe: "logiciels"
 photo: "tr"
 grand_titre: "A team at ease with its tools."

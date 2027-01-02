@@ -16,6 +16,10 @@ Tout est dans `src/data/site.config.json`, au bloc `contact` :
 - Deux numéros identiques s'affichent une seule fois, sous « Téléphone ».
 - Avec une vraie adresse, le site se déclare à Google comme `LocalBusiness`. Sans adresse, il reste une `Organization`.
 
+## Langue par défaut
+
+La première langue de `langues_par_defaut` dans `site.config.json` est celle de la racine du site et de `x-default`. Aujourd'hui : l'anglais. Pour en changer, modifiez aussi la dernière ligne de `public/_redirects`.
+
 ## Où modifier quoi
 
 | Je veux changer… | Fichier |

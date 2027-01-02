@@ -1,6 +1,6 @@
 ---
 import Tel from './Tel.astro';
-import { poles, contact, cta, zones, services, segments, etudes, telephones, autre, dire, dit, lien, type Lang } from '../lib/site';
+import { langues, poles, contact, cta, zones, services, segments, etudes, telephones, dire, dit, lien, type Lang } from '../lib/site';
 
 interface Props { lang: Lang; alt: string }
 const { lang, alt } = Astro.props, t = dire(lang);
@@ -18,6 +18,7 @@ const menus = [
     { titre: 'MougaTech', liens: [{ nom: 'Contact', url: `${lien(lang, 'devis')}#demande` }, { nom: t('Guide gratuit', 'Free guide'), url: `${ressources}#guide` }, { nom: t('Questions fréquentes', 'Common questions'), url: `${ressources}#faq` }, ...(cas.length ? [{ nom: t('Études de cas', 'Case studies'), url: lien(lang, 'etudes') }] : [])] as Lien[] },
     { titre: t('Zones desservies', 'Areas served'), liens: zones(lang).map((z) => ({ nom: z.nom, url: lien(lang, 'zones', z.slug) })) as Lien[] }] },
 ].map((m) => { const l = m.colonnes.flatMap((c) => c.liens); return { ...m, seul: l.length === 1 ? l[0].url : '' }; });
+const nomLangue = { fr: 'Français', en: 'English' };
 const ici = (u: string) => (Astro.url.pathname === u ? 'page' : undefined);
 const prix = lien(lang, 'devis'), rdv = lien(lang, 'consultation');
 ---
@@ -29,7 +30,11 @@ const prix = lien(lang, 'devis'), rdv = lien(lang, 'consultation');
         {numeros.map((n) => <Tel n={n} class="py-1 whitespace-nowrap" />)}
         <a class:list={['py-1 hover:underline', numeros.length > 0 && 'hidden lg:block']} href={`mailto:${contact.email}`}>{contact.email}</a>
       </p>
-      <a class="shrink-0 py-1 font-semibold hover:underline" href={alt} lang={autre(lang)} hreflang={autre(lang)}><span class="hidden sm:inline">{t('English', 'Français')}</span><span class="sm:hidden" aria-hidden="true">{t('EN', 'FR')}</span><span class="sr-only sm:hidden">{t('English', 'Français')}</span></a>
+      <p class="flex shrink-0 items-center gap-2" role="group" aria-label={t('Langue', 'Language')}>
+        {langues.map((l, i) => <>{i > 0 && <span class="text-trait" aria-hidden="true">|</span>}{l === lang
+          ? <span class="p-1 font-semibold underline decoration-orange decoration-2 underline-offset-4" aria-current="true"><span aria-hidden="true">{l.toUpperCase()}</span><span class="sr-only">{nomLangue[l]}</span></span>
+          : <a class="p-1 text-doux hover:text-white hover:underline" href={alt} lang={l} hreflang={l}><span aria-hidden="true">{l.toUpperCase()}</span><span class="sr-only">{nomLangue[l]}</span></a>}</>)}
+      </p>
     </div>
   </div>
   <div class="cadre flex items-center justify-between gap-4 py-3">

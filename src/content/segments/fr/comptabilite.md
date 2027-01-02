@@ -13,7 +13,7 @@ enjeux:
     texte: "Chaque accès est limité, et fermé dès la fin du contrat."
 services:
   - "conseil-securite"
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "depannage-a-distance"
 faq:
   - question: "Comment préparer la période des impôts ?"

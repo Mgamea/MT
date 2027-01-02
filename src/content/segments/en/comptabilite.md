@@ -13,7 +13,7 @@ enjeux:
     texte: "Each access is limited, and closed as soon as the contract ends."
 services:
   - "conseil-securite"
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "depannage-a-distance"
 faq:
   - question: "How do we get ready for tax season?"

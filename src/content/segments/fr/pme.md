@@ -14,7 +14,7 @@ enjeux:
 services:
   - "depannage-sur-place"
   - "reseau-wifi"
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "conseil-securite"
 faq:
   - question: "Comment se passe un accompagnement récurrent ?"

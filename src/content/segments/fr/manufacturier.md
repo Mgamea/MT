@@ -13,7 +13,7 @@ enjeux:
     texte: "Les travaux suivent votre calendrier de production."
 services:
   - "reseau-wifi"
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "depannage-sur-place"
 faq:
   - question: "Une machine utilise encore un vieux Windows. Que faire ?"

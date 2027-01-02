@@ -13,7 +13,7 @@ enjeux:
     texte: "Nous réglons le verrouillage et l’effacement à distance avant la perte."
 services:
   - "reparation-tablette"
-  - "serveurs-infonuagique"
+  - "reseau-infonuagique"
   - "depannage-a-distance"
 faq:
   - question: "Pouvez-vous installer le Wi-Fi sur un chantier ?"

@@ -3,7 +3,7 @@ slug: "computer-setup"
 code: "ps"
 titre: "Computer setup"
 resume: "Configuration, software and moving your files."
-ordre: 12
+ordre: 13
 groupe: "logiciels"
 photo: "ins"
 grand_titre: "A new computer, ready to work."

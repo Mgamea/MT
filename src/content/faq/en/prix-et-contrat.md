@@ -1,6 +1,6 @@
 ---
 question: "How do quotes work? Do I need a contract?"
-ordre: 6
+ordre: 7
 accueil: true
 ---
 

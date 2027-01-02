@@ -13,7 +13,7 @@ enjeux:
     texte: "The work follows your production schedule."
 services:
   - "reseau-wifi"
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "depannage-sur-place"
 faq:
   - question: "One machine still runs an old Windows. What should we do?"

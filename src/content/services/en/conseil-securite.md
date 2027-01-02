@@ -3,7 +3,7 @@ slug: "consulting-security"
 code: "cs"
 titre: "IT consulting and access security"
 resume: "Take stock before you buy or change."
-ordre: 14
+ordre: 15
 groupe: "conseil"
 photo: "cs"
 grand_titre: "Clear advice before you decide."
@@ -15,7 +15,7 @@ inclus:
   - "A list of risks, most urgent first"
   - "Advice before you buy"
 lies:
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "depannage-a-distance"
   - "formation"
 ---

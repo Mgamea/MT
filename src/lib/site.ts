@@ -3,7 +3,8 @@ import { marked } from 'marked';
 import config from '../data/site.config.json';
 
 export type Lang = 'fr' | 'en';
-export const langues: Lang[] = ['fr', 'en'];
+/** La première langue est celle par défaut (langues_par_defaut dans site.config.json). */
+export const langues = config.langues_par_defaut as Lang[];
 export const autre = (l: Lang): Lang => (l === 'fr' ? 'en' : 'fr');
 // Sur la vraie adresse (« production » dans Netlify), les [textes à compléter] sont toujours cachés.
 const demo = config.mode_demo && process.env.CONTEXT !== 'production';
@@ -43,7 +44,7 @@ export const zones = (l: Lang) => site.zones_desservies.map((z) => ({ ...z, nom:
 export const poles = (l: Lang) => { const t = dire(l); return [
   { id: 'reparation', nom: t('Réparation', 'Repair'), titre: t('Réparation et mise à niveau d’appareils', 'Device repair and upgrades'), texte: t('Téléphones, tablettes, ordinateurs portables et fixes.', 'Phones, tablets, laptops and desktop computers.') },
   { id: 'support', nom: 'Support', titre: t('Support à distance et sur site', 'Remote and on-site support'), texte: t('Quand ça bloque, ralentit ou disparaît.', 'When things get stuck, slow down or disappear.') },
-  { id: 'reseau', nom: t('Réseau', 'Network'), titre: t('Sauvegardes, Wi-Fi, serveurs et cloud', 'Backups, Wi-Fi, servers and cloud'), texte: t('Des fichiers à l’abri et une connexion qui tient.', 'Files kept safe and a connection that holds.') },
+  { id: 'reseau', nom: t('Réseau', 'Network'), titre: t('Serveurs, NAS, sauvegardes et réseau', 'Servers, NAS, backups and network'), texte: t('Des fichiers à l’abri et une connexion qui tient.', 'Files kept safe and a connection that holds.') },
   { id: 'logiciels', nom: t('Logiciels', 'Software'), titre: t('Logiciels, postes et formation', 'Software, computers and training'), texte: t('Des programmes bien réglés, et une équipe à l’aise, en français et en anglais.', 'Programs set up right, and a team at ease with them, in English and French.') },
   { id: 'conseil', nom: t('Conseil', 'Consulting'), titre: t('Conseil TI et sécurisation des accès', 'IT consulting and access security'), texte: t('Un avis clair avant de décider.', 'Clear advice before you decide.') },
 ]; };

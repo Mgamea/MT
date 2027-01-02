@@ -1,6 +1,6 @@
 ---
 question: "Comment fonctionne le devis ? Dois-je signer un contrat ?"
-ordre: 6
+ordre: 7
 accueil: true
 ---
 

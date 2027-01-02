@@ -3,7 +3,7 @@ slug: "software-setup"
 code: "log"
 titre: "Software installation and setup"
 resume: "Your programs installed, set up and explained."
-ordre: 11
+ordre: 12
 groupe: "logiciels"
 photo: "log"
 grand_titre: "Software that does what you expect."

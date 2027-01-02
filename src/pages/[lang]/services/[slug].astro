@@ -18,7 +18,7 @@ const { lang, s, lies, alt } = Astro.props, d = s.data, t = dire(lang), pole = p
 const schema = [{ '@type': 'Service', name: d.titre, description: d.description, provider: { '@id': `${site.url}/#entreprise` }, areaServed: ['Winnipeg', 'Manitoba']}];
 ---
 <Layout lang={lang} alt={alt} titre={t(`${d.titre} à Winnipeg`, `${d.titre} in Winnipeg`)} description={d.description} schema={schema}>
-  <EntetePage titre={d.grand_titre} intro={d.intro} photo={d.photo} retour={[`Services : ${pole.nom}`, `${lien(lang, 'services')}#${pole.id}`]}>
+  <EntetePage titre={d.grand_titre} intro={d.intro} photo={d.photo} retour={[`${t('Services :', 'Services:')} ${pole.nom}`, `${lien(lang, 'services')}#${pole.id}`]}>
     <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-orange" href={`${lien(lang, 'devis')}?service=${d.code}`}>{cta(lang).devis}</a><a class="btn btn-trait" href={lien(lang, 'consultation')} data-rdv>{cta(lang).court}</a></div>
   </EntetePage>
   <section class="bande-y"><div class="cadre grid items-start gap-14 lg:grid-cols-[1.6fr_1fr]">

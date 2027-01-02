@@ -13,7 +13,7 @@ enjeux:
     texte: "We set up remote lock and erase before anything goes missing."
 services:
   - "reparation-tablette"
-  - "serveurs-infonuagique"
+  - "reseau-infonuagique"
   - "depannage-a-distance"
 faq:
   - question: "Can you set up Wi-Fi on a site?"

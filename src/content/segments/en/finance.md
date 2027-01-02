@@ -14,7 +14,7 @@ enjeux:
 services:
   - "conseil-securite"
   - "formation"
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
 faq:
   - question: "Do you help prepare for an audit?"
     reponse: "Yes, for the technical part: access list, backups and updates. We work alongside your compliance adviser."

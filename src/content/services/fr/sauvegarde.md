@@ -15,7 +15,7 @@ inclus:
   - "Une copie automatique, sans y penser"
   - "Un essai de récupération avec vous"
 lies:
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "conseil-securite"
   - "reparation-ordinateur-fixe"
 ---

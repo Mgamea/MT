@@ -21,11 +21,12 @@ const topics = [
   ['contact', /contact|numero|phone number|(par|by|votre|your) (tele)?phone\b|appel|\bcall\b|parler|\btalk\b|speak|humain|human|quelqu un|someone|rendez|appointment|courriel vous|email you/],
 ];
 const kinds = [
+  ['nas', /\bnas\b|serveur|\bservers?\b|restaur|\brestor|permission|partage|shared folder/],
   ['sv', /sauvegarde|backup|(photo|fichier|file).*(perdu|lost|recuper|recover)/],
   ['mn', /mise a niveau|upgrade|memoire|\bram\b|\bssd\b|windows 1[01]/],
   ['log', /logiciel|software|programme|\bapp(lication)?s?\b|office 365|microsoft 365/],
   ['wf', /wi ?-?fi|internet|\bborne|point d acces|access point|sans fil|wireless/],
-  ['pj', /serveur|server|infonuag|\bcloud|azure|\baws\b|google cloud|migration|sauvegarde|backup|reseau|network/],
+  ['pj', /infonuag|\bcloud|azure|\baws\b|google cloud|migration|sauvegarde|backup|reseau|network/],
   ['tr', /formation|former|training|\btrain\b|moodle|\bcours\b|course/],
   ['ps', /nouvel ordinateur|nouveau (poste|portable|pc)|new (computer|laptop|pc)|(install|config|set ?up|ajout|add).*(poste|ordinateur|computer|laptop|workstation|\bpc\b)|workstation/],
   ['cs', /securit|conseil|advice|consult|phishing|hamecon|suspicious|suspect|mots? de passe|password/],

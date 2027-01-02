@@ -14,7 +14,7 @@ enjeux:
 services:
   - "conseil-securite"
   - "formation"
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
 faq:
   - question: "Aidez-vous à préparer une vérification ?"
     reponse: "Oui, pour la partie technique : liste des accès, sauvegardes et mises à jour. Nous travaillons avec votre conseiller en conformité."

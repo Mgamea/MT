@@ -3,7 +3,7 @@ slug: "formation"
 code: "tr"
 titre: "Formation de votre équipe"
 resume: "En français ou en anglais, sur vos propres outils."
-ordre: 13
+ordre: 14
 groupe: "logiciels"
 photo: "tr"
 grand_titre: "Votre équipe à l’aise avec ses outils."

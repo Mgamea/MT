@@ -3,8 +3,8 @@
   "marque": "MougaTech Solutions",
   "domaine": "https://mougatechsolutions.ca/",
   "langues_par_defaut": [
-    "fr",
-    "en"
+    "en",
+    "fr"
   ],
   "segments_cibles": [
     "Particuliers / Individuals",
@@ -15,8 +15,8 @@
     "en": "Empower your ideas"
   },
   "description": {
-    "fr": "Réparation, support, sauvegardes, Wi-Fi, logiciels et conseil TI pour les particuliers et les petites entreprises de Winnipeg, en français et en anglais, avec un devis écrit.",
-    "en": "Repair, support, backups, Wi-Fi, software and IT consulting for individuals and small businesses in Winnipeg, in English and French, with a written quote."
+    "fr": "Réparation, support, serveurs et NAS, sauvegardes, Wi-Fi, logiciels et conseil TI pour les particuliers et les petites entreprises de Winnipeg, en français et en anglais, avec un devis écrit.",
+    "en": "Repair, support, servers and NAS, backups, Wi-Fi, software and IT consulting for individuals and small businesses in Winnipeg, in English and French, with a written quote."
   },
   "contact": {
     "tel_support": "[TEL_SUPPORT]",

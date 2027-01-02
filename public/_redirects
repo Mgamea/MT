@@ -13,5 +13,6 @@
 /en/contact/*               /en/get-a-quote/               301
 /contact                    /en/get-a-quote/               301
 /contact.html               /en/get-a-quote/               301
-/                           /fr/                           302  Language=fr
-/                           /en/                           302
+/fr/services/serveurs-infonuagique/* /fr/services/serveurs-nas/ 301
+/en/services/servers-cloud/* /en/services/servers-nas/      301
+/                           /en/                           301

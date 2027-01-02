@@ -15,7 +15,7 @@ inclus:
   - "An automatic copy you don’t have to think about"
   - "A recovery test with you"
 lies:
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "conseil-securite"
   - "reparation-ordinateur-fixe"
 ---

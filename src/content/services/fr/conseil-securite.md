@@ -3,7 +3,7 @@ slug: "conseil-securite"
 code: "cs"
 titre: "Conseil TI et sécurité des accès"
 resume: "Faire le point avant d’acheter ou de changer."
-ordre: 14
+ordre: 15
 groupe: "conseil"
 photo: "cs"
 grand_titre: "Un avis clair avant de décider."
@@ -15,7 +15,7 @@ inclus:
   - "Liste des risques, par ordre d’urgence"
   - "Conseils avant un achat"
 lies:
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "depannage-a-distance"
   - "formation"
 ---

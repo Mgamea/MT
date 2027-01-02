@@ -12,7 +12,7 @@ enjeux:
   - titre: "Le bon ordinateur"
     texte: "Nous vous aidons à choisir selon vos logiciels."
 services:
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "installation-de-postes"
   - "reseau-wifi"
 faq:

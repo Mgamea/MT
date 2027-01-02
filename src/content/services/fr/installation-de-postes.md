@@ -3,7 +3,7 @@ slug: "installation-de-postes"
 code: "ps"
 titre: "Installation d’un ordinateur"
 resume: "Configuration, logiciels et transfert de vos fichiers."
-ordre: 12
+ordre: 13
 groupe: "logiciels"
 photo: "ins"
 grand_titre: "Un nouvel ordinateur, prêt à travailler."

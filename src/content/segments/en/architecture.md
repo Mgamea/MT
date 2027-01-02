@@ -12,7 +12,7 @@ enjeux:
   - titre: "The right computer"
     texte: "We help you choose based on your software."
 services:
-  - "serveurs-infonuagique"
+  - "serveurs-nas"
   - "installation-de-postes"
   - "reseau-wifi"
 faq:
