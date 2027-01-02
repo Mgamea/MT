@@ -29,7 +29,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ent
     <link rel="alternate" hreflang="x-default" href={lang === langues[0] ? url : abs(alt)} />
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-    <meta name="theme-color" content="#262a30" />
+    <meta name="theme-color" content="#0f172a" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
@@ -39,7 +39,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ent
   </head>
   <body>
     <a href="#contenu" class="btn btn-orange absolute left-4 top-4 z-50 -translate-y-28 focus:translate-y-0">{t('Aller au contenu', 'Skip to content')}</a>
-    {site.mode_demo && <aside aria-label={t('Aperçu', 'Preview')} class="bg-white px-4 py-2 text-center text-base text-nuit">{t('Aperçu : les textes entre [crochets] restent à compléter. Ils n’apparaissent pas sur le vrai site.', 'Preview: text in [brackets] still needs to be filled in. It does not appear on the real site.')}</aside>}
+    {site.mode_demo && <aside aria-label={t('Aperçu', 'Preview')} class="bg-[#fef3c7] px-4 py-2 text-center text-base text-nuit">{t('Aperçu : les textes entre [crochets] restent à compléter. Ils n’apparaissent pas sur le vrai site.', 'Preview: text in [brackets] still needs to be filled in. It does not appear on the real site.')}</aside>}
     <Header lang={lang} alt={alt} />
     {rail && <VerticalRail lang={lang} service={service} />}
     <main id="contenu"><slot /></main>

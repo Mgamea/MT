@@ -25,7 +25,7 @@ const liste = (site.heroPhotos as string[]).map((nom) => {
     {note && <p class="mt-5 text-base text-doux">{note}</p>}
   </div>
   {liste.length > 1 && (
-    <button type="button" class="pause absolute top-4 right-4 grid h-11 w-11 place-items-center rounded-full bg-pied/80 hover:bg-pied" aria-label={t('Arrêter les photos', 'Pause the photos')} data-reprendre={t('Reprendre les photos', 'Play the photos')} hidden>
+    <button type="button" class="pause absolute top-4 right-4 grid h-11 w-11 place-items-center rounded-full bg-nuit/80 text-white hover:bg-nuit" aria-label={t('Arrêter les photos', 'Pause the photos')} data-reprendre={t('Reprendre les photos', 'Play the photos')} hidden>
       <svg viewBox="0 0 24 24" class="w-4.5" aria-hidden="true"><path class="icone-pause" d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" /><path class="icone-lecture" d="M7 4.500l12 7.500-12 7.500z" fill="currentColor" /></svg>
     </button>
   )}

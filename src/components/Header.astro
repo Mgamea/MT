@@ -33,12 +33,12 @@ const ici = (u: string) => (Astro.url.pathname === u ? 'page' : undefined);
       <p class="flex shrink-0 items-center gap-2" role="group" aria-label={t('Langue', 'Language')}>
         {langues.map((l, i) => <>{i > 0 && <span class="text-trait" aria-hidden="true">|</span>}{l === lang
           ? <span class="p-1 font-semibold underline decoration-orange decoration-2 underline-offset-4" aria-current="true"><span aria-hidden="true">{l.toUpperCase()}</span><span class="sr-only">{nomLangue[l]}</span></span>
-          : <a class="p-1 text-doux hover:text-white hover:underline" href={alt} lang={l} hreflang={l}><span aria-hidden="true">{l.toUpperCase()}</span><span class="sr-only">{nomLangue[l]}</span></a>}</>)}
+          : <a class="p-1 text-doux hover:text-clair hover:underline" href={alt} lang={l} hreflang={l}><span aria-hidden="true">{l.toUpperCase()}</span><span class="sr-only">{nomLangue[l]}</span></a>}</>)}
       </p>
     </div>
   </div>
   <div class="cadre flex items-center justify-between gap-4 py-3">
-    <a class="shrink-0" href={lien(lang)}><img src="/images/logo-fond-sombre.svg" alt={t('MougaTech Solutions, accueil', 'MougaTech Solutions, home')} width="856" height="180" class="h-auto w-40" /></a>
+    <a class="shrink-0" href={lien(lang)}><img src="/images/logo.svg" alt={t('MougaTech Solutions, accueil', 'MougaTech Solutions, home')} width="856" height="180" class="h-auto w-40" /></a>
     <nav class="hidden xl:block" aria-label={t('Menu principal', 'Main menu')}>
       <ul class="flex items-center text-base font-medium">
         {menus.map((m, i) => (

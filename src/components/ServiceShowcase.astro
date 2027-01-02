@@ -32,7 +32,7 @@ const liste = (site.serviceShowcase as string[]).map((nom) => {
     </button>
     <div class="reperes flex min-w-0 flex-1 gap-1.5 lg:gap-3">
       {liste.map((s, i) => (
-        <button type="button" class="repere group flex min-h-12 min-w-0 flex-1 flex-col pt-5 text-left text-base leading-tight text-doux hover:text-white aria-[current]:font-semibold aria-[current]:text-white" aria-label={s.titre} aria-current={i === 0 ? 'true' : undefined}>
+        <button type="button" class="repere group flex min-h-12 min-w-0 flex-1 flex-col pt-5 text-left text-base leading-tight text-doux hover:text-clair aria-[current]:font-semibold aria-[current]:text-ciel-fonce" aria-label={s.titre} aria-current={i === 0 ? 'true' : undefined}>
           <span class="block h-1 w-full shrink-0 overflow-hidden rounded-full bg-trait group-hover:bg-bord"><span class="avance block h-full bg-orange"></span></span>
           <span class="mt-3 hidden xl:block" aria-hidden="true">{s.titre}</span>
         </button>

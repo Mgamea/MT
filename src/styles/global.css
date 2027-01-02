@@ -2,17 +2,21 @@
 
 @theme {
   --font-texte: 'Outfit Variable', Outfit, Arial, sans-serif;
-  --color-fond: #33383f;
-  --color-bande: #3d434b;
-  --color-carte: #434951;
-  --color-pied: #262a30;
-  --color-clair: #f4f6f9;
-  --color-doux: #d3d8de;
-  --color-trait: #626973;
-  --color-bord: #9aa3ae;
-  --color-orange: #f4772a;
-  --color-orange-vif: #ff8b42;
-  --color-nuit: #0d2137;
+  /* Les couleurs de la marque */
+  --color-nuit: #0f172a; /* primary : titres, sections foncées */
+  --color-ciel: #0284c7; /* secondary : traits, étapes, liens soulignés */
+  --color-ciel-fonce: #0273af; /* le même bleu, un peu plus foncé quand il porte du texte blanc */
+  --color-orange: #ea580c; /* accent : action principale */
+  --color-orange-vif: #f97316;
+  --color-fond: #ffffff; /* surface */
+  --color-bande: #f8fafc; /* surface-muted */
+  --color-carte: #f1f5f9;
+  --color-pied: #0f172a;
+  /* Textes et traits */
+  --color-clair: #0f172a;
+  --color-doux: #475569;
+  --color-trait: #dbe3ec;
+  --color-bord: #64748b;
 }
 
 @layer base {
@@ -20,8 +24,8 @@
   body { @apply bg-fond font-texte text-clair text-lg leading-relaxed antialiased; }
   h1, h2, h3 { font-weight: 600; text-wrap: balance; line-height: 1.1; letter-spacing: -0.01em; }
   p { text-wrap: pretty; }
-  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 4px; }
-  dialog::backdrop { background: rgb(15 18 22 / 0.78); }
+  :focus-visible { outline: 3px solid var(--color-ciel-fonce); outline-offset: 3px; border-radius: 4px; }
+  dialog::backdrop { background: rgb(15 23 42 / 0.72); }
   button, summary { cursor: pointer; }
   [hidden] { display: none !important; }
 }
@@ -35,8 +39,8 @@
 @utility t3 { font-size: 1.4rem; line-height: 1.2; }
 @utility btn { @apply inline-flex min-h-13 items-center justify-center rounded-md px-6 py-3 text-center font-semibold leading-tight no-underline transition-colors; }
 @utility btn-orange { @apply bg-orange text-nuit hover:bg-orange-vif; }
-@utility btn-trait { @apply border-2 border-white text-white hover:bg-white hover:text-nuit; }
-@utility lien { @apply font-medium underline decoration-orange decoration-2 underline-offset-4 hover:decoration-white; }
+@utility btn-trait { @apply border-2 border-ciel-fonce text-ciel-fonce hover:bg-ciel-fonce hover:text-white; }
+@utility lien { @apply font-medium underline decoration-ciel decoration-2 underline-offset-4 hover:decoration-orange; }
 @utility champ { @apply mt-1.5 block min-h-12 w-full rounded-md border border-bord bg-fond px-4 py-2.5 font-normal text-clair; }
 @utility photo { @apply block h-full w-full bg-carte object-cover; }
 
@@ -48,12 +52,21 @@
 .prose-md a { @apply lien; }
 .prose-md li + li { @apply mt-2; }
 
-/* Héros : la photo se fond dans le gris */
-.voile { background: linear-gradient(90deg, var(--color-fond) 34%, rgb(51 56 63 / 0.82) 50%, transparent 74%), linear-gradient(0deg, var(--color-fond), transparent 22%); }
-@media (max-width: 1023px) { .voile { background: linear-gradient(0deg, var(--color-fond), transparent 45%); } }
+/* Les sections foncées : mêmes composants, textes clairs */
+.bg-pied {
+  --color-clair: #ffffff; --color-doux: #cbd5e1; --color-trait: #334155; --color-bord: #94a3b8;
+  --color-fond: #1e293b; --color-carte: #1e293b; --color-ciel: #38bdf8; --color-orange: #f97316;
+  color: #fff;
+}
+.bg-pied :focus-visible, .bg-pied:focus-visible { outline-color: #fff; }
+/* Une carte ressort en blanc sur le gris très clair */
+.bg-bande .bg-carte { background: #fff; box-shadow: 0 1px 3px rgb(15 23 42 / 0.1), 0 8px 24px rgb(15 23 42 / 0.06); }
+
+/* Héros : la photo se fond dans le blanc */
+.voile { background: linear-gradient(90deg, var(--color-fond) 34%, rgb(255 255 255 / 0.85) 48%, transparent 72%); }
 
 /* Assistant */
-.bulle { @apply max-w-[88%] self-start rounded-lg bg-bande px-3.5 py-2.5 text-base leading-normal; overflow-wrap: anywhere; }
-.bulle.moi { @apply self-end bg-white text-nuit; }
+.bulle { @apply max-w-[88%] self-start rounded-lg bg-carte px-3.5 py-2.5 text-base leading-normal; overflow-wrap: anywhere; }
+.bulle.moi { @apply self-end bg-ciel-fonce text-white; }
 .opts { @apply flex flex-wrap gap-2; }
-.opts > * { @apply inline-flex min-h-11 items-center rounded-md border border-bord px-3 py-2 text-left text-base leading-tight font-medium hover:bg-white hover:text-nuit; }
+.opts > * { @apply inline-flex min-h-11 items-center rounded-md border border-bord px-3 py-2 text-left text-base leading-tight font-medium hover:bg-ciel-fonce hover:text-white; }

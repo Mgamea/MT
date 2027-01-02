@@ -18,7 +18,7 @@ const reseaux = Object.entries(site.reseaux_sociaux).filter(([, u]) => sur(u));
       <p class="mt-4 text-base">{telephones(lang).map((n) => <Tel n={n} class="block py-1" />)}<a class="block py-1 hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a><a class="block py-1 hover:underline" href={site.domaine}>{new URL(site.domaine).host}</a></p>
     </div>
     <nav class="grid grid-cols-2 gap-8 md:grid-cols-4" aria-label={t('Liens rapides', 'Quick links')}>
-      {colonnes.map((k) => <div><p class="text-lg font-semibold">{k.titre}</p><ul class="mt-3 text-base text-doux">{k.liens.map(([n, u]) => <li><a class="block py-1.5 leading-snug hover:text-white hover:underline" href={u}>{n}</a></li>)}</ul></div>)}
+      {colonnes.map((k) => <div><p class="text-lg font-semibold">{k.titre}</p><ul class="mt-3 text-base text-doux">{k.liens.map(([n, u]) => <li><a class="block py-1.5 leading-snug hover:text-clair hover:underline" href={u}>{n}</a></li>)}</ul></div>)}
     </nav>
   </div>
   <div class="cadre flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-trait py-6 pb-24 text-base text-doux sm:pb-6">

@@ -29,7 +29,7 @@ const confidentialite = (await legal(lang)).find((p) => p.nom === 'confidentiali
     </>
   )}
   <button class="btn btn-orange mt-6 w-full">{devis ? cta(lang).devis : t('Demander ma consultation gratuite', 'Book my free consultation')}</button>
-  <p class="mt-4 rounded-md bg-white p-4 text-base text-nuit" role="status" data-etat hidden></p>
+  <p class="mt-4 rounded-md border-2 border-ciel bg-white p-4 text-base text-nuit" role="status" data-etat hidden></p>
   <p class="mt-3 text-base text-doux">{t('Vos coordonnées servent seulement à vous répondre.', 'We use your details only to reply to you.')} <a class="underline" href={`/${lang}/${confidentialite.data.slug}/`}>{confidentialite.data.titre}</a></p>
 </form>
 <script>import '../scripts/formulaires';</script>
