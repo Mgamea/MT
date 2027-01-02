@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
 import Faq from '../../components/Faq.astro';
-import MessageTicker from '../../components/MessageTicker.astro';
+import PhotoTicker from '../../components/PhotoTicker.astro';
 import Formules from '../../components/Formules.astro';
 import { site, cta, langues, autre, dire, dit, lien, texte, faqSchema, services, segments, etudes, temoignages, questions, type Lang } from '../../lib/site';
 export const getStaticPaths = () => langues.map((lang) => ({ params: { lang } }));
@@ -42,7 +42,7 @@ const engagements = t(
     </div>
   </section>
 
-  <MessageTicker lang={lang} />
+  <PhotoTicker lang={lang} />
 
   <!-- Ce que nous réglons -->
   <section class="bande-y bg-bande"><div class="cadre">

@@ -77,36 +77,42 @@
       }
     }
   ],
-  "ticker": [
+  "photoTicker": [
     {
       "en": "Servers & NAS: each folder opens to the right people",
       "fr": "Serveurs et NAS : chaque dossier s’ouvre aux bonnes personnes",
+      "photo": "nas",
       "service": "serveurs-nas"
     },
     {
       "en": "Phones, tablets, laptops and desktops repaired",
       "fr": "Réparation de téléphones, tablettes, portables et ordinateurs fixes",
+      "photo": "rep",
       "page": "services",
       "ancre": "reparation"
     },
     {
       "en": "Has your backup ever been tested? We restore it with you",
       "fr": "Votre sauvegarde a-t-elle déjà été testée ? Nous la restaurons avec vous",
+      "photo": "sv",
       "service": "serveurs-nas"
     },
     {
       "en": "Wi-Fi checked in every room",
       "fr": "Un Wi-Fi vérifié dans chaque pièce",
+      "photo": "wf",
       "service": "reseau-wifi"
     },
     {
       "en": "A written quote before any work starts",
       "fr": "Un devis écrit avant toute intervention",
+      "photo": "log",
       "page": "devis"
     },
     {
       "en": "Free initial consultation, in English or French",
       "fr": "Consultation initiale gratuite, en français ou en anglais",
+      "photo": "winnipeg",
       "page": "consultation"
     }
   ],

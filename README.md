@@ -36,7 +36,7 @@ La première langue de `langues_par_defaut` dans `site.config.json` est celle de
 - Un même contenu garde **le même nom de fichier** dans `fr/` et `en/`. Seul `slug`, la fin de l'adresse, peut changer.
 - `groupe` place un service dans un pôle du menu : `reparation`, `support`, `reseau`, `logiciels` ou `conseil`.
 - **Aucun prix sur le site :** la règle du devis et les trois types de demande sont dans `regle_devis` et `formules` de `site.config.json`.
-- **Bandeau sous le héros :** les messages sont dans `ticker` de `site.config.json`, avec `en` et `fr`. `service` ou `page` donne le lien. S'il manque une langue ou si le service n'existe pas, la construction s'arrête.
+- **Bandeau sous le héros :** les messages sont dans `photoTicker` de `site.config.json`, avec `en`, `fr`, `photo` (un nom de `src/data/photos.js`) et un lien (`service` ou `page`). S'il manque une langue, une photo ou un lien, la construction s'arrête.
 - **Ton :** le site parle seulement de ce que MougaTech prend en charge. Les deux langues disent la même chose.
 - **Premier témoignage :** remplacez un fichier `temoignages/…/exemple-*.md` par les vrais mots du client, avec son accord écrit, et enlevez `exemple: true`. Même chose pour les études de cas.
 
