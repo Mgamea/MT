@@ -1,7 +1,7 @@
 ---
 // Logo, menus par pôle, téléphones et choix de la langue. Les deux actions sont dans VerticalRail.
 import Tel from './Tel.astro';
-import { langues, poles, contact, zones, services, segments, etudes, telephones, dire, dit, lien, type Lang } from '../lib/site';
+import { site, langues, poles, contact, zones, services, segments, etudes, telephones, dire, dit, lien, type Lang } from '../lib/site';
 
 interface Props { lang: Lang; alt: string }
 const { lang, alt } = Astro.props, t = dire(lang);
@@ -38,7 +38,10 @@ const ici = (u: string) => (Astro.url.pathname === u ? 'page' : undefined);
     </div>
   </div>
   <div class="cadre flex items-center justify-between gap-4 py-3">
-    <a class="shrink-0" href={lien(lang)}><img src="/images/logo.svg" alt={t('MougaTech Solutions, accueil', 'MougaTech Solutions, home')} width="856" height="180" class="h-auto w-40" /></a>
+    <a class="flex shrink-0 items-center gap-3 sm:gap-4" href={lien(lang)}>
+      <img src="/images/logo.svg" alt={t('MougaTech Solutions, accueil', 'MougaTech Solutions, home')} width="868" height="180" class="h-auto w-32 sm:w-40" />
+      <span class="max-w-[6.5em] border-l-2 border-orange pl-3 text-[0.95rem] leading-tight font-semibold text-ciel-fonce sm:pl-4 sm:text-base">{dit(site.slogan, lang)}</span>
+    </a>
     <nav class="hidden xl:block" aria-label={t('Menu principal', 'Main menu')}>
       <ul class="flex items-center text-base font-medium">
         {menus.map((m, i) => (

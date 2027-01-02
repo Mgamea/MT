@@ -61,7 +61,7 @@
     },
     "slogan": {
       "$ref": "#/$defs/bilingue",
-      "description": "Sous le logo, au pied de page."
+      "description": "À côté du logo, et au pied de page."
     },
     "description": {
       "$ref": "#/$defs/bilingue",
