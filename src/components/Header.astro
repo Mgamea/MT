@@ -20,6 +20,8 @@ const menus = [
 ].map((m) => { const l = m.colonnes.flatMap((c) => c.liens); return { ...m, seul: l.length === 1 ? l[0].url : '' }; });
 const nomLangue = { fr: 'Français', en: 'English' };
 const ici = (u: string) => (Astro.url.pathname === u ? 'page' : undefined);
+// Sur l'accueil, les deux actions sont dans VerticalActionBar.
+const accueil = Astro.url.pathname === lien(lang);
 const prix = lien(lang, 'devis'), rdv = lien(lang, 'consultation');
 ---
 <header class="sticky top-0 z-40 border-b border-trait bg-fond" data-entete>
@@ -67,9 +69,11 @@ const prix = lien(lang, 'devis'), rdv = lien(lang, 'consultation');
         ))}
       </ul>
     </nav>
-    <div class="flex items-center gap-2.5">
+    <div class:list={['flex items-center gap-2.5', accueil && 'xl:hidden']}>
+      {!accueil && <>
       <a class="btn btn-trait hidden !min-h-11 !px-3 !py-2 text-base whitespace-nowrap md:inline-flex" href={prix}>{cta(lang).devis}</a>
       <a class="btn btn-orange hidden !min-h-11 !px-3 !py-2 text-base whitespace-nowrap sm:inline-flex" href={rdv} data-rdv>{cta(lang).court}</a>
+      </>}
       <button type="button" class="grid h-12 w-12 place-items-center rounded-md xl:hidden" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile" data-burger>
         <svg viewBox="0 0 24 24" class="w-7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
       </button>
@@ -83,7 +87,7 @@ const prix = lien(lang, 'devis'), rdv = lien(lang, 'consultation');
           <ul class="pb-3">{m.colonnes.flatMap((c) => c.liens).map((l) => <li><a class="block py-2 pl-4" href={l.url}>{l.nom}</a></li>)}<li><a class="lien inline-block py-2 pl-4" href={m.url}>{m.tout}</a></li></ul>
         </details>
       ))}
-      <div class="grid gap-3 py-5 sm:grid-cols-2"><a class="btn btn-orange" href={rdv} data-rdv>{cta(lang).court}</a><a class="btn btn-trait" href={prix}>{cta(lang).devis}</a></div>
+      {!accueil && <div class="grid gap-3 py-5 sm:grid-cols-2"><a class="btn btn-orange" href={rdv} data-rdv>{cta(lang).court}</a><a class="btn btn-trait" href={prix}>{cta(lang).devis}</a></div>}
     </div>
   </nav>
 </header>

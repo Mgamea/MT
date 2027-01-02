@@ -116,6 +116,16 @@
       "page": "consultation"
     }
   ],
+  "serviceShowcase": [
+    "serveurs-nas",
+    "sauvegarde",
+    "reseau-wifi",
+    "depannage-a-distance",
+    "mise-a-niveau",
+    "logiciels",
+    "formation",
+    "conseil-securite"
+  ],
   "zones_desservies": [
     {
       "nom": "Winnipeg",
