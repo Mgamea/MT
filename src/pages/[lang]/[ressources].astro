@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EntetePage from '../../components/EntetePage.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { site, pages, autre, dire, dit, lien, questions } from '../../lib/site';
+export const getStaticPaths = () => pages('ressources', 'ressources');
+const { lang } = Astro.props, t = dire(lang), faq = await questions(lang);
+---
+<Layout lang={lang} alt={lien(autre(lang), 'ressources')} titre={t('Guide gratuit et questions fréquentes', 'Free guide and common questions')} description={t('Un guide gratuit pour préparer votre bureau à une panne, et les réponses aux questions fréquentes.', 'A free guide to prepare your office for an outage, and answers to common questions.')}>
+  <EntetePage titre={t('Ressources', 'Resources')} intro={t('De quoi avancer, même sans nous.', 'Something to get you started, even without us.')} />
+  <section class="bg-carte" id="guide"><div class="cadre grid items-center gap-10 py-14 md:grid-cols-[1fr_auto]"><div><h2 class="t2">{dit(site.guide.titre, lang)}</h2><p class="mt-2 text-xl font-medium">{dit(site.guide.sous_titre, lang)}</p><p class="mt-4 max-w-[56ch] text-doux">{dit(site.guide.texte, lang)}</p><a class="btn btn-orange mt-7" href={dit(site.guide.fichier, lang)} download>{t('Télécharger le guide gratuit (PDF)', 'Download the free guide (PDF)')}</a></div><img class="hidden w-52 rounded-sm shadow-2xl md:block" src={`/images/guide-${lang}.webp`} alt="" width="480" height="621" /></div></section>
+  <section class="bande-y" id="faq"><div class="cadre max-w-5xl"><h2 class="t2 mb-8">{t('Questions fréquentes', 'Common questions')}</h2><FaqAccordion lang={lang} questions={faq} /></div></section>
+</Layout>

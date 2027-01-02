@@ -1,0 +1,6 @@
+---
+// Un numéro encore à compléter s'affiche sans lien (mode_demo seulement).
+interface Props { n: [string, string, string]; class?: string; seul?: boolean }
+const { n: [nom, numero, lien], class: classe, seul } = Astro.props;
+---
+{lien ? <a class:list={[classe, 'hover:underline']} href={lien}>{!seul && `${nom}${Astro.url.pathname.includes('/en/') ? ':' : ' :'} `}<b class="font-semibold">{numero}</b></a> : <span class={classe}>{!seul && `${nom}${Astro.url.pathname.includes('/en/') ? ':' : ' :'} `}{numero}</span>}

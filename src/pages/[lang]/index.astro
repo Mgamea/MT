@@ -1,18 +1,95 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
-import { ui, phone, url, other, freeUrl, aboutUrl, servicesUrl, contactUrl } from '../../data/site.js';
-export const getStaticPaths = () => ['fr', 'en'].map((lang) => ({ params: { lang } }));
-const { lang } = Astro.params, t = ui[lang];
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import HeroCarousel from '../../components/HeroCarousel.astro';
+import ServiceShowcase from '../../components/ServiceShowcase.astro';
+import Etapes from '../../components/Etapes.astro';
+import PhotoTicker from '../../components/PhotoTicker.astro';
+import Formules from '../../components/Formules.astro';
+import { site, langues, autre, dire, dit, lien, texte, faqSchema, services, segments, zones, etudes, temoignages, questions, type Lang } from '../../lib/site';
+export const getStaticPaths = () => langues.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang, t = dire(lang);
+const faq = (await questions(lang)).filter((f) => f.accueil);
+const avis = await temoignages(lang), cas = await etudes(lang), offre = await services(lang);
+const profils = await segments(lang), publics = profils.filter((s) => s.data.type === 'public'), secteurs = profils.filter((s) => s.data.type === 'secteur');
+
+const methode = t(
+  [['Écouter et diagnostiquer', 'Vous racontez ce qui se passe. Nous cherchons la cause, pas seulement le symptôme.'], ['Configurer et sécuriser', 'Nous faisons le travail prévu au devis, puis nous vérifions les accès et les sauvegardes.'], ['Accompagner dans la durée', 'Vous gardez un résumé écrit, et la même personne répond la prochaine fois.']],
+  [['Listen and diagnose', 'You tell us what is happening. We look for the cause, not just the symptom.'], ['Set up and secure', 'We do the work in the quote, then check your access and backups.'], ['Stay by your side', 'You keep a written summary, and the same person answers next time.']]);
+const engagements = t(
+  [['Rien ne commence sans votre accord', 'Vous recevez un devis écrit. Si le besoin change en route, il est mis à jour avant la suite.'], ['Une seule personne', 'Celle qui vous répond est celle qui fait le travail.'], ['À distance d’abord', 'C’est souvent le plus rapide. Nous venons sur place quand il le faut.'], ['Sans contrat obligatoire', 'Pour une demande ponctuelle, votre accord sur le devis suffit.']],
+  [['Nothing starts until you agree', 'You get a written quote. If the need changes along the way, it is updated before we go on.'], ['One person', 'Whoever answers you is the one who does the work.'], ['Remote first', 'It is often the fastest. We come on site when it is needed.'], ['No contract required', 'For one-off requests, your approval of the quote is enough.']]);
 ---
-<Base lang={lang} title={t.title} desc={t.desc} alt={`/${other[lang]}/`}>
-<section class="hero home"><Photo k="accueil" first /><div class="wrap"><div class="txt"><h1>{t.h1}</h1><p class="lead">{t.sub}</p>
-<div class="acts"><a class="btn" href={servicesUrl(lang)}>{t.ctaPrice}</a><a class="btn line" href={phone?.href ?? contactUrl(lang)}>{phone ? `${t.ctaCall} ${phone.label}` : t.write}</a></div><p class="reply">{t.reply}</p></div></div></section>
-<section class="wrap"><ul class="strong">{t.strong.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul></section>
-<section class="sec wrap us"><Photo k="winnipeg" sizes="(max-width:900px) 100vw, 50vw" /><div><h2>{t.about.teaser}</h2><p class="soft" style="margin-top:18px;font-size:20px">{t.about.teaserText}</p><p style="margin-top:22px;font-size:20px;font-weight:500"><a href={aboutUrl(lang)}>{t.about.teaserLink}</a></p></div></section>
-<section class="ask" style="padding-block:0 var(--gap)"><div class="wrap"><h2>{t.needsTitle}</h2><div class="needs">{t.needs.map(([k, a, b]) => <a href={url(k, lang)}><Photo k={k} sizes="(max-width:900px) 50vw, 25vw" /><b>{a}</b><small>{b}</small></a>)}</div><p style="margin-top:30px;font-size:20px;font-weight:500"><a href={servicesUrl(lang)}>{t.pages.seeAll} →</a></p></div></section>
+<Layout lang={lang} alt={lien(autre(lang))} titre={t('MougaTech Solutions, soutien informatique à Winnipeg', 'MougaTech Solutions, IT support in Winnipeg')} description={dit(site.description, lang)} schema={[faqSchema(faq.map((x) => ({ q: x.q, r: texte(x.md, lang) })))]}>
+  <!-- Le problème d'abord -->
+  <HeroCarousel lang={lang} titre={t('Ordinateur lent ? Fichiers disparus ? On s’en occupe.', 'Slow computer? Missing files? We’ll take it from here.')} texte={t('Une seule personne pour tous vos besoins informatiques, à la maison comme au travail. Elle répond, elle explique simplement et elle règle le problème.', 'One person for all your IT needs, at home and at work. They answer, explain things simply and fix the problem.')} note={dit(site.horaires_et_delai, lang)} />
 
-<section class="band"><Photo k="pj" /><div class="wrap"><div><h2 class="h32">{t.free.band}</h2><p>{t.free.bandText}</p></div><a class="btn" href={freeUrl(lang)}>{t.free.cta}</a></div></section>
+  <PhotoTicker lang={lang} />
 
-{t.testimonials.length > 0 && <section class="mist sec"><div class="wrap"><h2>{t.testimonialsTitle}</h2><div class="said">{t.testimonials.map((x) => <figure><blockquote>{x.text}</blockquote><figcaption><b>{x.name}</b><br>{x.company}</figcaption></figure>)}</div></div></section>}
-</Base>
+  <!-- Ce que nous réglons -->
+  <section class="bande-y bg-bande"><div class="cadre">
+    <div class="flex flex-wrap items-end justify-between gap-5"><h2 class="t2">{t('Ce que nous réglons', 'What we fix')}</h2><a class="lien" href={lien(lang, 'services')}>{t('Voir tous les services', 'See all services')}</a></div>
+    <div class="mt-9"><ServiceShowcase lang={lang} /></div>
+  </div></section>
+
+  <!-- Réparation -->
+  <section class="bande-y bg-pied"><div class="cadre grid items-center gap-x-16 gap-y-9 lg:grid-cols-[1fr_1.5fr]">
+    <div><h2 class="t2">{t('Un appareil à réparer ?', 'Have a device to repair?')}</h2><p class="mt-4 max-w-[38ch] text-doux">{t('Choisissez votre appareil. Vous recevez un devis écrit avant toute réparation.', 'Choose your device. You get a written quote before any repair.')}</p></div>
+    <ul class="divide-y divide-trait border-y border-trait">{offre.filter((s) => s.data.groupe === 'reparation').map((s) => <li><a class="group flex items-center gap-5 py-4" href={lien(lang, 'services', s.data.slug)}><span class="block h-20 w-28 shrink-0 overflow-hidden rounded-md"><Photo nom={s.data.photo} sizes="7rem" /></span><span><b class="block text-xl leading-snug font-semibold group-hover:underline">{s.data.titre}</b><span class="mt-0.5 block text-base text-doux">{s.data.resume}</span></span></a></li>)}</ul>
+  </div></section>
+
+  <!-- Particuliers et PME -->
+  <section class="bande-y"><div class="cadre">
+    <h2 class="t2 max-w-[22ch]">{t('Chez vous ou dans votre entreprise', 'At home or in your business')}</h2>
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      {publics.map((s) => <article class="flex flex-col rounded-lg border-t-4 border-ciel bg-carte p-7 md:p-10">
+        <h3 class="text-[1.9rem]">{s.data.titre}</h3><p class="mt-3 text-doux">{s.data.resume}</p>
+        <ul class="mt-6 mb-8 divide-y divide-trait border-y border-trait">{s.data.enjeux.map((e) => <li class="py-4"><b class="font-semibold">{e.titre}</b><span class="mt-0.5 block text-base text-doux">{e.texte}</span></li>)}</ul>
+        <a class="btn btn-trait mt-auto self-start" href={lien(lang, 'segments', s.data.slug)}>{s.nom === 'particuliers' ? t('Aide pour la maison', 'Help at home') : t('Aide pour l’entreprise', 'Help for businesses')}</a>
+      </article>)}
+    </div>
+  </div></section>
+
+  <!-- Secteurs et zones -->
+  <section class="bande-y bg-pied"><div class="cadre grid gap-x-16 gap-y-12 lg:grid-cols-[1.6fr_1fr]">
+    <div><h2 class="t2">{t('Votre secteur, vos priorités', 'Your industry, your priorities')}</h2><ul class="mt-7 grid gap-x-10 sm:grid-cols-2">{secteurs.map((s) => <li class="border-t border-trait"><a class="block py-4 font-medium hover:underline" href={lien(lang, 'segments', s.data.slug)}>{s.data.titre}</a></li>)}</ul></div>
+    <div><h2 class="t2">{t('Près de chez vous', 'Near you')}</h2><ul class="mt-7">{zones(lang).map((z) => <li class="border-t border-trait"><a class="block py-4 font-medium hover:underline" href={lien(lang, 'zones', z.slug)}>{z.nom}</a></li>)}</ul></div>
+  </div></section>
+
+  <!-- Méthode -->
+  <section class="bande-y bg-bande"><div class="cadre">
+    <h2 class="t2">{t('Comment nous vous accompagnons', 'How we work with you')}</h2>
+    <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0">{methode.map(([n, x], i) => <li class="relative md:pr-10"><span class="absolute top-[1.4rem] left-0 hidden h-0.5 w-full bg-ciel-fonce md:block" aria-hidden="true"></span><span class="relative grid h-12 w-12 place-items-center rounded-full bg-ciel-fonce text-xl font-bold text-white">{i + 1}</span><h3 class="t3 mt-5">{n}</h3><p class="mt-2 text-doux">{x}</p></li>)}</ol>
+  </div></section>
+
+  <!-- Types de demande -->
+  <section class="bande-y"><div class="cadre"><h2 class="t2 mb-9">{t('Trois façons de travailler ensemble', 'Three ways to work together')}</h2><Formules lang={lang} /></div></section>
+
+  <!-- Preuve et transparence -->
+  <section class="bande-y bg-bande"><div class="cadre">
+    <div class="grid items-start gap-x-16 gap-y-12 lg:grid-cols-[1.6fr_1fr]">
+      <div><h2 class="t2 max-w-[20ch]">{t('Nous débutons, et nous préférons vous le dire', 'We are new, and we would rather tell you')}</h2>
+        <p class="mt-5 max-w-[54ch] text-doux">{t('MougaTech est une jeune entreprise de Winnipeg, menée par un technicien certifié. Pas encore de longue liste de clients, alors voici ce que nous mettons par écrit.', 'MougaTech is a young Winnipeg business led by a certified technician. There is no long client list yet, so here is what we put in writing.')}</p>
+        <dl class="mt-8 divide-y divide-trait border-y border-trait">{engagements.map(([a, b]) => <div class="grid gap-x-8 gap-y-1 py-5 md:grid-cols-[1fr_1.4fr]"><dt class="font-semibold">{a}</dt><dd class="text-base text-doux">{b}</dd></div>)}</dl>
+        <p class="mt-7"><a class="lien" href={lien(lang, 'apropos')}>{t('Qui sommes-nous', 'About us')}</a></p></div>
+      <aside class="rounded-lg bg-carte p-8"><h3 class="t3">{t('Certificats', 'Certificates')}</h3><ul class="mt-3 divide-y divide-trait">{site.certificats[lang].map((x) => <li class="py-3.5">{x}</li>)}</ul></aside>
+    </div>
+    <!-- Ces deux blocs apparaissent d'eux-mêmes avec le premier vrai avis ou la première étude de cas -->
+    {avis.length > 0 && <div class="mt-14"><h3 class="t3">{t('Ce que nos clients en disent', 'What our clients say')}</h3><div class="mt-5 grid gap-6 md:grid-cols-2">{avis.map((a) => <figure class:list={['rounded-lg p-7', a.data.exemple ? 'border-2 border-dashed border-bord' : 'bg-carte']}><blockquote class="text-xl leading-normal [overflow-wrap:anywhere]">{a.data.citation}</blockquote><figcaption class="mt-4 text-base text-doux">{a.data.nom}, {a.data.entreprise}, {a.data.poste}</figcaption></figure>)}</div></div>}
+    {cas.length > 0 && <div class="mt-14"><div class="flex flex-wrap items-end justify-between gap-4"><h3 class="t3">{t('Études de cas', 'Case studies')}</h3><a class="lien text-base" href={lien(lang, 'etudes')}>{t('Toutes les voir', 'See them all')}</a></div><ul class="mt-4 divide-y divide-trait border-y border-trait">{cas.slice(0, 3).map((x) => <li><a class="group grid gap-x-12 gap-y-1 py-5 md:grid-cols-[1.2fr_1fr]" href={lien(lang, 'etudes', x.data.slug)}><b class="font-semibold group-hover:underline">{x.data.titre}</b><span class="text-doux">{x.data.resume}</span></a></li>)}</ul></div>}
+  </div></section>
+
+  <!-- FAQ -->
+  <section class="bande-y bg-pied" id="faq"><div class="cadre grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.9fr]">
+    <div><h2 class="t2">{t('Vos questions, sans jargon', 'Your questions, no jargon')}</h2><p class="mt-4 text-doux">{t('Il en manque une ?', 'Is one missing?')} <a class="lien text-clair" href={`${lien(lang, 'devis')}#demande`}>{t('Écrivez-nous', 'Write to us')}</a>.</p></div>
+    <FaqAccordion lang={lang} questions={faq} />
+  </div></section>
+
+  <!-- Consultation et guide -->
+  <section class="bande-y" id="guide"><div class="cadre grid items-start gap-14 lg:grid-cols-[1.25fr_1fr]">
+    <div><h2 class="t2 mb-9 max-w-[22ch]">{t('Votre consultation gratuite, étape par étape', 'Your free consultation, step by step')}</h2><Etapes lang={lang} /></div>
+    <div class="flex items-center gap-7 rounded-lg bg-carte p-7"><img class="w-28 shrink-0 rounded-sm shadow-xl" src={`/images/guide-${lang}.webp`} alt="" width="480" height="621" loading="lazy" /><div><h3 class="t3">{dit(site.guide.titre, lang)}</h3><p class="mt-2 text-base text-doux">{dit(site.guide.sous_titre, lang)}</p><a class="lien mt-4 inline-block text-base" href={dit(site.guide.fichier, lang)} download>{t('Télécharger le guide (PDF)', 'Download the guide (PDF)')}</a></div></div>
+  </div></section>
+</Layout>

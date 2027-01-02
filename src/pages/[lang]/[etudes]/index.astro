@@ -1,0 +1,12 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import EntetePage from '../../../components/EntetePage.astro';
+import { pages, autre, dire, lien, etudes } from '../../../lib/site';
+// La page existe seulement quand il y a au moins une vraie étude de cas.
+export const getStaticPaths = async () => ((await etudes('fr')).length && (await etudes('en')).length ? pages('etudes', 'etudes') : []);
+const { lang } = Astro.props, t = dire(lang), liste = await etudes(lang);
+---
+<Layout lang={lang} alt={lien(autre(lang), 'etudes')} titre={t('Études de cas', 'Case studies')} description={t('Des problèmes concrets, ce que nous avons fait et ce qui a changé.', 'Real problems, what we did and what changed.')}>
+  <EntetePage titre={t('Études de cas', 'Case studies')} intro={t('Le problème, ce que nous avons fait, ce qui a changé.', 'The problem, what we did, what changed.')} />
+  <section class="bande-y"><ul class="cadre divide-y divide-trait">{liste.map((c) => <li><a class="group grid gap-x-12 gap-y-2 py-8 md:grid-cols-[1.2fr_1fr]" href={lien(lang, 'etudes', c.data.slug)}><h2 class="t3 group-hover:underline">{c.data.titre}</h2><p class="text-doux">{c.data.resume}</p></a></li>)}</ul></section>
+</Layout>

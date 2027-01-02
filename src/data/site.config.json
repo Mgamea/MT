@@ -1,0 +1,291 @@
+{
+  "$schema": "./site.config.schema.json",
+  "mode_demo": true,
+  "marque": "MougaTech Solutions",
+  "domaine": "https://mougatechsolutions.ca/",
+  "langues_par_defaut": [
+    "en",
+    "fr"
+  ],
+  "segments_cibles": [
+    "Particuliers / Individuals",
+    "Petites entreprises / Small Businesses (PME)"
+  ],
+  "slogan": {
+    "fr": "Propulsez vos idées",
+    "en": "Empower your ideas"
+  },
+  "description": {
+    "fr": "Réparation, support, serveurs et NAS, sauvegardes, Wi-Fi, logiciels et conseil TI pour les particuliers et les petites entreprises de Winnipeg, en français et en anglais, avec un devis écrit.",
+    "en": "Repair, support, servers and NAS, backups, Wi-Fi, software and IT consulting for individuals and small businesses in Winnipeg, in English and French, with a written quote."
+  },
+  "contact": {
+    "tel_support": "[TEL_SUPPORT]",
+    "tel_ventes": "[TEL_VENTES]",
+    "email": "contact@mougatechsolutions.ca",
+    "adresse": "[ADRESSE]",
+    "code_postal": "",
+    "zone_locale": "Winnipeg, Manitoba",
+    "horaires": {
+      "fr": "Du lundi au vendredi, de 8 h à 18 h",
+      "en": "Monday to Friday, 8 a.m. to 6 p.m."
+    },
+    "horaires_schema": "Mo-Fr 08:00-18:00"
+  },
+  "delais": {
+    "reponse": {
+      "fr": "2 heures ouvrables",
+      "en": "2 business hours"
+    }
+  },
+  "horaires_et_delai": {
+    "fr": "Du lundi au vendredi, de 8 h à 18 h. Première réponse sous 2 heures ouvrables.",
+    "en": "Monday to Friday, 8 a.m. to 6 p.m. First reply within 2 business hours."
+  },
+  "regle_devis": {
+    "fr": "Un devis écrit vous est remis avant toute intervention, sans contrat obligatoire pour une demande ponctuelle. Le support à distance est privilégié dès que possible ; lorsqu’une intervention sur place est nécessaire, les modalités figurent directement dans votre devis selon votre secteur.",
+    "en": "You receive a written quote before any work starts, with no contract required for one-off requests. Remote support comes first whenever possible; when on-site work is needed, terms are written directly into your quote by area."
+  },
+  "formules": [
+    {
+      "titre": {
+        "fr": "Consultation initiale gratuite",
+        "en": "Free initial consultation"
+      },
+      "texte": {
+        "fr": "Nous cadrons votre besoin et fixons vos priorités.",
+        "en": "We define your need and set your priorities."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Intervention ponctuelle",
+        "en": "One-off work"
+      },
+      "texte": {
+        "fr": "Une réparation, une installation ou un dépannage, avec un devis écrit au cas par cas.",
+        "en": "A repair, a setup or a fix, with a written quote for each job."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Accompagnement récurrent pour PME",
+        "en": "Ongoing support for small businesses"
+      },
+      "texte": {
+        "fr": "Un suivi régulier, avec un périmètre adapté à vos besoins.",
+        "en": "Regular follow-up, with a scope that fits your needs."
+      }
+    }
+  ],
+  "heroPhotos": [
+    "accueil",
+    "nas",
+    "rep",
+    "wf"
+  ],
+  "photoTicker": [
+    {
+      "en": "Servers & NAS: each folder opens to the right people",
+      "fr": "Serveurs et NAS : chaque dossier s’ouvre aux bonnes personnes",
+      "photo": "nas",
+      "service": "serveurs-nas"
+    },
+    {
+      "en": "Phones, tablets, laptops and desktops repaired",
+      "fr": "Réparation de téléphones, tablettes, portables et ordinateurs fixes",
+      "photo": "rep",
+      "page": "services",
+      "ancre": "reparation"
+    },
+    {
+      "en": "Has your backup ever been tested? We restore it with you",
+      "fr": "Votre sauvegarde a-t-elle déjà été testée ? Nous la restaurons avec vous",
+      "photo": "sv",
+      "service": "serveurs-nas"
+    },
+    {
+      "en": "Wi-Fi checked in every room",
+      "fr": "Un Wi-Fi vérifié dans chaque pièce",
+      "photo": "wf",
+      "service": "reseau-wifi"
+    },
+    {
+      "en": "A written quote before any work starts",
+      "fr": "Un devis écrit avant toute intervention",
+      "photo": "log",
+      "page": "devis"
+    },
+    {
+      "en": "Free initial consultation, in English or French",
+      "fr": "Consultation initiale gratuite, en français ou en anglais",
+      "photo": "winnipeg",
+      "page": "consultation"
+    }
+  ],
+  "serviceShowcase": [
+    "serveurs-nas",
+    "sauvegarde",
+    "reseau-wifi",
+    "depannage-a-distance",
+    "mise-a-niveau",
+    "logiciels",
+    "formation",
+    "conseil-securite"
+  ],
+  "zones_desservies": [
+    {
+      "nom": "Winnipeg",
+      "slug": "winnipeg",
+      "principale": true,
+      "lat": 49.8951,
+      "lng": -97.1384
+    },
+    {
+      "nom": "Brandon",
+      "slug": "brandon",
+      "principale": false,
+      "lat": 49.8485,
+      "lng": -99.9501
+    },
+    {
+      "nom": "Steinbach",
+      "slug": "steinbach",
+      "principale": false,
+      "lat": 49.5258,
+      "lng": -96.6839
+    },
+    {
+      "nom": "Portage-la-Prairie",
+      "nom_en": "Portage la Prairie",
+      "slug": "portage-la-prairie",
+      "principale": false,
+      "lat": 49.9728,
+      "lng": -98.2926
+    }
+  ],
+  "cta_principal": {
+    "devis_fr": "Demander un devis",
+    "devis_en": "Get a Quote",
+    "consultation_fr": "Consultation initiale gratuite",
+    "consultation_en": "Free Initial Consultation",
+    "consultation_court_fr": "Consultation gratuite",
+    "consultation_court_en": "Free Consultation"
+  },
+  "lien_calendrier": "",
+  "etapes_consultation": [
+    {
+      "titre": {
+        "fr": "Prise de contact rapide",
+        "en": "A quick first contact"
+      },
+      "duree": {
+        "fr": "1 min",
+        "en": "1 min"
+      },
+      "texte": {
+        "fr": "Votre nom, votre courriel et ce qui vous dérange. Nous répondons en 2 heures ouvrables.",
+        "en": "Your name, your email and what is bothering you. We reply within 2 business hours."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Diagnostic des besoins",
+        "en": "A look at your needs"
+      },
+      "duree": {
+        "fr": "30 min, à distance",
+        "en": "30 min, remotely"
+      },
+      "texte": {
+        "fr": "Nous regardons ensemble l’appareil, les sauvegardes et les accès.",
+        "en": "Together we look at the device, the backups and the access."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Plan d’action clair",
+        "en": "A clear action plan"
+      },
+      "duree": {
+        "fr": "1 page",
+        "en": "1 page"
+      },
+      "texte": {
+        "fr": "Vos trois priorités, en mots simples. La page est à vous.",
+        "en": "Your three priorities, in plain words. The page is yours."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Proposition transparente",
+        "en": "A transparent proposal"
+      },
+      "duree": {
+        "fr": "sans obligation",
+        "en": "no obligation"
+      },
+      "texte": {
+        "fr": "Un devis écrit pour ce que vous voulez nous confier. Rien ne commence sans votre accord.",
+        "en": "A written quote for what you want us to handle. Nothing starts until you agree."
+      }
+    }
+  ],
+  "reseaux_sociaux": {
+    "linkedin": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "certificats": {
+    "fr": [
+      "Google IT Support",
+      "Administration Moodle",
+      "Administration système et réseau (LinkedIn)"
+    ],
+    "en": [
+      "Google IT Support",
+      "Moodle administration",
+      "System and network administration (LinkedIn)"
+    ]
+  },
+  "conformite_locale": [
+    {
+      "sigle": {
+        "fr": "LPRPDE (PIPEDA)",
+        "en": "PIPEDA"
+      },
+      "texte": {
+        "fr": "Loi fédérale sur les renseignements personnels dans le secteur privé.",
+        "en": "Federal law on personal information in the private sector."
+      }
+    },
+    {
+      "sigle": {
+        "fr": "PHIA (Manitoba)",
+        "en": "PHIA (Manitoba)"
+      },
+      "texte": {
+        "fr": "Loi du Manitoba sur les renseignements médicaux personnels.",
+        "en": "Manitoba law on personal health information."
+      }
+    }
+  ],
+  "guide": {
+    "titre": {
+      "fr": "La panne du lundi matin",
+      "en": "The Monday morning outage"
+    },
+    "sous_titre": {
+      "fr": "12 vérifications à faire avant qu’elle arrive",
+      "en": "12 checks to do before it happens"
+    },
+    "texte": {
+      "fr": "Un guide de deux pages à remplir avec votre équipe. En une demi-heure, vous savez ce qui vous manque.",
+      "en": "A two-page guide to fill in with your team. In half an hour, you know what is missing."
+    },
+    "fichier": {
+      "fr": "/pdf/guide-panne-du-lundi.pdf",
+      "en": "/pdf/monday-outage-guide.pdf"
+    }
+  }
+}

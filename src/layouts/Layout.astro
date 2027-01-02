@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/outfit';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import VerticalRail from '../components/VerticalRail.astro';
+import Footer from '../components/Footer.astro';
+import ModaleRdv from '../components/ModaleRdv.astro';
+import Assistant from '../components/Assistant.astro';
+import { site, langues, entreprise, autre, dire, type Lang } from '../lib/site';
+
+// « alt » : la même page dans l'autre langue. « rail » : false sur les pages qui ont déjà le formulaire.
+interface Props { lang: Lang; titre: string; description: string; alt: string; schema?: object[]; index?: boolean; rail?: boolean; service?: string }
+const { lang, titre, description, alt, schema = [], index = true, rail = true, service } = Astro.props;
+const t = dire(lang), abs = (p: string) => new URL(p, Astro.site).href;
+const url = abs(Astro.url.pathname), titreComplet = titre.includes('MougaTech') ? titre : `${titre} | MougaTech`;
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [entreprise(lang), ...schema] }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={`${lang}-CA`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    {(site.mode_demo || !index) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang={lang} href={url} />
+    <link rel="alternate" hreflang={autre(lang)} href={abs(alt)} />
+    <link rel="alternate" hreflang="x-default" href={lang === langues[0] ? url : abs(alt)} />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={abs('/images/partage.png')} />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a href="#contenu" class="btn btn-orange absolute left-4 top-4 z-50 -translate-y-28 focus:translate-y-0">{t('Aller au contenu', 'Skip to content')}</a>
+    {site.mode_demo && <aside aria-label={t('Aperçu', 'Preview')} class="bg-[#fef3c7] px-4 py-2 text-center text-base text-nuit">{t('Aperçu : les textes entre [crochets] restent à compléter. Ils n’apparaissent pas sur le vrai site.', 'Preview: text in [brackets] still needs to be filled in. It does not appear on the real site.')}</aside>}
+    <Header lang={lang} alt={alt} />
+    {rail && <VerticalRail lang={lang} service={service} />}
+    <main id="contenu"><slot /></main>
+    <Footer lang={lang} />
+    <ModaleRdv lang={lang} />
+    <Assistant lang={lang} />
+  </body>
+</html>

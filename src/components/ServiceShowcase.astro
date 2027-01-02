@@ -1,0 +1,82 @@
+---
+// Un service à la fois, avec sa photo. Le suivant arrive tout seul.
+// La liste et l'ordre sont dans « serviceShowcase » (site.config.json) : des noms de fichiers de src/content/services.
+// Le titre, le texte et la photo viennent du fichier du service, en anglais et en français.
+import Photo from './Photo.astro';
+import { site, services, dire, lien, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props, t = dire(lang), offre = await services(lang);
+const liste = (site.serviceShowcase as string[]).map((nom) => {
+  const s = offre.find((o) => o.nom === nom);
+  if (!s) throw new Error(`serviceShowcase : service inconnu « ${nom} » (${lang}).`);
+  return s.data;
+});
+---
+<div class="vitrine" role="group" aria-label={t('Nos services, un à la fois', 'Our services, one at a time')} data-vitrine>
+  <ul class="fiches grid">
+    {liste.map((s, i) => (
+      <li class:list={['fiche grid overflow-hidden rounded-lg bg-carte lg:grid-cols-[1.5fr_1fr]', i === 0 && 'actif']}>
+        <div class="relative aspect-3/2 overflow-hidden lg:aspect-auto lg:min-h-[31rem]"><Photo nom={s.photo} class="absolute inset-0" sizes="(min-width:1280px) 720px, (min-width:1024px) 58vw, 100vw" /></div>
+        <div class="flex flex-col p-6 md:p-9 lg:justify-center">
+          <h3 class="text-[1.75rem] lg:text-[2.1rem]">{s.titre}</h3>
+          <p class="mt-3 text-doux">{s.intro}</p>
+          <ul class="mt-5 divide-y divide-trait border-y border-trait text-base">{s.inclus.slice(0, 4).map((x) => <li class="py-2.5">{x}</li>)}</ul>
+          <p class="mt-6"><a class="lien" href={lien(lang, 'services', s.slug)}>{t('Voir ce service', 'See this service')}<span class="sr-only">{t(' : ', ': ')}{s.titre}</span></a></p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="commandes mt-4 flex items-start gap-4">
+    <button type="button" class="pause grid h-12 w-12 shrink-0 place-items-center rounded-md bg-carte hover:bg-fond" aria-label={t('Arrêter le défilement des services', 'Pause the services')} data-reprendre={t('Reprendre le défilement des services', 'Play the services')}>
+      <svg viewBox="0 0 24 24" class="w-5" aria-hidden="true"><path class="icone-pause" d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" /><path class="icone-lecture" d="M7 4.500l12 7.500-12 7.500z" fill="currentColor" /></svg>
+    </button>
+    <div class="reperes flex min-w-0 flex-1 gap-1.5 lg:gap-3">
+      {liste.map((s, i) => (
+        <button type="button" class="repere group flex min-h-12 min-w-0 flex-1 flex-col pt-5 text-left text-base leading-tight text-doux hover:text-clair aria-[current]:font-semibold aria-[current]:text-ciel-fonce" aria-label={s.titre} aria-current={i === 0 ? 'true' : undefined}>
+          <span class="block h-1 w-full shrink-0 overflow-hidden rounded-full bg-trait group-hover:bg-bord"><span class="avance block h-full bg-orange"></span></span>
+          <span class="mt-3 hidden xl:block" aria-hidden="true">{s.titre}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+<noscript><style>.vitrine .fiche { grid-area: auto !important; visibility: visible !important; opacity: 1 !important; } .vitrine .fiches { gap: 1.5rem; } .vitrine .commandes { display: none; }</style></noscript>
+
+<script>
+  for (const v of document.querySelectorAll<HTMLElement>('[data-vitrine]')) {
+    const fiches = [...v.querySelectorAll('.fiche')], reperes = [...v.querySelectorAll('.repere')];
+    const bouton = v.querySelector<HTMLButtonElement>('.pause')!, pause = bouton.getAttribute('aria-label')!;
+    const montrer = (n: number) => {
+      fiches.forEach((f, i) => f.classList.toggle('actif', i === n));
+      reperes.forEach((r, i) => (i === n ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current')));
+    };
+    reperes.forEach((r, i) => {
+      r.addEventListener('click', () => montrer(i));
+      // La barre orange sert de minuterie : quand elle est pleine, on passe au service suivant.
+      r.addEventListener('animationend', () => montrer((i + 1) % fiches.length));
+    });
+    bouton.addEventListener('click', () => bouton.setAttribute('aria-label', v.classList.toggle('en-pause') ? bouton.dataset.reprendre! : pause));
+    // Hors de l'écran, rien ne défile.
+    new IntersectionObserver(([e]) => v.classList.toggle('visible-ecran', e.isIntersecting), { threshold: 0.25 }).observe(v);
+  }
+</script>
+
+<style>
+  .fiche { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.6s, visibility 0.6s; }
+  .fiche.actif { visibility: visible; opacity: 1; z-index: 1; }
+  .avance { width: 0; }
+  .repere[aria-current] .avance { width: 100%; animation: remplit 7s linear paused; }
+  .visible-ecran .repere[aria-current] .avance { animation-play-state: running; }
+  .en-pause .repere[aria-current] .avance,
+  .vitrine:has(:is(.fiches, .reperes) :focus-visible) .repere[aria-current] .avance { animation-play-state: paused; }
+  @media (hover: hover) { .vitrine:has(:is(.fiches, .reperes):hover) .repere[aria-current] .avance { animation-play-state: paused; } }
+  @keyframes remplit { from { width: 0; } to { width: 100%; } }
+  .icone-lecture, .en-pause .icone-pause { display: none; }
+  .en-pause .icone-lecture { display: inline; }
+  /* Animations réduites : rien ne bouge seul, le visiteur choisit le service. */
+  @media (prefers-reduced-motion: reduce) {
+    .fiche { transition: none; }
+    .repere[aria-current] .avance { animation: none !important; }
+    .pause { display: none; }
+  }
+</style>

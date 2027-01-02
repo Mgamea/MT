@@ -1,0 +1,83 @@
+---
+// Bandeau de messages avec photo, sous le héros. Il défile en boucle de la gauche vers la droite.
+// Les messages sont dans « photoTicker » (site.config.json), toujours en anglais et en français.
+// « photo » : un nom de src/data/photos.js. Lien : « service » (nom du fichier Markdown) ou « page » (services, devis, consultation…), avec une « ancre » au besoin.
+import { photos } from '../data/photos.js';
+import { site, services, dire, lien, type Lang, type Section } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props, t = dire(lang), offre = await services(lang);
+type Message = { en: string; fr: string; photo: string; service?: string; page?: string; ancre?: string };
+
+const messages = (site.photoTicker as Message[]).map((m) => {
+  const erreur = (x: string) => new Error(`photoTicker, « ${m.fr || m.en} » : ${x}`);
+  if (!m.en || !m.fr) throw erreur('il manque une langue.');
+  const photo = (photos as Record<string, string[]>)[m.photo];
+  if (!photo) throw erreur(`photo inconnue « ${m.photo} ».`);
+  const s = m.service && offre.find((o) => o.nom === m.service);
+  if (!s && !m.page) throw erreur(m.service ? `service inconnu « ${m.service} ».` : 'il manque un lien.');
+  return { texte: m[lang], photo: m.photo, cadrage: photo[2], url: s ? lien(lang, 'services', s.data.slug) : lien(lang, m.page as Section) + (m.ancre ? `#${m.ancre}` : '') };
+});
+---
+{messages.length > 0 && (
+  <section class="bandeau relative border-y border-trait bg-carte" aria-label={t('En ce moment chez MougaTech', 'Now at MougaTech')} data-bandeau>
+    <button type="button" class="pause absolute inset-y-0 left-0 z-10 grid w-14 place-items-center border-r border-trait bg-carte hover:bg-fond" aria-label={t('Arrêter le défilement', 'Pause the messages')} data-reprendre={t('Reprendre le défilement', 'Play the messages')} hidden>
+      <svg viewBox="0 0 24 24" class="w-5" aria-hidden="true"><path class="icone-pause" d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" /><path class="icone-lecture" d="M7 4.500l12 7.500-12 7.500z" fill="currentColor" /></svg>
+    </button>
+    <div class="fenetre overflow-hidden pl-14">
+      <div class="piste flex w-max">
+        {/* La copie rend la boucle continue. On peut la cliquer, mais le clavier et les lecteurs d'écran ne voient que l'original. */}
+        {[false, true].map((copie) => (
+          <ul class:list={['groupe flex shrink-0 items-center justify-around', copie && 'copie']} aria-hidden={copie ? 'true' : undefined}>
+            {messages.map((m) => (
+              <li class="px-5">
+                <a class="group flex items-center gap-4 py-3 font-medium whitespace-nowrap" href={m.url} tabindex={copie ? -1 : undefined}>
+                  <img class="h-14 w-21 shrink-0 rounded-md bg-bande object-cover" src={`/photos/${m.photo}-240.webp`} width="84" height="56" alt="" decoding="async" fetchpriority="low" style={`object-position:${m.cadrage}`} />
+                  <span class="group-hover:underline">{m.texte}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  for (const zone of document.querySelectorAll<HTMLElement>('[data-bandeau]')) {
+    const bouton = zone.querySelector<HTMLButtonElement>('button')!, fenetre = zone.querySelector<HTMLElement>('.fenetre')!;
+    const pause = bouton.getAttribute('aria-label')!;
+    bouton.hidden = false;
+    bouton.addEventListener('click', () => {
+      const arret = zone.classList.toggle('en-pause');
+      bouton.setAttribute('aria-label', arret ? bouton.dataset.reprendre! : pause);
+    });
+    // Au clavier, le bandeau s'immobilise et montre le lien choisi.
+    fenetre.addEventListener('focusin', (e) => {
+      const lien = e.target as HTMLElement;
+      if (!lien.matches(':focus-visible')) return;
+      zone.classList.add('au-clavier');
+      fenetre.scrollLeft += lien.getBoundingClientRect().left - 76;
+    });
+    fenetre.addEventListener('focusout', () => { zone.classList.remove('au-clavier'); fenetre.scrollLeft = 0; });
+  }
+</script>
+
+<style>
+  .groupe { min-width: 100vw; }
+  .piste { animation: defile 60s linear infinite; }
+  .fenetre:hover .piste, .en-pause .piste { animation-play-state: paused; }
+  .au-clavier .piste { animation: none; }
+  .icone-lecture, .en-pause .icone-pause { display: none; }
+  .en-pause .icone-lecture { display: inline; }
+  /* De la gauche vers la droite */
+  @keyframes defile { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  /* Animations réduites : tous les messages sont visibles, sans bouger. */
+  @media (prefers-reduced-motion: reduce) {
+    .piste { animation: none; width: auto; }
+    .groupe { min-width: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); padding-block: 0.5rem; }
+    .groupe a { white-space: normal; line-height: 1.3; }
+    .copie, .pause { display: none; }
+    .fenetre { padding-left: 0; }
+  }
+</style>

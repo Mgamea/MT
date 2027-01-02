@@ -1,0 +1,106 @@
+{
+  "fr": {
+    "open": "Poser une question",
+    "title": "Assistant MougaTech",
+    "note": "Assistant automatisé. Vos messages restent dans votre navigateur.",
+    "noteAi": "Assistant IA. Vos messages sont traités par Claude (Anthropic). Il peut se tromper : le devis écrit fait foi. N’écrivez pas de mot de passe.",
+    "wait": "Un instant…",
+    "close": "Fermer l’assistant",
+    "input": "Votre question",
+    "send": "Envoyer",
+    "hello": "Bonjour ! Je peux expliquer un service, vous aider à demander un devis ou vous mettre en contact avec nous.",
+    "see": "Voir le service",
+    "request": "Envoyer ma demande",
+    "more": "Autre question",
+    "writeUs": "Écrire un message",
+    "pass": "Transmettre ma question",
+    "pick": "Quel service vous intéresse ?",
+    "broken": "Le plus rapide est le dépannage à distance. Si l’ordinateur ne démarre plus, il faut une visite.",
+    "travel": "Le support à distance est privilégié dès que possible. Si une visite est nécessaire, ses modalités figurent dans votre devis, selon votre secteur.",
+    "hours": "Du lundi au vendredi, de 8 h à 18 h. Première réponse sous 2 heures ouvrables.",
+    "contact": "Laissez-nous un message ou écrivez à contact@mougatechsolutions.ca. Nous répondons en 2 heures ouvrables, du lundi au vendredi.",
+    "hardware": "Nous vous aidons à choisir, à installer et à configurer votre équipement. Dites-nous ce que vous voulez en faire.",
+    "area": "Nous servons Winnipeg et le reste du Manitoba. Le dépannage à distance est aussi possible.",
+    "language": "Oui, nous travaillons en français et en anglais : échanges, devis et factures.",
+    "who": "Le travail est fait par un technicien certifié : Google IT Support, administration Moodle, et administration système et réseau (LinkedIn).",
+    "free": "La consultation initiale dure 30 minutes, à distance, et elle est gratuite. Vous gardez une page avec vos trois priorités.",
+    "hacked": "Débranchez l’ordinateur du réseau et du Wi-Fi, ne payez rien et n’effacez rien. Écrivez-nous depuis un autre appareil. Si c’est en dehors de nos heures et que de l’argent est en jeu, appelez aussi votre banque.",
+    "thanks": "Avec plaisir !",
+    "unknown": "Je n’ai pas la réponse à cette question. Je peux la transmettre à une personne, qui vous répondra en 2 heures ouvrables.",
+    "repair": "Nous réparons les téléphones, les tablettes, les ordinateurs portables et les ordinateurs fixes. Vous recevez un devis écrit avant toute réparation.",
+    "start": [
+      [
+        "prices",
+        "Devis"
+      ],
+      [
+        "broken",
+        "Mon ordinateur a un problème"
+      ],
+      [
+        "free",
+        "Consultation gratuite"
+      ],
+      [
+        "contact",
+        "Nous joindre"
+      ]
+    ],
+    "repairMenu": "Réparer un appareil",
+    "prices": "Un devis écrit vous est remis avant toute intervention, sans contrat obligatoire pour une demande ponctuelle. Le support à distance est privilégié dès que possible ; lorsqu’une intervention sur place est nécessaire, les modalités figurent directement dans votre devis selon votre secteur.",
+    "modele": "Écrivez-nous la marque, le modèle et le problème : nous vous confirmons si nous pouvons le prendre en charge.",
+    "services": "Voir les services"
+  },
+  "en": {
+    "open": "Ask a question",
+    "title": "MougaTech Assistant",
+    "note": "Automated assistant. Your messages stay in your browser.",
+    "noteAi": "AI assistant. Your messages are processed by Claude (Anthropic). It can be wrong: the written quote is what counts. Don’t share passwords.",
+    "wait": "One moment…",
+    "close": "Close the assistant",
+    "input": "Your question",
+    "send": "Send",
+    "hello": "Hello! I can explain a service, help you ask for a quote or put you in touch with us.",
+    "see": "See the service",
+    "request": "Send my request",
+    "more": "Another question",
+    "writeUs": "Write a message",
+    "pass": "Pass on my question",
+    "pick": "Which service are you interested in?",
+    "broken": "Remote support is the fastest. If the computer won’t start, it needs a visit.",
+    "travel": "Remote support comes first whenever possible. If a visit is needed, its terms are written in your quote, by area.",
+    "hours": "Monday to Friday, 8 a.m. to 6 p.m. First reply within 2 business hours.",
+    "contact": "Leave us a message or write to contact@mougatechsolutions.ca. We reply within 2 business hours, Monday to Friday.",
+    "hardware": "We help you choose, install and set up your equipment. Tell us what you want to do with it.",
+    "area": "We serve Winnipeg and the rest of Manitoba. Remote support is also available.",
+    "language": "Yes, we work in English and French: messages, quotes and invoices.",
+    "who": "The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).",
+    "free": "The initial consultation takes 30 minutes, remotely, and it’s free. You keep one page with your three priorities.",
+    "hacked": "Disconnect the computer from the network and Wi-Fi, pay nothing and delete nothing. Write to us from another device. If it’s outside our hours and money is at stake, call your bank too.",
+    "thanks": "You’re welcome!",
+    "unknown": "I don’t have the answer to that. I can pass it on to a person, who will reply within 2 business hours.",
+    "repair": "We repair phones, tablets, laptops and desktop computers. You get a written quote before any repair.",
+    "start": [
+      [
+        "prices",
+        "Quotes"
+      ],
+      [
+        "broken",
+        "My computer has a problem"
+      ],
+      [
+        "free",
+        "Free consultation"
+      ],
+      [
+        "contact",
+        "Contact Us"
+      ]
+    ],
+    "repairMenu": "Repair a device",
+    "prices": "You receive a written quote before any work starts, with no contract required for one-off requests. Remote support comes first whenever possible; when on-site work is needed, terms are written directly into your quote by area.",
+    "modele": "Write to us with the brand, the model and the problem: we’ll confirm whether we can take it on.",
+    "services": "See the services"
+  }
+}

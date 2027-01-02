@@ -1,0 +1,13 @@
+---
+import { site, dit, type Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang }, etapes = site.etapes_consultation;
+---
+<ol class="grid gap-6">
+  {etapes.map((e, i) => (
+    <li class="relative grid grid-cols-[2.75rem_1fr] gap-4">
+      {i < etapes.length - 1 && <span class="absolute top-11 -bottom-6 left-[1.3rem] w-0.5 bg-ciel-fonce" aria-hidden="true"></span>}
+      <span class="relative grid h-11 w-11 place-items-center rounded-full bg-ciel-fonce font-bold text-white">{i + 1}</span>
+      <div class="pt-1.5"><p class="leading-snug font-semibold">{dit(e.titre, lang)} <span class="font-normal text-doux">· {dit(e.duree, lang)}</span></p><p class="mt-1 text-base text-doux">{dit(e.texte, lang)}</p></div>
+    </li>
+  ))}
+</ol>

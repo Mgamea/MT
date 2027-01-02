@@ -1,0 +1,23 @@
+---
+slug: "finance"
+titre: "Services financiers"
+resume: "Chaque accès doit pouvoir s’expliquer, chaque virement doit pouvoir se vérifier."
+ordre: 6
+type: "secteur"
+enjeux:
+  - titre: "Les accès"
+    texte: "Chacun voit seulement ce que son travail exige."
+  - titre: "La fraude par courriel"
+    texte: "Votre équipe apprend à confirmer par téléphone tout changement de compte bancaire."
+  - titre: "Les sauvegardes"
+    texte: "Une copie hors du bureau, et un essai de restauration."
+services:
+  - "conseil-securite"
+  - "formation"
+  - "serveurs-nas"
+faq:
+  - question: "Aidez-vous à préparer une vérification ?"
+    reponse: "Oui, pour la partie technique : liste des accès, sauvegardes et mises à jour. Nous travaillons avec votre conseiller en conformité."
+---
+
+Nous regardons d’abord comment votre équipe travaille. Les outils viennent après.

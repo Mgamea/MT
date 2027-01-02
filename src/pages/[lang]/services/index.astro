@@ -1,14 +1,17 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import Step from '../../../components/Step.astro';
-import { ui, services, order, money, first, url, other, servicesUrl, contactUrl, freeUrl } from '../../../data/site.js';
-export const getStaticPaths = () => ['fr', 'en'].map((lang) => ({ params: { lang } }));
-const { lang } = Astro.params, t = ui[lang], p = t.pages.services;
+import Layout from '../../../layouts/Layout.astro';
+import EntetePage from '../../../components/EntetePage.astro';
+import Photo from '../../../components/Photo.astro';
+import { langues, autre, dire, lien, services, poles, type Lang } from '../../../lib/site';
+export const getStaticPaths = () => langues.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang, t = dire(lang), offre = await services(lang), liste = poles(lang);
 ---
-<Base lang={lang} title={`${p.title} | MougaTech Solutions`} desc={p.desc} alt={servicesUrl(other[lang])}>
-<section class="wrap page"><h1>{p.title}</h1><p class="soft" style="margin-top:14px;font-size:20px;max-width:34em">{t.pricesSub}</p>
-<div class="prices"><ul class="rows">{order.map((k) => { const s = services[k][lang]; return <li class="row"><div><h2><a href={url(k, lang)}>{s.name}</a></h2><p class="soft">{s.short}</p></div><div class="pq"><p>{money(first(k), lang)} {s.unit}</p><Step k={k} t={t} name={s.name} /></div></li>; })}</ul>
-<aside class="est calm" id="vide"><h2>{t.empty}</h2><p>{t.emptyText}</p><a class="btn line" href={contactUrl(lang)}>{t.write}</a><p><a href={freeUrl(lang)}>{t.navFree}</a></p></aside>
-<aside class="est" id="devis" hidden aria-label={t.estTitle}><h2>{t.estTitle}</h2><ul id="lignes"></ul><div class="sum">{t.total}<output data-total aria-live="polite">{money(0, lang)}</output></div><a class="btn" href={contactUrl(lang)}>{t.ask}</a><p>{t.final}</p></aside></div></section>
-
-</Base>
+<Layout lang={lang} alt={lien(autre(lang), 'services')} titre={t('Services informatiques à Winnipeg', 'IT services in Winnipeg')} description={t('Réparation, support, sauvegardes, Wi-Fi, logiciels, formation et conseil TI à Winnipeg, en français et en anglais.', 'Repair, support, backups, Wi-Fi, software, training and IT consulting in Winnipeg, in English and French.')}>
+  <EntetePage titre={t('Nos services', 'Our services')} intro={t('Pour la maison et la petite entreprise. Chaque travail commence par un devis écrit.', 'For homes and small businesses. Every job starts with a written quote.')}>
+    <ul class="mt-7 flex flex-wrap gap-x-7 gap-y-2">{liste.map((p) => <li><a class="lien inline-block py-1.5" href={`#${p.id}`}>{p.nom}</a></li>)}</ul>
+  </EntetePage>
+  {liste.map((p) => <section class="bande-y even:bg-bande" id={p.id}><div class="cadre">
+    <h2 class="t2">{p.titre}</h2><p class="mt-3 text-xl text-doux">{p.texte}</p>
+    <ul class:list={['mt-9 grid gap-x-7 gap-y-11 sm:grid-cols-2', offre.filter((s) => s.data.groupe === p.id).length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>{offre.filter((s) => s.data.groupe === p.id).map(({ data: d }) => <li><a class="group block" href={lien(lang, 'services', d.slug)}><span class="block aspect-3/2 overflow-hidden rounded-md"><Photo nom={d.photo} sizes="(min-width:1024px) 32vw, (min-width:640px) 48vw, 100vw" /></span><h3 class="t3 mt-4 group-hover:underline">{d.titre}</h3><p class="mt-1.5 text-doux">{d.resume}</p></a></li>)}</ul>
+  </div></section>)}
+</Layout>

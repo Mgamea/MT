@@ -1,6 +1,9 @@
 ---
+// La racine mène à la langue par défaut (langues_par_defaut dans site.config.json).
+import { site, langues } from '../lib/site';
+const accueil = `/${langues[0]}/`;
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MougaTech Solutions, Winnipeg</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://mougatechsolutions.ca/en/">
-<script is:inline>location.replace(/^fr/i.test(navigator.language) ? '/fr/' : '/en/')</script></head>
-<body style="font:20px/1.5 Arial,sans-serif;padding:40px;color:#0D2137"><p><a href="/fr/" lang="fr">Continuer en français</a></p><p><a href="/en/">Continue in English</a></p></body></html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>MougaTech Solutions, Winnipeg</title>
+<link rel="canonical" href={`${site.url}${accueil}`} /><meta http-equiv="refresh" content={`0;url=${accueil}`} /></head>
+<body style="font:20px/1.5 Arial,sans-serif;padding:40px;background:#ffffff;color:#fff"><p><a style="color:#fff" href="/en/">Continue in English</a></p><p><a style="color:#fff" href="/fr/" lang="fr">Continuer en français</a></p></body></html>

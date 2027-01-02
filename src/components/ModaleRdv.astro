@@ -1,0 +1,31 @@
+---
+import Etapes from './Etapes.astro';
+import Formulaire from './Formulaire.astro';
+import { site, dire, type Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang }, t = dire(lang);
+---
+<dialog id="rdv" aria-labelledby="rdv-titre" class="m-auto max-h-[94dvh] w-[min(62rem,calc(100vw-1.5rem))] overflow-y-auto rounded-xl bg-bande p-0 text-clair">
+  <div class="grid md:grid-cols-2">
+    <div class="p-7 md:p-10">
+      <h2 id="rdv-titre" class="pr-12 text-[2rem] md:pr-0">{t('Votre consultation gratuite', 'Your free consultation')}</h2>
+      <p class="mt-3 mb-7 text-doux">{t('Voici ce qui se passe après votre demande.', 'Here is what happens after you ask.')}</p>
+      <Etapes lang={lang} />
+    </div>
+    <div class="bg-carte p-7 md:p-10">
+      {site.lien_calendrier
+        ? <><p class="mb-5">{t('Choisissez l’heure qui vous convient. La page de réservation s’ouvre dans un nouvel onglet.', 'Choose a time that suits you. The booking page opens in a new tab.')}</p><a class="btn btn-orange w-full" href={site.lien_calendrier} target="_blank" rel="noopener">{t('Choisir une heure', 'Choose a time')}</a></>
+        : <Formulaire id="modale" type="consultation" lang={lang} />}
+    </div>
+  </div>
+  <form method="dialog" class="absolute top-2 right-2"><button class="grid h-12 w-12 place-items-center rounded-full bg-pied hover:bg-fond" aria-label={t('Fermer', 'Close')}><svg viewBox="0 0 24 24" class="w-6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg></button></form>
+</dialog>
+<script>
+  const modale = document.getElementById('rdv') as HTMLDialogElement;
+  // Sans JavaScript, le lien mène à la page de la consultation, qui montre la même chose.
+  document.addEventListener('click', (e) => {
+    const lien = (e.target as HTMLElement).closest('[data-rdv]');
+    if (lien && !(e as MouseEvent).ctrlKey && !(e as MouseEvent).metaKey) { e.preventDefault(); modale.showModal(); }
+    else if (e.target === modale) modale.close();
+  });
+  new MutationObserver(() => document.documentElement.classList.toggle('overflow-hidden', modale.open)).observe(modale, { attributes: true, attributeFilter: ['open'] });
+</script>

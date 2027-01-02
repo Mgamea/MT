@@ -1,0 +1,66 @@
+---
+// Héros de l'accueil : un titre, une promesse, et des photos qui se relaient derrière un voile.
+// Les photos sont dans « heroPhotos » (site.config.json) : des noms de src/data/photos.js. La première s'affiche tout de suite, les autres se chargent ensuite.
+// Les deux actions ne sont pas ici : elles sont dans VerticalRail.
+import { photos } from '../data/photos.js';
+import { site, dire, type Lang } from '../lib/site';
+interface Props { lang: Lang; titre: string; texte: string; note?: string }
+const { lang, titre, texte, note } = Astro.props, t = dire(lang), sizes = '(min-width:1024px) 70vw, 100vw';
+const liste = (site.heroPhotos as string[]).map((nom) => {
+  const p = (photos as Record<string, string[]>)[nom];
+  if (!p) throw new Error(`heroPhotos : photo inconnue « ${nom} ».`);
+  return { src: `/photos/${nom}-1920.webp`, srcset: `/photos/${nom}-800.webp 800w, /photos/${nom}-1920.webp 1920w`, style: `object-position:${p[2]}` };
+});
+---
+<section class="heros relative overflow-hidden" data-heros>
+  <div class="relative h-64 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[70%]">
+    {liste.map((p, i) => i === 0
+      ? <img class="vue visible photo absolute inset-0" src={p.src} srcset={p.srcset} sizes={sizes} style={p.style} alt="" fetchpriority="high" />
+      : <img class="vue photo absolute inset-0" data-src={p.src} data-srcset={p.srcset} sizes={sizes} style={p.style} alt="" decoding="async" />)}
+  </div>
+  <div class="voile absolute inset-0 hidden lg:block"></div>
+  <div class="cadre relative pt-8 pb-12 lg:flex lg:min-h-[42rem] lg:flex-col lg:justify-center lg:py-20">
+    <h1 class="t1 max-w-[14ch]">{titre}</h1>
+    <p class="mt-6 max-w-[37ch] text-xl leading-normal text-doux">{texte}</p>
+    {note && <p class="mt-5 max-w-[34ch] text-base text-doux">{note}</p>}
+  </div>
+  {liste.length > 1 && (
+    <button type="button" class="pause absolute top-4 right-4 grid h-11 w-11 place-items-center rounded-full bg-nuit/80 text-white hover:bg-nuit" aria-label={t('Arrêter les photos', 'Pause the photos')} data-reprendre={t('Reprendre les photos', 'Play the photos')} hidden>
+      <svg viewBox="0 0 24 24" class="w-4.5" aria-hidden="true"><path class="icone-pause" d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" /><path class="icone-lecture" d="M7 4.500l12 7.500-12 7.500z" fill="currentColor" /></svg>
+    </button>
+  )}
+</section>
+
+<script>
+  const DUREE = 7000;
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const heros of document.querySelectorAll<HTMLElement>('[data-heros]')) {
+    const vues = [...heros.querySelectorAll<HTMLImageElement>('.vue')], bouton = heros.querySelector<HTMLButtonElement>('.pause');
+    if (!bouton || calme.matches) continue;
+    const pause = bouton.getAttribute('aria-label')!;
+    let n = 0, arret = false, ecran = true;
+    const charger = (i: number) => { const v = vues[i]; if (v.dataset.src) { v.srcset = v.dataset.srcset!; v.src = v.dataset.src; delete v.dataset.src; } return v; };
+    const suivante = async () => {
+      if (arret || !ecran || document.hidden || calme.matches) return;
+      const i = (n + 1) % vues.length, v = charger(i);
+      // On ne montre jamais une photo à moitié chargée, ni une photo qui manque.
+      try { await v.decode(); } catch { n = i; return; }
+      if (arret) return;
+      vues.forEach((x) => x.classList.toggle('visible', x === v));
+      n = i;
+      charger((i + 1) % vues.length);
+    };
+    bouton.hidden = false;
+    bouton.addEventListener('click', () => { arret = heros.classList.toggle('en-pause'); bouton.setAttribute('aria-label', arret ? bouton.dataset.reprendre! : pause); });
+    new IntersectionObserver(([e]) => (ecran = e.isIntersecting)).observe(heros);
+    setInterval(suivante, DUREE);
+  }
+</script>
+
+<style>
+  .vue { opacity: 0; transition: opacity 1.4s ease; }
+  .vue.visible { opacity: 1; }
+  .icone-lecture, .en-pause .icone-pause { display: none; }
+  .en-pause .icone-lecture { display: inline; }
+  @media (prefers-reduced-motion: reduce) { .vue { transition: none; } }
+</style>
