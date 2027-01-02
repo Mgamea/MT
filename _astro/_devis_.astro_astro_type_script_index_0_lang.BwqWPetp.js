@@ -1,0 +1,1 @@
+var e=document.querySelector(`#demande`),t=e.querySelector(`textarea`);try{let e=sessionStorage.getItem(`mt-message`);e&&(t.value=e,sessionStorage.removeItem(`mt-message`))}catch{}var n=new URLSearchParams(location.search).get(`service`),r=[...e.querySelectorAll(`option[data-code]`)].find(e=>e.dataset.code===n);r&&(r.selected=!0,e.scrollIntoView(),t.focus({preventScroll:!0}));
