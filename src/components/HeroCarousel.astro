@@ -22,7 +22,7 @@ const liste = (site.heroPhotos as string[]).map((nom) => {
   <div class="cadre relative pt-8 pb-12 lg:flex lg:min-h-[42rem] lg:flex-col lg:justify-center lg:py-20">
     <h1 class="t1 max-w-[14ch]">{titre}</h1>
     <p class="mt-6 max-w-[37ch] text-xl leading-normal text-doux">{texte}</p>
-    {note && <p class="mt-5 text-base text-doux">{note}</p>}
+    {note && <p class="mt-5 max-w-[34ch] text-base text-doux">{note}</p>}
   </div>
   {liste.length > 1 && (
     <button type="button" class="pause absolute top-4 right-4 grid h-11 w-11 place-items-center rounded-full bg-nuit/80 text-white hover:bg-nuit" aria-label={t('Arrêter les photos', 'Pause the photos')} data-reprendre={t('Reprendre les photos', 'Play the photos')} hidden>

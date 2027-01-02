@@ -64,6 +64,7 @@
 
 /* Héros : la photo se fond dans le blanc */
 .voile { background: linear-gradient(90deg, var(--color-fond) 34%, rgb(255 255 255 / 0.85) 48%, transparent 72%); }
+@media (max-width: 1279px) { .voile { background: linear-gradient(90deg, var(--color-fond) 44%, rgb(255 255 255 / 0.85) 58%, transparent 82%); } }
 
 /* Assistant */
 .bulle { @apply max-w-[88%] self-start rounded-lg bg-carte px-3.5 py-2.5 text-base leading-normal; overflow-wrap: anywhere; }
