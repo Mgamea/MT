@@ -1,19 +1,14 @@
 ---
 slug: "conseil-securite"
 code: "cs"
-titre: "Conseil et sécurité"
+titre: "Conseil TI et sécurité des accès"
 resume: "Faire le point avant d’acheter ou de changer."
-ordre: 12
+ordre: 14
 groupe: "conseil"
 photo: "cs"
-prix: 45
-unite: "l’heure"
-pas: 1
-deplacement: false
-note: "À distance ou sur place."
-grand_titre: "Un avis clair, sans rien à vous vendre."
-intro: "Nous ne vendons pas de matériel. Nos conseils portent seulement sur ce qui vous est utile."
-description: "Un avis indépendant sur votre informatique et votre sécurité, à Winnipeg. 45 $ l’heure, sans matériel à vous vendre."
+grand_titre: "Un avis clair avant de décider."
+intro: "Nous regardons vos accès, vos sauvegardes et vos projets, puis nous vous disons par où commencer."
+description: "Conseil TI et sécurisation des accès à Winnipeg : un avis clair sur votre informatique, avec un devis écrit."
 inclus:
   - "Vérification des comptes et des mots de passe"
   - "Vérification des sauvegardes"

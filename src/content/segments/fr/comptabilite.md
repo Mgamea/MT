@@ -16,8 +16,8 @@ services:
   - "serveurs-infonuagique"
   - "depannage-a-distance"
 faq:
-  - question: "Pouvez-vous intervenir le soir pendant les impôts ?"
-    reponse: "Nos heures sont du lundi au vendredi, de 8 h à 18 h. Écrivez-nous avant la saison : nous vérifions vos postes et vos sauvegardes pour éviter l’urgence du soir."
+  - question: "Comment préparer la période des impôts ?"
+    reponse: "Écrivez-nous avant la saison : nous vérifions vos postes, vos accès et vos sauvegardes pendant que c’est encore calme."
 ---
 
 Nous regardons d’abord comment votre équipe travaille. Les outils viennent après.

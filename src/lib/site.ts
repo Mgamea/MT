@@ -39,15 +39,14 @@ export const telephones = (l: Lang): [string, string, string][] => {
 };
 export const cta = (l: Lang) => { const c = site.cta_principal; return l === 'fr' ? { devis: c.devis_fr, consultation: c.consultation_fr, court: c.consultation_court_fr } : { devis: c.devis_en, consultation: c.consultation_en, court: c.consultation_court_en }; };
 export const zones = (l: Lang) => site.zones_desservies.map((z) => ({ ...z, nom: (l === 'en' && 'nom_en' in z ? z.nom_en : z.nom) as string, resume: l === 'fr' ? z.resume_fr : z.resume_en }));
-/** Les pôles du menu, dans l'ordre. */
+/** Les pôles : « nom » dans le menu, « titre » et « texte » sur la page des services. */
 export const poles = (l: Lang) => { const t = dire(l); return [
-  { id: 'reparation', nom: t('Réparation', 'Repair'), texte: t('Téléphones, tablettes, ordinateurs portables et fixes.', 'Phones, tablets, laptops and desktop computers.') },
-  { id: 'ti', nom: t('Services TI', 'IT Services'), texte: t('Quand ça bloque, ralentit ou disparaît.', 'When things get stuck, slow down or disappear.') },
-  { id: 'logiciels', nom: t('Logiciels', 'Software'), texte: t('Des programmes bien réglés, et des gens à l’aise avec.', 'Programs set up right, and people at ease with them.') },
-  { id: 'conseil', nom: t('Conseil', 'Consulting'), texte: t('Un avis indépendant avant de dépenser.', 'An independent opinion before you spend.') },
-  { id: 'materiel', nom: t('Matériel', 'Hardware'), texte: t('Améliorer, installer, conseiller. Nous n’en vendons pas.', 'Upgrades, setup, advice. We don’t sell any.') },
+  { id: 'reparation', nom: t('Réparation', 'Repair'), titre: t('Réparation et mise à niveau d’appareils', 'Device repair and upgrades'), texte: t('Téléphones, tablettes, ordinateurs portables et fixes.', 'Phones, tablets, laptops and desktop computers.') },
+  { id: 'support', nom: 'Support', titre: t('Support à distance et sur site', 'Remote and on-site support'), texte: t('Quand ça bloque, ralentit ou disparaît.', 'When things get stuck, slow down or disappear.') },
+  { id: 'reseau', nom: t('Réseau', 'Network'), titre: t('Sauvegardes, Wi-Fi, serveurs et cloud', 'Backups, Wi-Fi, servers and cloud'), texte: t('Des fichiers à l’abri et une connexion qui tient.', 'Files kept safe and a connection that holds.') },
+  { id: 'logiciels', nom: t('Logiciels', 'Software'), titre: t('Logiciels, postes et formation', 'Software, computers and training'), texte: t('Des programmes bien réglés, et une équipe à l’aise, en français et en anglais.', 'Programs set up right, and a team at ease with them, in English and French.') },
+  { id: 'conseil', nom: t('Conseil', 'Consulting'), titre: t('Conseil TI et sécurisation des accès', 'IT consulting and access security'), texte: t('Un avis clair avant de décider.', 'Clear advice before you decide.') },
 ]; };
-export const argent = (n: number, l: Lang) => (l === 'en' ? `$${n}` : `${n}\u00a0$`);
 
 /** Remplace {{delais.reponse}} par la valeur de site.config.json. */
 const remplir = (texte: string, l: Lang) =>
@@ -70,7 +69,6 @@ export const etudes = async (l: Lang) => lire(await getCollection('etudes-de-cas
 export const temoignages = async (l: Lang) => lire(await getCollection('temoignages'), l);
 export const legal = async (l: Lang) => lire(await getCollection('legal'), l);
 export const questions = async (l: Lang) => lire(await getCollection('faq'), l).map((f) => ({ q: f.data.question, md: f.body ?? '', accueil: f.data.accueil }));
-export const prixDe = (d: { prix?: number; prix_premier?: number }, l: Lang) => (d.prix === undefined ? '' : argent(d.prix_premier ?? d.prix, l));
 
 /* Schema.org */
 // Organization, et LocalBusiness seulement quand une vraie adresse est écrite dans contact.adresse.

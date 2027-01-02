@@ -3,17 +3,12 @@ slug: "computer-setup"
 code: "ps"
 titre: "Computer setup"
 resume: "Configuration, software and moving your files."
-ordre: 15
-groupe: "materiel"
+ordre: 12
+groupe: "logiciels"
 photo: "ins"
-prix: 79
-unite: "per computer"
-pas: 1
-deplacement: true
-note: "Fixed price per computer. Computer and licences not included."
 grand_titre: "A new computer, ready to work."
 intro: "You buy the computer wherever you like. We set it up and move your software and files onto it."
-description: "New computers set up and ready to work: $79 each, plus $10 travel per visit."
+description: "Your new computers set up and ready to work, with your files and software in place, in Winnipeg."
 inclus:
   - "Setup and updates"
   - "Accounts, email and software"

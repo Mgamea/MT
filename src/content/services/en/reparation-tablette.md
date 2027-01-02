@@ -6,12 +6,8 @@ resume: "Cracked glass, weak battery, stuck on startup."
 ordre: 2
 groupe: "reparation"
 photo: "tab"
-unite: "By quote"
-pas: 1
-deplacement: false
-note: "You get a written quote before any repair. It includes the price of the part."
 grand_titre: "Your tablet may deserve a second chance."
-intro: "We check whether the repair is worth its price, and tell you honestly."
+intro: "We look at what the repair involves, and tell you honestly."
 description: "Tablet repair in Winnipeg, in English and French. A written quote before any repair."
 inclus:
   - "Cracked glass or screen"

@@ -6,10 +6,6 @@ resume: "Won’t start, restarts by itself, slow or infected."
 ordre: 4
 groupe: "reparation"
 photo: "ps"
-unite: "By quote"
-pas: 1
-deplacement: false
-note: "You get a written quote before any repair. It includes the price of the part."
 grand_titre: "Computer refusing to start? Let’s find out why."
 intro: "Often a single part is to blame. We find it before we give you a price."
 description: "Desktop computer repair in Winnipeg, in English and French. A written quote before any repair."
@@ -18,7 +14,6 @@ inclus:
   - "Computer that shuts down or restarts by itself"
   - "Slow, infected or stuck in Windows"
   - "Faulty part"
-exclusion: "We don’t repair Macs."
 lies:
   - "mise-a-niveau"
   - "reparation-portable"

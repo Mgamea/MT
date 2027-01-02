@@ -1,6 +1,6 @@
 ---
 // Formulaires reçus par Netlify Forms. Si Netlify ne les prend pas en charge, scripts/formulaires.ts ouvre le courriel du visiteur.
-import { contact, cta, services, legal, dire, type Lang } from '../lib/site';
+import { site, dit, contact, cta, services, legal, dire, type Lang } from '../lib/site';
 interface Props { id: string; type: 'consultation' | 'devis'; lang: Lang }
 const { id, type, lang } = Astro.props, t = dire(lang), liste = await services(lang);
 const label = 'mt-4 block text-base font-medium', devis = type === 'devis';
@@ -15,11 +15,11 @@ const confidentialite = (await legal(lang)).find((p) => p.nom === 'confidentiali
   <label class={label} for={`${id}-tel`}>{t('Votre téléphone (facultatif)', 'Your phone (optional)')}</label><input class="champ" id={`${id}-tel`} name="telephone" type="tel" autocomplete="tel" />
   {devis ? (
     <>
+      <label class={label} for={`${id}-type`}>{t('Type de demande', 'Type of request')}</label>
+      <select class="champ" id={`${id}-type`} name="type">{site.formules.slice(1).map((f) => <option>{dit(f.titre, lang)}</option>)}</select>
       <label class={label} for={`${id}-service`}>Service</label>
       <select class="champ" id={`${id}-service`} name="service"><option>{t('Autre ou je ne sais pas', 'Other or not sure')}</option>{liste.map((s) => <option data-code={s.data.code}>{s.data.titre}</option>)}</select>
       <label class={label} for={`${id}-besoin`}>{t('Votre besoin', 'What you need')}</label><textarea class="champ" id={`${id}-besoin`} name="besoin" rows="5"></textarea>
-      <input type="hidden" name="estimation" />
-      <div class="mt-4 rounded-md border border-bord p-4 text-base" data-jointe hidden><b class="font-semibold">{t('Estimation jointe', 'Estimate attached')}</b><p class="whitespace-pre-line text-doux" data-jointe-texte></p></div>
     </>
   ) : (
     <>

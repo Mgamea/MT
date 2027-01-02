@@ -3,17 +3,12 @@ slug: "depannage-sur-place"
 code: "os"
 titre: "Dépannage sur place"
 resume: "Quand il faut quelqu’un sur place."
-ordre: 6
-groupe: "ti"
+ordre: 7
+groupe: "support"
 photo: "os"
-prix: 45
-unite: "l’heure, minimum 1 h"
-pas: 1
-deplacement: true
-note: "Minimum 1 heure."
 grand_titre: "Un technicien chez vous ou à votre bureau, à Winnipeg."
 intro: "Certains problèmes demandent d’être sur place : un poste qui ne démarre plus, un câble, une imprimante partagée."
-description: "Un technicien certifié vient chez vous ou à votre bureau à Winnipeg. 45 $ l’heure, plus 10 $ de déplacement par visite."
+description: "Un technicien certifié vient chez vous ou à votre bureau à Winnipeg. Les modalités de la visite figurent dans votre devis."
 inclus:
   - "Diagnostic sur place"
   - "Réparation et réglage des postes"

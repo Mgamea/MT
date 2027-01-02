@@ -10,7 +10,7 @@ enjeux:
   - titre: "Le travail à plusieurs"
     texte: "Un partage clair, avec les versions d’hier faciles à retrouver."
   - titre: "Le bon ordinateur"
-    texte: "Nous vous aidons à choisir selon vos logiciels. Nous n’en vendons pas."
+    texte: "Nous vous aidons à choisir selon vos logiciels."
 services:
   - "serveurs-infonuagique"
   - "installation-de-postes"

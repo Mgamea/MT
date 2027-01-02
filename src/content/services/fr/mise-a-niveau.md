@@ -3,15 +3,11 @@ slug: "mise-a-niveau"
 code: "mn"
 titre: "Mise à niveau d’un ordinateur"
 resume: "Redonner de la vitesse avant de remplacer."
-ordre: 14
-groupe: "materiel"
+ordre: 5
+groupe: "reparation"
 photo: "mn"
-unite: "Sur devis"
-pas: 1
-deplacement: false
-note: "Le prix de la pièce est écrit dans votre devis."
 grand_titre: "Un ordinateur lent n’est pas toujours un ordinateur fini."
-intro: "Nous vérifions d’abord si une mise à niveau vaut la peine. Si ce n’est pas le cas, nous vous le disons."
+intro: "Mémoire, disque ou système : nous vérifions ce qui fera vraiment une différence."
 description: "Mise à niveau d’ordinateurs et de portables à Winnipeg : mémoire, disque et système. Devis écrit avant le travail."
 inclus:
   - "Un avis honnête : améliorer ou remplacer"

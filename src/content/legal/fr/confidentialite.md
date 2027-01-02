@@ -2,12 +2,12 @@
 slug: "confidentialite"
 titre: "Confidentialité"
 description: "Ce que le site de MougaTech Solutions fait de vos renseignements : ce que nous recevons, pourquoi, et comment les faire corriger ou supprimer."
-date: "Mise à jour : 31 décembre 2026"
+date: "Mise à jour : 2 janvier 2027"
 ---
 
 ## Ce que nous recevons
 
-Quand vous nous écrivez : votre nom, votre courriel, votre téléphone si vous le donnez, votre message et l’estimation que vous avez faite. Nous ne demandons jamais de mot de passe ni de numéro de carte sur ce site.
+Quand vous nous écrivez : votre nom, votre courriel, votre téléphone si vous le donnez, et votre message. Nous ne demandons jamais de mot de passe ni de numéro de carte sur ce site.
 
 ## À quoi ça sert
 
@@ -15,7 +15,7 @@ Quand vous nous écrivez : votre nom, votre courriel, votre téléphone si vous 
 
 ## Ce qui reste dans votre navigateur
 
-Votre estimation est gardée dans votre onglet pour vous suivre d’une page à l’autre. Elle s’efface quand vous le fermez. Le site n’utilise ni publicité ni outil de suivi.
+Si vous transmettez une question depuis l’assistant, elle est gardée dans votre onglet le temps d’ouvrir le formulaire. Le site n’utilise ni publicité ni outil de suivi.
 
 ## L’assistant
 

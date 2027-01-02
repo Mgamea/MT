@@ -17,7 +17,7 @@ services:
   - "serveurs-infonuagique"
 faq:
   - question: "Do you help prepare for an audit?"
-    reponse: "Yes, for the technical part: access list, backups, updates. Legal or compliance advice belongs to your adviser."
+    reponse: "Yes, for the technical part: access list, backups and updates. We work alongside your compliance adviser."
 ---
 
 We first look at how your team works. Tools come after.

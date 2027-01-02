@@ -17,7 +17,7 @@ services:
   - "serveurs-infonuagique"
 faq:
   - question: "Aidez-vous à préparer une vérification ?"
-    reponse: "Oui, pour la partie technique : liste des accès, sauvegardes, mises à jour. L’avis juridique ou de conformité revient à votre conseiller."
+    reponse: "Oui, pour la partie technique : liste des accès, sauvegardes et mises à jour. Nous travaillons avec votre conseiller en conformité."
 ---
 
 Nous regardons d’abord comment votre équipe travaille. Les outils viennent après.

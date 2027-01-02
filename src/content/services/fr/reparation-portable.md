@@ -6,10 +6,6 @@ resume: "Écran, batterie, clavier, charge ou surchauffe."
 ordre: 3
 groupe: "reparation"
 photo: "port"
-unite: "Sur devis"
-pas: 1
-deplacement: false
-note: "Vous recevez un devis écrit avant toute réparation. Le prix de la pièce y est indiqué."
 grand_titre: "Un portable qui flanche n’est pas forcément perdu."
 intro: "Écran noir, clavier muet, batterie à plat : nous cherchons la cause, puis vous choisissez."
 description: "Réparation d’ordinateurs portables à Winnipeg, en français et en anglais. Devis écrit avant toute réparation."
@@ -18,7 +14,6 @@ inclus:
   - "Batterie qui ne tient plus"
   - "Clavier ou prise de charge"
   - "Surchauffe et bruit"
-exclusion: "Nous ne réparons pas les Mac."
 lies:
   - "mise-a-niveau"
   - "sauvegarde"

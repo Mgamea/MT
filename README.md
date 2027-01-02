@@ -21,7 +21,7 @@ Tout est dans `src/data/site.config.json`, au bloc `contact` :
 | Je veux changer… | Fichier |
 |---|---|
 | Téléphones, courriel, heures, zones, étapes de la consultation, texte des boutons, certificats, réseaux sociaux | `src/data/site.config.json` |
-| Un service et son prix | `src/content/services/fr/` et `/en/` |
+| Un service | `src/content/services/fr/` et `/en/` |
 | Particuliers, PME, un secteur | `src/content/segments/…` |
 | Une question, un témoignage, une étude de cas, une page légale | `src/content/faq/`, `temoignages/`, `etudes-de-cas/`, `legal/` |
 | Les textes de l'accueil | le haut de `src/pages/[lang]/index.astro` |
@@ -30,8 +30,9 @@ Tout est dans `src/data/site.config.json`, au bloc `contact` :
 | Les couleurs | le bloc `@theme` de `src/styles/global.css` |
 
 - Un même contenu garde **le même nom de fichier** dans `fr/` et `en/`. Seul `slug`, la fin de l'adresse, peut changer.
-- `groupe` place un service dans un pôle du menu : `reparation`, `ti`, `logiciels`, `conseil` ou `materiel`.
-- **Changer un prix :** modifiez `prix` dans les deux langues, ainsi que `description` si le prix y est écrit. Sans `prix`, le site affiche « Sur devis ».
+- `groupe` place un service dans un pôle du menu : `reparation`, `support`, `reseau`, `logiciels` ou `conseil`.
+- **Aucun prix sur le site :** la règle du devis et les trois types de demande sont dans `regle_devis` et `formules` de `site.config.json`.
+- **Ton :** le site parle seulement de ce que MougaTech prend en charge. Les deux langues disent la même chose.
 - **Premier témoignage :** remplacez un fichier `temoignages/…/exemple-*.md` par les vrais mots du client, avec son accord écrit, et enlevez `exemple: true`. Même chose pour les études de cas.
 
 ## Commandes

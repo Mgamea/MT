@@ -4,4 +4,4 @@ ordre: 5
 accueil: true
 ---
 
-Both. Remotely when possible: it is faster and there is no travel to pay. For a cable, a network or a computer that won’t start, we come to you. Travel is $10 per visit in Winnipeg. Elsewhere in Manitoba, the price is written in your quote.
+Both. Remote support comes first whenever possible, because it is often the fastest. For a cable, a network or a computer that won’t start, we come to you. The terms are then written in your quote, by area.

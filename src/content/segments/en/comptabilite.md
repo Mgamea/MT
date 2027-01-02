@@ -16,8 +16,8 @@ services:
   - "serveurs-infonuagique"
   - "depannage-a-distance"
 faq:
-  - question: "Can you help in the evening at tax time?"
-    reponse: "We work Monday to Friday, 8 a.m. to 6 p.m. Write to us before the season: we check your computers and backups so the evening emergency doesn’t happen."
+  - question: "How do we get ready for tax season?"
+    reponse: "Write to us before the season: we check your computers, access and backups while things are still calm."
 ---
 
 We first look at how your team works. Tools come after.

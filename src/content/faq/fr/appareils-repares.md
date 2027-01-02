@@ -4,6 +4,6 @@ ordre: 3
 accueil: true
 ---
 
-Les téléphones, les tablettes, les ordinateurs portables et les ordinateurs fixes. Nous ne réparons ni les iPhone ni les Mac.
+Les téléphones, les tablettes, les ordinateurs portables et les ordinateurs fixes.
 
-Pour nous remettre un appareil, communiquez avec nous : nous convenons ensemble du lieu et du moment. Le devis écrit vient avant la réparation.
+Donnez-nous la marque, le modèle et le problème : nous vous confirmons la prise en charge et préparons votre devis. Nous convenons ensuite du lieu et du moment pour nous remettre l’appareil.

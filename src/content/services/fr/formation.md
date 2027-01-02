@@ -3,17 +3,12 @@ slug: "formation"
 code: "tr"
 titre: "Formation de votre équipe"
 resume: "En français ou en anglais, sur vos propres outils."
-ordre: 11
+ordre: 13
 groupe: "logiciels"
 photo: "tr"
-prix: 45
-unite: "l’heure"
-pas: 1
-deplacement: false
-note: "Prix pour le groupe, pas par personne."
 grand_titre: "Votre équipe à l’aise avec ses outils."
 intro: "Une formation en français ou en anglais, sur les logiciels que vous utilisez vraiment, Moodle compris."
-description: "Formation de votre équipe en français ou en anglais, sur vos propres outils. 45 $ l’heure pour tout le groupe."
+description: "Formation de votre équipe en français ou en anglais, sur vos propres outils, à Winnipeg ou à distance."
 inclus:
   - "Un programme adapté à votre équipe"
   - "Des exercices sur vos propres outils"

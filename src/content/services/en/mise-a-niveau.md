@@ -3,15 +3,11 @@ slug: "upgrades"
 code: "mn"
 titre: "Computer upgrade"
 resume: "Get the speed back before you replace it."
-ordre: 14
-groupe: "materiel"
+ordre: 5
+groupe: "reparation"
 photo: "mn"
-unite: "By quote"
-pas: 1
-deplacement: false
-note: "The price of the part is written in your quote."
 grand_titre: "A slow computer isn’t always a dead computer."
-intro: "We first check whether an upgrade is worth it. If it isn’t, we tell you."
+intro: "Memory, drive or operating system: we check what will really make a difference."
 description: "Computer and laptop upgrades in Winnipeg: memory, drive and operating system. A written quote before the work."
 inclus:
   - "An honest opinion: upgrade or replace"

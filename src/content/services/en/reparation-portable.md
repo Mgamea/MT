@@ -6,10 +6,6 @@ resume: "Screen, battery, keyboard, charging or overheating."
 ordre: 3
 groupe: "reparation"
 photo: "port"
-unite: "By quote"
-pas: 1
-deplacement: false
-note: "You get a written quote before any repair. It includes the price of the part."
 grand_titre: "A failing laptop isn’t necessarily lost."
 intro: "Black screen, dead keys, flat battery: we look for the cause, then you choose."
 description: "Laptop repair in Winnipeg, in English and French. A written quote before any repair."
@@ -18,7 +14,6 @@ inclus:
   - "Battery that no longer lasts"
   - "Keyboard or charging port"
   - "Overheating and noise"
-exclusion: "We don’t repair Macs."
 lies:
   - "mise-a-niveau"
   - "sauvegarde"

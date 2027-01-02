@@ -1,30 +1,24 @@
 ---
 slug: "conditions"
 titre: "Conditions"
-description: "Les règles simples du site de MougaTech Solutions : prix affichés, devis, déplacement et matériel."
-date: "Mise à jour : 31 décembre 2026"
+description: "Les règles simples du site de MougaTech Solutions : devis, interventions, pièces et réponses."
+date: "Mise à jour : 2 janvier 2027"
 ---
-
-## Les prix affichés
-
-Ce sont des estimations en dollars canadiens. Votre devis écrit donne le prix final. Aucune TPS n’est ajoutée pour le moment.
 
 ## Le devis
 
-Le travail commence seulement après votre accord. Si le besoin change en cours de route, nous vous donnons le nouveau prix avant de continuer.
+Un devis écrit vous est remis avant toute intervention, sans contrat obligatoire pour une demande ponctuelle. Le support à distance est privilégié dès que possible ; lorsqu’une intervention sur place est nécessaire, les modalités figurent directement dans votre devis selon votre secteur.
 
-## Le déplacement
+Si le besoin change en cours de route, vous recevez un devis mis à jour avant la suite.
 
-10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre devis.
+## Les pièces et les licences
 
-## Le matériel et les licences
+Les pièces et les licences nécessaires sont indiquées dans votre devis. Leur garantie est celle du fabricant ou de l’éditeur.
 
-Nous n’en vendons pas. Vous les achetez où vous voulez, et leur garantie dépend du vendeur ou du fabricant.
+## Horaires et réponses
 
-## Les réponses
-
-Nous répondons en 2 heures ouvrables, du lundi au vendredi, de 8 h à 18 h. Nous n’offrons pas de service d’urgence 24/7.
+{{horaires_et_delai}}
 
 ## L’assistant et les conseils du site
 
-Ils donnent une information générale. Seule votre devis écrit nous engage.
+Ils donnent une information générale. Seul votre devis écrit nous engage.

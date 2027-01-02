@@ -3,17 +3,12 @@ slug: "sauvegarde-de-donnees"
 code: "sv"
 titre: "Sauvegarde de données"
 resume: "Une copie sûre de vos photos, dossiers et courriels."
-ordre: 7
-groupe: "ti"
+ordre: 8
+groupe: "reseau"
 photo: "sv"
-prix: 49
-unite: "l’heure"
-pas: 1
-deplacement: false
-note: "Disque et abonnement de stockage non compris."
 grand_titre: "Vos fichiers ont une copie, même le jour où l’appareil lâche."
 intro: "Nous mettons la sauvegarde en place, puis nous essayons de récupérer un fichier avec vous."
-description: "Mise en place et essai de vos sauvegardes à Winnipeg, à la maison ou au bureau. 49 $ l’heure, avec un devis écrit."
+description: "Mise en place et essai de vos sauvegardes à Winnipeg, à la maison ou au bureau, avec un devis écrit."
 inclus:
   - "Le choix de ce qu’il faut garder"
   - "Une copie hors de la maison ou du bureau"

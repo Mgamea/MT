@@ -3,17 +3,12 @@ slug: "servers-cloud"
 code: "pj"
 titre: "Server, network or cloud"
 resume: "Setup, migration and backups."
-ordre: 9
-groupe: "ti"
+ordre: 10
+groupe: "reseau"
 photo: "pj"
-prix: 49
-unite: "an hour"
-pas: 1
-deplacement: false
-note: "Every project starts with a written quote."
 grand_titre: "Your servers and data, set up right."
 intro: "Server setup and seamless moves to Azure, AWS or Google Cloud."
-description: "Servers, networks and moves to Azure, AWS or Google Cloud for Winnipeg businesses. $49 an hour, with a written quote."
+description: "Servers, networks and moves to Azure, AWS or Google Cloud for Winnipeg businesses, with a written quote."
 inclus:
   - "A written plan before we start"
   - "Servers, accounts and shared folders"

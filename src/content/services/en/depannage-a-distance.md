@@ -3,17 +3,12 @@ slug: "remote-support"
 code: "rm"
 titre: "Remote support"
 resume: "A slow computer, stuck email, a silent printer."
-ordre: 5
-groupe: "ti"
+ordre: 6
+groupe: "support"
 photo: "rm"
-prix: 25
-unite: "an hour"
-pas: 0.5
-deplacement: false
-note: "Billed by the half hour. No travel fee."
 grand_titre: "Computer trouble, fixed without a visit."
 intro: "We connect to your computer with your permission, and you see everything that happens on the screen."
-description: "A certified technician fixes your problem remotely, in English or French. $25 an hour, billed by the half hour."
+description: "A certified technician fixes your problem remotely, in English or French, in Winnipeg and across Manitoba."
 inclus:
   - "Diagnosis and repair"
   - "Email, accounts and passwords"

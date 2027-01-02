@@ -10,7 +10,7 @@ enjeux:
   - titre: "Working together"
     texte: "A clear shared folder, with yesterday’s versions easy to find."
   - titre: "The right computer"
-    texte: "We help you choose based on your software. We don’t sell any."
+    texte: "We help you choose based on your software."
 services:
   - "serveurs-infonuagique"
   - "installation-de-postes"

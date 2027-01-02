@@ -4,6 +4,6 @@ ordre: 3
 accueil: true
 ---
 
-Phones, tablets, laptops and desktop computers. We don’t repair iPhones or Macs.
+Phones, tablets, laptops and desktop computers.
 
-To get a device to us, contact us and we agree on a place and time. The written quote comes before the repair.
+Tell us the brand, the model and the problem: we confirm we can take it on and prepare your quote. We then agree on a place and time to get the device to us.

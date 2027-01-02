@@ -2,12 +2,12 @@
 slug: "privacy"
 titre: "Privacy"
 description: "What the MougaTech Solutions website does with your information: what we receive, why, and how to have it corrected or deleted."
-date: "Updated: December 31, 2026"
+date: "Updated: January 2, 2027"
 ---
 
 ## What we receive
 
-When you write to us: your name, your email, your phone number if you give it, your message and the estimate you made. We never ask for a password or card number on this site.
+When you write to us: your name, your email, your phone number if you give it and your message. We never ask for a password or card number on this site.
 
 ## What it is for
 
@@ -15,7 +15,7 @@ To answer your request and prepare your quote. We don’t sell your information 
 
 ## What stays in your browser
 
-Your estimate is kept in your tab so it follows you from page to page. It is erased when you close the tab. The site uses no advertising and no tracking tool.
+If you pass on a question from the assistant, it is kept in your tab until the form opens. The site uses no advertising and no tracking tool.
 
 ## The assistant
 

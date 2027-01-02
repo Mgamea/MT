@@ -3,17 +3,12 @@ slug: "on-site-support"
 code: "os"
 titre: "On-site support"
 resume: "When you need someone there."
-ordre: 6
-groupe: "ti"
+ordre: 7
+groupe: "support"
 photo: "os"
-prix: 45
-unite: "an hour, 1 h minimum"
-pas: 1
-deplacement: true
-note: "1 hour minimum."
 grand_titre: "A technician at your home or office in Winnipeg."
 intro: "Some problems need someone there: a computer that won’t start, a cable, a shared printer."
-description: "A certified technician comes to your home or office in Winnipeg. $45 an hour, plus $10 travel per visit."
+description: "A certified technician comes to your home or office in Winnipeg. The terms of the visit are written in your quote."
 inclus:
   - "On-site diagnosis"
   - "Computer repair and setup"

@@ -4,4 +4,4 @@ ordre: 5
 accueil: true
 ---
 
-Les deux. À distance quand c’est possible : c’est plus rapide et il n’y a pas de déplacement à payer. Pour un câble, un réseau ou un ordinateur qui ne démarre plus, nous nous déplaçons. La visite coûte 10 $ de déplacement à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre devis.
+Les deux. Le support à distance est privilégié dès que possible, car c’est souvent le plus rapide. Pour un câble, un réseau ou un ordinateur qui ne démarre plus, nous venons sur place. Les modalités figurent alors dans votre devis, selon votre secteur.

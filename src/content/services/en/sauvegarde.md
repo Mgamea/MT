@@ -3,17 +3,12 @@ slug: "data-backup"
 code: "sv"
 titre: "Data backup"
 resume: "A safe copy of your photos, files and email."
-ordre: 7
-groupe: "ti"
+ordre: 8
+groupe: "reseau"
 photo: "sv"
-prix: 49
-unite: "an hour"
-pas: 1
-deplacement: false
-note: "Drive and storage subscription not included."
 grand_titre: "Your files have a copy, even the day the device fails."
 intro: "We set up the backup, then try to recover a file with you."
-description: "Backup setup and testing in Winnipeg, at home or at the office. $49 an hour, with a written quote."
+description: "Backup setup and testing in Winnipeg, at home or at the office, with a written quote."
 inclus:
   - "Choosing what needs to be kept"
   - "A copy away from home or the office"

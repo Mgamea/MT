@@ -2,19 +2,13 @@
 slug: "reseau-wifi"
 code: "wf"
 titre: "Installation du Wi-Fi"
-resume: "Pose et réglage, points d’accès non compris."
-ordre: 8
-groupe: "ti"
+resume: "Pose, réglage et test du signal dans chaque pièce."
+ordre: 9
+groupe: "reseau"
 photo: "wf"
-prix: 59
-prix_premier: 149
-unite: "1er point d’accès, puis 59 $"
-pas: 1
-deplacement: true
-note: "Installation comprise. Points d’accès et câblage dans les murs non compris."
 grand_titre: "Un Wi-Fi qui tient partout, à la maison comme au bureau."
-intro: "Installation et réglage de votre réseau, avec les points d’accès que vous avez déjà ou ceux que vous achetez."
-description: "Un Wi-Fi fiable dans toute la maison ou tout le bureau, à Winnipeg : 149 $ le premier point d’accès, 59 $ par point d’accès de plus."
+intro: "Installation et réglage de votre réseau, adaptés à votre maison ou à votre bureau."
+description: "Un Wi-Fi fiable dans toute la maison ou tout le bureau, à Winnipeg. Installation, réglage et test, avec un devis écrit."
 inclus:
   - "Choix de l’emplacement des points d’accès"
   - "Pose, branchement et réglage"

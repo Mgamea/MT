@@ -14,7 +14,7 @@ const reseaux = Object.entries(site.reseaux_sociaux).filter(([, u]) => sur(u));
   <div class="cadre grid gap-12 py-16 lg:grid-cols-[1.1fr_2.4fr]">
     <div>
       <img src="/images/logo-fond-sombre.svg" alt={site.marque} width="856" height="180" class="h-auto w-52" loading="lazy" /><p class="mt-4 text-doux">{dit(site.slogan, lang)}</p>
-      <address class="mt-6 text-base leading-relaxed text-doux not-italic">{visible(contact.adresse) && <>{contact.adresse}<br /></>}{contact.zone_locale} {contact.code_postal}<br />{dit(contact.horaires, lang)}</address>
+      <address class="mt-6 text-base leading-relaxed text-doux not-italic">{visible(contact.adresse) && <>{contact.adresse}<br /></>}{contact.zone_locale} {contact.code_postal}<br />{dit(site.horaires_et_delai, lang)}</address>
       <p class="mt-4 text-base">{telephones(lang).map((n) => <Tel n={n} class="block py-1" />)}<a class="block py-1 hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a><a class="block py-1 hover:underline" href={site.domaine}>{new URL(site.domaine).host}</a></p>
     </div>
     <nav class="grid grid-cols-2 gap-8 md:grid-cols-4" aria-label={t('Liens rapides', 'Quick links')}>

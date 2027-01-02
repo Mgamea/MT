@@ -8,11 +8,11 @@ const charger = async () => { D ??= await fetch(`/assistant/${lang}.json`).then(
 
 const topics = [
   ['hacked', /pirat|hacke|hacked|ransom|rancon|arnaqu|scam|fraud|virus.*(argent|banque|money|bank)/],
-  ['apple', /iphone|\b(i?mac|macbook)s?\b.*(repar|repair|\bfix|ecran|screen|batter|clavier|keyboard|charg|casse|broken|allume|demarre|start|turn on)|(repar|repair|\bfix|ecran|screen|batter|clavier|keyboard|charg|casse|broken).*\b(i?mac|macbook)s?\b/],
+  ['modele', /iphone|\b(i?mac|macbook)s?\b.*(repar|repair|\bfix|ecran|screen|batter|clavier|keyboard|charg|casse|broken|allume|demarre|start|turn on)|(repar|repair|\bfix|ecran|screen|batter|clavier|keyboard|charg|casse|broken).*\b(i?mac|macbook)s?\b/],
   ['repair', /(telephone|cellulaire|\bcell|\bphones?\b|android|samsung|tablet|ipad)|(ecran|screen|batterie|battery|clavier|keyboard|charg).*(casse|broken|crack|fissur|noir|black|port|plus|won t|dead|faible|weak|remplac|replac)|(casse|broken|crack|fissur|remplac|replac).*(ecran|screen|batterie|battery|clavier|keyboard)|repar(er|ez|ation)|\brepairs?\b/],
   ['free', /bilan|consultation|diagnostic gratuit|checkup|check up|gratuit|\bfree\b/],
   ['travel', /deplacement|travel|kilomet|frais de route/],
-  ['tax', /\btaxe?s?\b|\btps\b|\btvd\b|\bgst\b|\brst\b|\bpst\b/],
+  ['prices', /\btaxe?s?\b|\btps\b|\btvd\b|\bgst\b|\brst\b|\bpst\b|contrat|contract/],
   ['hours', /24 ?\/ ?7|24h|horaire|heures? d ouverture|ouvert|\bhours\b|\bopen\b|week ?end|fin de semaine|samedi|dimanche|saturday|sunday|\bdelai|response time|how fast|combien de temps/],
   ['hardware', /materiel|hardware|(vend|sell|achet|\bbuy).*(ordinateur|computer|laptop|portable|imprimante|printer|routeur|router|borne|point d acces)/],
   ['language', /anglais|francais|english|french|bilingu/],
@@ -53,28 +53,25 @@ const phones = () => D.telephones.filter((x) => x[2]).map(([n, v, href]) => [`${
 function service(k) {
   const s = D.services.find((x) => x.code === k);
   say(s.ligne);
-  if (!s.prix) return choices([[c.request, `${D.urls.prix}?service=${k}`], [c.see, s.url], [c.more, menu]]);
-  choices([[c.add, () => {
-    try { const q = JSON.parse(sessionStorage.getItem('mt-devis') || '{}'); if (!q[k]) q[k] = 1; sessionStorage.setItem('mt-devis', JSON.stringify(q)); } catch {}
-    document.dispatchEvent(new CustomEvent('mt-ajout'));
-    say(c.added); choices([[c.request, D.urls.prix], [c.more, menu]]);
-  }], [c.see, s.url], [c.more, menu]]);
+  choices([[c.request, `${D.urls.prix}?service=${k}`], [c.see, s.url], [c.more, menu]]);
 }
 function answer(k) {
-  if (k === 'prices') { say(c.pick); return choices([...D.services.filter((x) => x.groupe !== 'reparation').map((x) => [x.nom, () => service(x.code)]), [c.repairMenu, () => answer('repair')]]); }
+  if (k === 'prices') { say(c.prices); return choices([[c.request, `${D.urls.prix}#demande`], [c.start[2][1], D.urls.rdv], [c.services, () => answer('services')], [c.more, menu]]); }
+  if (k === 'services') { say(c.pick); return choices([...D.services.filter((x) => x.groupe !== 'reparation').map((x) => [x.nom, () => service(x.code)]), [c.repairMenu, () => answer('repair')]]); }
   if (k === 'broken') { say(c.broken); return choices([...D.services.filter((x) => ['rm', 'os'].includes(x.code)).map((x) => [x.nom, () => service(x.code)]), [c.repairMenu, () => answer('repair')]]); }
   if (k === 'free') { say(c.free); return choices([[c.start[2][1], D.urls.rdv], [c.more, menu]]); }
   if (k === 'repair') { say(c.repair); return choices([...D.services.filter((x) => x.groupe === 'reparation').map((x) => [x.nom, () => service(x.code)]), [c.more, menu]]); }
   say(c[k]);
-  if (k === 'contact' || k === 'hacked') return choices([...phones(), [c.writeUs, `${D.urls.prix}#demande`], [c.more, menu]]);
+  if (k === 'contact' || k === 'hacked' || k === 'modele') return choices([...phones(), [c.writeUs, `${D.urls.prix}#demande`], [c.more, menu]]);
   return menu();
 }
 function reply(text) {
   const p = plain(text);
   const topic = /numero|phone number|votre telephone|your phone/.test(p) ? topics.find(([k]) => k === 'contact') : topics.find(([, r]) => r.test(p)), kind = kinds.find(([, r]) => r.test(p));
   if (topic) return answer(topic[0]);
+  if (/prix|tarif|combien|cout|price|\bcost|how much|\brate|devis|quote/.test(p)) return answer('prices');
   if (kind) return service(kind[0]);
-  if (/prix|tarif|combien|cout|price|\bcost|how much|\brate|devis|quote|service/.test(p)) return answer('prices');
+  if (/service/.test(p)) return answer('services');
   if (/merci|thank/.test(p)) { say(c.thanks); return menu(); }
   if (/^\W*(bonjour|bonsoir|salut|allo|hello|hi|hey|good (morning|afternoon))\W*$/.test(p)) { say(c.hello); return menu(); }
   say(c.unknown);

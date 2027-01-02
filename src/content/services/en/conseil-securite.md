@@ -1,19 +1,14 @@
 ---
 slug: "consulting-security"
 code: "cs"
-titre: "Consulting and security"
+titre: "IT consulting and access security"
 resume: "Take stock before you buy or change."
-ordre: 12
+ordre: 14
 groupe: "conseil"
 photo: "cs"
-prix: 45
-unite: "an hour"
-pas: 1
-deplacement: false
-note: "Remotely or on site."
-grand_titre: "Clear advice, with nothing to sell you."
-intro: "We don’t sell hardware. Our advice is only about what is useful to you."
-description: "Independent advice on your technology and security in Winnipeg. $45 an hour, with no hardware to sell you."
+grand_titre: "Clear advice before you decide."
+intro: "We look at your access, backups and plans, then tell you where to start."
+description: "IT consulting and access security in Winnipeg: clear advice on your technology, with a written quote."
 inclus:
   - "A check of accounts and passwords"
   - "A check of your backups"

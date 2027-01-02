@@ -6,12 +6,8 @@ resume: "Vitre cassée, batterie faible, démarrage bloqué."
 ordre: 2
 groupe: "reparation"
 photo: "tab"
-unite: "Sur devis"
-pas: 1
-deplacement: false
-note: "Vous recevez un devis écrit avant toute réparation. Le prix de la pièce y est indiqué."
 grand_titre: "Votre tablette mérite peut-être une deuxième chance."
-intro: "Nous regardons si la réparation vaut son prix, et nous vous le disons franchement."
+intro: "Nous regardons ce que la réparation demande, et nous vous le disons franchement."
 description: "Réparation de tablettes à Winnipeg, en français et en anglais. Devis écrit avant toute réparation."
 inclus:
   - "Vitre ou écran cassé"

@@ -4,4 +4,4 @@ ordre: 2
 accueil: true
 ---
 
-Pas forcément. Souvent, un nettoyage, plus de mémoire ou un disque plus rapide suffisent. Nous vérifions d’abord, et nous vous disons si l’argent serait mieux placé dans un nouvel appareil. Nous n’en vendons pas, donc notre avis reste libre.
+Pas forcément. Souvent, un nettoyage, plus de mémoire ou un disque plus rapide suffisent. Nous vérifions d’abord, puis nous vous disons ce qui en vaut vraiment la peine.

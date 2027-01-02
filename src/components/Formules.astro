@@ -1,0 +1,7 @@
+---
+// Les trois types de demande et la règle du devis, écrits dans site.config.json.
+import { site, dit, type Lang } from '../lib/site';
+const { lang } = Astro.props as { lang: Lang };
+---
+<ul class="grid gap-6 lg:grid-cols-3">{site.formules.map((f) => <li class="rounded-lg bg-carte p-7 md:p-8"><h3 class="t3">{dit(f.titre, lang)}</h3><p class="mt-3 text-doux">{dit(f.texte, lang)}</p></li>)}</ul>
+<p class="mt-8 max-w-[68ch] text-doux">{dit(site.regle_devis, lang)}</p>

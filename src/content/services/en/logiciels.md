@@ -3,13 +3,9 @@ slug: "software-setup"
 code: "log"
 titre: "Software installation and setup"
 resume: "Your programs installed, set up and explained."
-ordre: 10
+ordre: 11
 groupe: "logiciels"
 photo: "log"
-unite: "By quote"
-pas: 1
-deplacement: false
-note: "Licences not included. You buy them where you like."
 grand_titre: "Software that does what you expect."
 intro: "We set up your programs around the way you work, not the factory settings."
 description: "Software installation, setup and transfer in Winnipeg, for homes and small businesses. A written quote before the work."

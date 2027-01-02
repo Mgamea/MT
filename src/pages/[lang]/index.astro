@@ -2,7 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
 import Faq from '../../components/Faq.astro';
-import { site, contact, cta, langues, autre, dire, dit, lien, texte, faqSchema, services, segments, etudes, temoignages, questions, type Lang } from '../../lib/site';
+import Formules from '../../components/Formules.astro';
+import { site, cta, langues, autre, dire, dit, lien, texte, faqSchema, services, segments, etudes, temoignages, questions, type Lang } from '../../lib/site';
 export const getStaticPaths = () => langues.map((lang) => ({ params: { lang } }));
 
 const lang = Astro.params.lang as Lang, t = dire(lang), c = cta(lang);
@@ -12,20 +13,20 @@ const publics = (await segments(lang)).filter((s) => s.data.type === 'public');
 
 // [service, photo, résultat, texte]
 const regle: [string, string, string, string][] = t(
-  [['mise-a-niveau', 'mn', 'Un ordinateur qui suit', 'Il démarre sans vous faire attendre. S’il est trop vieux, on vous le dit avant que vous dépensiez.'],
+  [['mise-a-niveau', 'mn', 'Un ordinateur qui suit', 'Il démarre sans vous faire attendre. Nous trouvons ce qui le ralentit, puis nous le remettons en forme.'],
    ['reseau-wifi', 'wf', 'Un Wi-Fi qui tient', 'L’appel vidéo ne coupe plus, même dans la pièce du fond.'],
    ['sauvegarde', 'sv', 'Des fichiers à l’abri', 'Vos photos et vos dossiers existent ailleurs que sur un seul appareil.'],
-   ['conseil-securite', 'cs', 'Un budget sans surprise', 'Le prix est écrit avant le travail, et personne ne vous pousse à acheter.']],
-  [['mise-a-niveau', 'mn', 'A computer that keeps up', 'It starts without making you wait. If it is too old, we tell you before you spend.'],
+   ['conseil-securite', 'cs', 'Des accès bien gardés', 'Les bonnes personnes entrent, les anciens comptes sont fermés.']],
+  [['mise-a-niveau', 'mn', 'A computer that keeps up', 'It starts without making you wait. We find what slows it down, then get it back in shape.'],
    ['reseau-wifi', 'wf', 'Wi-Fi that holds', 'Video calls stop dropping, even in the back room.'],
    ['sauvegarde', 'sv', 'Files kept safe', 'Your photos and folders exist somewhere other than one device.'],
-   ['conseil-securite', 'cs', 'A budget with no surprises', 'The price is written before the work, and nobody pushes you to buy.']]);
+   ['conseil-securite', 'cs', 'Access well guarded', 'The right people get in, and old accounts are closed.']]);
 const methode = t(
   [['Écouter et diagnostiquer', 'Vous racontez ce qui se passe. Nous cherchons la cause, pas seulement le symptôme.'], ['Configurer et sécuriser', 'Nous faisons le travail prévu au devis, puis nous vérifions les accès et les sauvegardes.'], ['Accompagner dans la durée', 'Vous gardez un résumé écrit, et la même personne répond la prochaine fois.']],
   [['Listen and diagnose', 'You tell us what is happening. We look for the cause, not just the symptom.'], ['Set up and secure', 'We do the work in the quote, then check your access and backups.'], ['Stay by your side', 'You keep a written summary, and the same person answers next time.']]);
 const engagements = t(
-  [['Rien ne commence sans votre accord', 'Vous recevez un devis écrit. Si le besoin change en route, le nouveau prix vient avant la suite.'], ['Une seule personne', 'Celle qui vous répond est celle qui fait le travail.'], ['Pas de matériel à vendre', 'Nous n’avons rien à gagner sur ce que vous achetez.'], ['Pas de contrat obligatoire', 'Un problème réglé, une facture, et vous restez libre.']],
-  [['Nothing starts until you agree', 'You get a written quote. If the need changes along the way, the new price comes before the next step.'], ['One person', 'Whoever answers you is the one who does the work.'], ['No hardware to sell', 'We gain nothing from what you buy.'], ['No contract required', 'One problem fixed, one invoice, and you stay free.']]);
+  [['Rien ne commence sans votre accord', 'Vous recevez un devis écrit. Si le besoin change en route, il est mis à jour avant la suite.'], ['Une seule personne', 'Celle qui vous répond est celle qui fait le travail.'], ['À distance d’abord', 'C’est souvent le plus rapide. Nous venons sur place quand il le faut.'], ['Sans contrat obligatoire', 'Pour une demande ponctuelle, votre accord sur le devis suffit.']],
+  [['Nothing starts until you agree', 'You get a written quote. If the need changes along the way, it is updated before we go on.'], ['One person', 'Whoever answers you is the one who does the work.'], ['Remote first', 'It is often the fastest. We come on site when it is needed.'], ['No contract required', 'For one-off requests, your approval of the quote is enough.']]);
 ---
 <Layout lang={lang} alt={lien(autre(lang))} titre={t('MougaTech Solutions, soutien informatique à Winnipeg', 'MougaTech Solutions, IT support in Winnipeg')} description={dit(site.description, lang)} schema={[faqSchema(faq.map((x) => ({ q: x.q, r: texte(x.md, lang) })))]}>
   <!-- Héros : le problème d'abord -->
@@ -36,7 +37,7 @@ const engagements = t(
       <h1 class="t1 max-w-[14ch]">{t('Ordinateur lent ? Fichiers disparus ? On s’en occupe.', 'Slow computer? Missing files? We’ll take it from here.')}</h1>
       <p class="mt-6 max-w-[37ch] text-xl leading-normal text-doux">{t('Une seule personne pour tous vos besoins informatiques, à la maison comme au travail. Elle répond, elle explique simplement et elle règle le problème.', 'One person for all your IT needs, at home and at work. They answer, explain things simply and fix the problem.')}</p>
       <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-orange" href={lien(lang, 'consultation')} data-rdv>{c.consultation}</a><a class="btn btn-trait" href={lien(lang, 'devis')}>{c.devis}</a></div>
-      <p class="mt-5 text-base text-doux">{t(`Réponse en ${site.delais.reponse.fr}. ${contact.horaires.fr}.`, `Reply within ${site.delais.reponse.en}. ${contact.horaires.en}`)}</p>
+      <p class="mt-5 text-base text-doux">{dit(site.horaires_et_delai, lang)}</p>
     </div>
   </section>
 
@@ -50,7 +51,7 @@ const engagements = t(
 
   <!-- Réparation -->
   <section class="bande-y bg-pied"><div class="cadre grid items-center gap-x-16 gap-y-9 lg:grid-cols-[1fr_1.5fr]">
-    <div><h2 class="t2">{t('Un appareil à réparer ?', 'Have a device to repair?')}</h2><p class="mt-4 max-w-[38ch] text-doux">{t('Choisissez votre appareil. Vous recevez un devis écrit avant toute réparation. Nous ne réparons ni les iPhone ni les Mac.', 'Choose your device. You get a written quote before any repair. We don’t repair iPhones or Macs.')}</p></div>
+    <div><h2 class="t2">{t('Un appareil à réparer ?', 'Have a device to repair?')}</h2><p class="mt-4 max-w-[38ch] text-doux">{t('Choisissez votre appareil. Vous recevez un devis écrit avant toute réparation.', 'Choose your device. You get a written quote before any repair.')}</p></div>
     <ul class="divide-y divide-trait border-y border-trait">{offre.filter((s) => s.data.groupe === 'reparation').map((s) => <li><a class="group flex items-center gap-5 py-4" href={lien(lang, 'services', s.data.slug)}><span class="block h-20 w-28 shrink-0 overflow-hidden rounded-md"><Photo nom={s.data.photo} sizes="7rem" /></span><span><b class="block text-xl leading-snug font-semibold group-hover:underline">{s.data.titre}</b><span class="mt-0.5 block text-base text-doux">{s.data.resume}</span></span></a></li>)}</ul>
   </div></section>
 
@@ -73,8 +74,11 @@ const engagements = t(
     <a class="btn btn-orange mt-12" href={lien(lang, 'consultation')} data-rdv>{c.consultation}</a>
   </div></section>
 
+  <!-- Types de demande -->
+  <section class="bande-y"><div class="cadre"><h2 class="t2 mb-9">{t('Trois façons de travailler ensemble', 'Three ways to work together')}</h2><Formules lang={lang} /></div></section>
+
   <!-- Preuve et transparence -->
-  <section class="bande-y"><div class="cadre">
+  <section class="bande-y bg-bande"><div class="cadre">
     <div class="grid items-start gap-x-16 gap-y-12 lg:grid-cols-[1.6fr_1fr]">
       <div><h2 class="t2 max-w-[20ch]">{t('Nous débutons, et nous préférons vous le dire', 'We are new, and we would rather tell you')}</h2>
         <p class="mt-5 max-w-[54ch] text-doux">{t('MougaTech est une jeune entreprise de Winnipeg, menée par un technicien certifié. Pas encore de longue liste de clients, alors voici ce que nous mettons par écrit.', 'MougaTech is a young Winnipeg business led by a certified technician. There is no long client list yet, so here is what we put in writing.')}</p>

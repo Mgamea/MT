@@ -6,10 +6,6 @@ resume: "Ne démarre plus, redémarre seul, lenteur ou virus."
 ordre: 4
 groupe: "reparation"
 photo: "ps"
-unite: "Sur devis"
-pas: 1
-deplacement: false
-note: "Vous recevez un devis écrit avant toute réparation. Le prix de la pièce y est indiqué."
 grand_titre: "Votre ordinateur refuse de démarrer ? Voyons pourquoi."
 intro: "Souvent, une seule pièce est en cause. Nous la trouvons avant de vous donner un prix."
 description: "Réparation d’ordinateurs fixes à Winnipeg, en français et en anglais. Devis écrit avant toute réparation."
@@ -18,7 +14,6 @@ inclus:
   - "Ordinateur qui s’éteint ou redémarre seul"
   - "Lenteur, virus ou Windows bloqué"
   - "Pièce défectueuse"
-exclusion: "Nous ne réparons pas les Mac."
 lies:
   - "mise-a-niveau"
   - "reparation-portable"

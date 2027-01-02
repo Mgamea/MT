@@ -3,17 +3,12 @@ slug: "serveurs-infonuagique"
 code: "pj"
 titre: "Serveur, réseau ou infonuagique"
 resume: "Mise en place, migration et sauvegardes."
-ordre: 9
-groupe: "ti"
+ordre: 10
+groupe: "reseau"
 photo: "pj"
-prix: 49
-unite: "l’heure"
-pas: 1
-deplacement: false
-note: "Chaque projet commence par un devis écrit."
 grand_titre: "Vos serveurs et vos données, bien en place."
 intro: "Mise en place de serveurs et migrations vers Azure, AWS ou Google Cloud sans interruption."
-description: "Serveurs, réseau et migration vers Azure, AWS ou Google Cloud pour les entreprises de Winnipeg. 49 $ l’heure, avec un devis écrit."
+description: "Serveurs, réseau et migration vers Azure, AWS ou Google Cloud pour les entreprises de Winnipeg, avec un devis écrit."
 inclus:
   - "Un plan écrit avant de commencer"
   - "Serveurs, comptes et partages"

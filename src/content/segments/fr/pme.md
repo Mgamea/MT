@@ -1,7 +1,7 @@
 ---
 slug: "petites-entreprises"
 titre: "Petites entreprises et PME"
-resume: "Votre équipe travaille, votre informatique suit, et vous savez ce que ça coûte."
+resume: "Votre équipe travaille, votre informatique suit, et vous savez à qui parler."
 ordre: 2
 type: "public"
 enjeux:
@@ -17,8 +17,8 @@ services:
   - "serveurs-infonuagique"
   - "conseil-securite"
 faq:
-  - question: "Faut-il signer un contrat annuel ?"
-    reponse: "Non. Vous nous appelez pour un travail précis, avec un devis écrit. Vous revenez si vous êtes satisfait."
+  - question: "Comment se passe un accompagnement récurrent ?"
+    reponse: "Nous définissons ensemble ce qui doit être suivi : postes, accès, sauvegardes, mises à jour. Le périmètre est écrit dans votre devis. Pour un besoin précis, une intervention ponctuelle suffit."
 ---
 
 Nous commençons par ce qui vous fait perdre du temps cette semaine. Le reste attend son tour, dans l’ordre que vous choisissez.

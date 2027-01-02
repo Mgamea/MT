@@ -8,7 +8,7 @@ enjeux:
   - titre: "Current drawings"
     texte: "One shared folder, opened from the office or a tablet."
   - titre: "Rough handling"
-    texte: "Broken screen or weak battery: you know the price before the repair."
+    texte: "Broken screen or weak battery: you get a quote before the repair."
   - titre: "Lost devices"
     texte: "We set up remote lock and erase before anything goes missing."
 services:
@@ -16,8 +16,8 @@ services:
   - "serveurs-infonuagique"
   - "depannage-a-distance"
 faq:
-  - question: "Do you provide Internet on a site?"
-    reponse: "No, the connection comes from your provider. We set up the Wi-Fi and your devices once it is active."
+  - question: "Can you set up Wi-Fi on a site?"
+    reponse: "Yes. As soon as your provider’s connection is active, we set up the Wi-Fi and your devices."
 ---
 
 We first look at how your team works. Tools come after.

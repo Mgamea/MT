@@ -3,17 +3,12 @@ slug: "training"
 code: "tr"
 titre: "Team training"
 resume: "In English or French, on your own tools."
-ordre: 11
+ordre: 13
 groupe: "logiciels"
 photo: "tr"
-prix: 45
-unite: "an hour"
-pas: 1
-deplacement: false
-note: "Price for the group, not per person."
 grand_titre: "A team at ease with its tools."
 intro: "Training in English or French on the software you really use, Moodle included."
-description: "Training for your team in English or French, on your own tools. $45 an hour for the whole group."
+description: "Training for your team in English or French, on your own tools, in Winnipeg or remotely."
 inclus:
   - "A program suited to your team"
   - "Exercises on your own tools"

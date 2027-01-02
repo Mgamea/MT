@@ -15,8 +15,8 @@
     "en": "Empower your ideas"
   },
   "description": {
-    "fr": "Soutien informatique pour les particuliers et les petites entreprises de Winnipeg : dépannage, logiciels, conseil et matériel. En français et en anglais, avec un devis écrit.",
-    "en": "IT support for individuals and small businesses in Winnipeg: repairs, software, advice and hardware help. In English and French, with a written quote."
+    "fr": "Réparation, support, sauvegardes, Wi-Fi, logiciels et conseil TI pour les particuliers et les petites entreprises de Winnipeg, en français et en anglais, avec un devis écrit.",
+    "en": "Repair, support, backups, Wi-Fi, software and IT consulting for individuals and small businesses in Winnipeg, in English and French, with a written quote."
   },
   "contact": {
     "tel_support": "[TEL_SUPPORT]",
@@ -37,14 +37,53 @@
       "en": "2 business hours"
     }
   },
-  "deplacement": 10,
+  "horaires_et_delai": {
+    "fr": "Du lundi au vendredi, de 8 h à 18 h. Première réponse sous 2 heures ouvrables.",
+    "en": "Monday to Friday, 8 a.m. to 6 p.m. First reply within 2 business hours."
+  },
+  "regle_devis": {
+    "fr": "Un devis écrit vous est remis avant toute intervention, sans contrat obligatoire pour une demande ponctuelle. Le support à distance est privilégié dès que possible ; lorsqu’une intervention sur place est nécessaire, les modalités figurent directement dans votre devis selon votre secteur.",
+    "en": "You receive a written quote before any work starts, with no contract required for one-off requests. Remote support comes first whenever possible; when on-site work is needed, terms are written directly into your quote by area."
+  },
+  "formules": [
+    {
+      "titre": {
+        "fr": "Consultation initiale gratuite",
+        "en": "Free initial consultation"
+      },
+      "texte": {
+        "fr": "Nous cadrons votre besoin et fixons vos priorités.",
+        "en": "We define your need and set your priorities."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Intervention ponctuelle",
+        "en": "One-off work"
+      },
+      "texte": {
+        "fr": "Une réparation, une installation ou un dépannage, avec un devis écrit au cas par cas.",
+        "en": "A repair, a setup or a fix, with a written quote for each job."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Accompagnement récurrent pour PME",
+        "en": "Ongoing support for small businesses"
+      },
+      "texte": {
+        "fr": "Un suivi régulier, avec un périmètre adapté à vos besoins.",
+        "en": "Regular follow-up, with a scope that fits your needs."
+      }
+    }
+  ],
   "zones_desservies": [
     {
       "nom": "Winnipeg",
       "slug": "winnipeg",
       "principale": true,
-      "resume_fr": "Winnipeg est notre base. Quand un problème ne se règle pas à distance, un technicien certifié vient chez vous ou à votre bureau, pour 10 $ de déplacement par visite.",
-      "resume_en": "Winnipeg is our base. When a problem can’t be fixed remotely, a certified technician comes to your home or office, for $10 travel per visit.",
+      "resume_fr": "Winnipeg est notre base. Le support à distance vient d’abord. Au besoin, un technicien certifié se rend chez vous ou à votre bureau.",
+      "resume_en": "Winnipeg is our base. Remote support comes first. When needed, a certified technician comes to your home or office.",
       "lat": 49.8951,
       "lng": -97.1384
     },
@@ -52,8 +91,8 @@
       "nom": "Brandon",
       "slug": "brandon",
       "principale": false,
-      "resume_fr": "À Brandon, l’essentiel se règle à distance, au même prix qu’à Winnipeg. Si une visite est nécessaire, son prix est écrit dans votre devis.",
-      "resume_en": "In Brandon, most problems are fixed remotely, at the same price as in Winnipeg. If a visit is needed, its price is written in your quote.",
+      "resume_fr": "À Brandon, l’essentiel se règle à distance. Si une visite est nécessaire, ses modalités figurent dans votre devis.",
+      "resume_en": "In Brandon, most problems are fixed remotely. If a visit is needed, its terms are written in your quote.",
       "lat": 49.8485,
       "lng": -99.9501
     },
@@ -61,8 +100,8 @@
       "nom": "Steinbach",
       "slug": "steinbach",
       "principale": false,
-      "resume_fr": "Pour les commerces, ateliers et bureaux de Steinbach : du soutien à distance d’abord, et des visites regroupées pour limiter le déplacement.",
-      "resume_en": "For shops, workshops and offices in Steinbach: remote support first, and grouped visits to keep travel down.",
+      "resume_fr": "Pour les maisons, commerces et ateliers de Steinbach : du support à distance d’abord, et des visites planifiées avec vous.",
+      "resume_en": "For homes, shops and workshops in Steinbach: remote support first, and visits planned with you.",
       "lat": 49.5258,
       "lng": -96.6839
     },

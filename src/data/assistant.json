@@ -8,21 +8,18 @@
     "close": "Fermer l’assistant",
     "input": "Votre question",
     "send": "Envoyer",
-    "hello": "Bonjour ! Je peux vous donner un prix, expliquer un service ou vous mettre en contact avec nous.",
-    "add": "Ajouter à mon devis",
+    "hello": "Bonjour ! Je peux expliquer un service, vous aider à demander un devis ou vous mettre en contact avec nous.",
     "see": "Voir le service",
-    "added": "C’est ajouté à votre estimation.",
     "request": "Envoyer ma demande",
     "more": "Autre question",
     "writeUs": "Écrire un message",
     "pass": "Transmettre ma question",
     "pick": "Quel service vous intéresse ?",
     "broken": "Le plus rapide est le dépannage à distance. Si l’ordinateur ne démarre plus, il faut une visite.",
-    "travel": "Le déplacement coûte 10 $ par visite à Winnipeg. Ailleurs au Manitoba, le prix est écrit dans votre devis. À distance, il n’y en a pas.",
-    "hours": "Nous travaillons du lundi au vendredi, de 8 h à 18 h, et nous répondons en 2 heures ouvrables. Nous n’offrons pas de service 24/7.",
+    "travel": "Le support à distance est privilégié dès que possible. Si une visite est nécessaire, ses modalités figurent dans votre devis, selon votre secteur.",
+    "hours": "Du lundi au vendredi, de 8 h à 18 h. Première réponse sous 2 heures ouvrables.",
     "contact": "Laissez-nous un message ou écrivez à contact@mougatechsolutions.ca. Nous répondons en 2 heures ouvrables, du lundi au vendredi.",
-    "hardware": "Nous ne vendons pas de matériel. Nous installons et configurons celui que vous avez déjà ou que vous achetez ailleurs.",
-    "tax": "Aucune TPS n’est ajoutée pour le moment. Le prix final est écrit dans votre devis.",
+    "hardware": "Nous vous aidons à choisir, à installer et à configurer votre équipement. Dites-nous ce que vous voulez en faire.",
     "area": "Nous servons Winnipeg et le reste du Manitoba. Le dépannage à distance est aussi possible.",
     "language": "Oui, nous travaillons en français et en anglais : échanges, devis et factures.",
     "who": "Le travail est fait par un technicien certifié : Google IT Support, administration Moodle, et administration système et réseau (LinkedIn).",
@@ -30,11 +27,11 @@
     "hacked": "Débranchez l’ordinateur du réseau et du Wi-Fi, ne payez rien et n’effacez rien. Écrivez-nous depuis un autre appareil. Si c’est en dehors de nos heures et que de l’argent est en jeu, appelez aussi votre banque.",
     "thanks": "Avec plaisir !",
     "unknown": "Je n’ai pas la réponse à cette question. Je peux la transmettre à une personne, qui vous répondra en 2 heures ouvrables.",
-    "repair": "Nous réparons les ordinateurs, les portables, les tablettes et les téléphones, mais pas les iPhone ni les Mac. Le prix est écrit dans un devis avant toute réparation. Communiquez avec nous pour convenir de la remise de l’appareil.",
+    "repair": "Nous réparons les téléphones, les tablettes, les ordinateurs portables et les ordinateurs fixes. Vous recevez un devis écrit avant toute réparation.",
     "start": [
       [
         "prices",
-        "Tarifs"
+        "Devis"
       ],
       [
         "broken",
@@ -50,7 +47,9 @@
       ]
     ],
     "repairMenu": "Réparer un appareil",
-    "apple": "Désolé, nous ne réparons ni les iPhone ni les Mac. Pour un autre appareil, nous pouvons vous aider."
+    "prices": "Un devis écrit vous est remis avant toute intervention, sans contrat obligatoire pour une demande ponctuelle. Le support à distance est privilégié dès que possible ; lorsqu’une intervention sur place est nécessaire, les modalités figurent directement dans votre devis selon votre secteur.",
+    "modele": "Écrivez-nous la marque, le modèle et le problème : nous vous confirmons si nous pouvons le prendre en charge.",
+    "services": "Voir les services"
   },
   "en": {
     "open": "Ask a question",
@@ -61,21 +60,18 @@
     "close": "Close the assistant",
     "input": "Your question",
     "send": "Send",
-    "hello": "Hello! I can give you a price, explain a service or put you in touch with us.",
-    "add": "Add to my quote",
+    "hello": "Hello! I can explain a service, help you ask for a quote or put you in touch with us.",
     "see": "See the service",
-    "added": "Added to your estimate.",
     "request": "Send my request",
     "more": "Another question",
     "writeUs": "Write a message",
     "pass": "Pass on my question",
     "pick": "Which service are you interested in?",
     "broken": "Remote support is the fastest. If the computer won’t start, it needs a visit.",
-    "travel": "Travel is $10 per visit in Winnipeg. Elsewhere in Manitoba, the price is written in your quote. Remote work has no travel fee.",
-    "hours": "We work Monday to Friday, 8 a.m. to 6 p.m., and reply within 2 business hours. We don’t offer 24/7 service.",
+    "travel": "Remote support comes first whenever possible. If a visit is needed, its terms are written in your quote, by area.",
+    "hours": "Monday to Friday, 8 a.m. to 6 p.m. First reply within 2 business hours.",
     "contact": "Leave us a message or write to contact@mougatechsolutions.ca. We reply within 2 business hours, Monday to Friday.",
-    "hardware": "We don’t sell hardware. We install and set up what you already have or buy elsewhere.",
-    "tax": "No GST is added for now. The final price is written in your quote.",
+    "hardware": "We help you choose, install and set up your equipment. Tell us what you want to do with it.",
     "area": "We serve Winnipeg and the rest of Manitoba. Remote support is also available.",
     "language": "Yes, we work in English and French: messages, quotes and invoices.",
     "who": "The work is done by a certified technician: Google IT Support, Moodle administration, and system and network administration (LinkedIn).",
@@ -83,11 +79,11 @@
     "hacked": "Disconnect the computer from the network and Wi-Fi, pay nothing and delete nothing. Write to us from another device. If it’s outside our hours and money is at stake, call your bank too.",
     "thanks": "You’re welcome!",
     "unknown": "I don’t have the answer to that. I can pass it on to a person, who will reply within 2 business hours.",
-    "repair": "We repair computers, laptops, tablets and phones, but not iPhones or Macs. The price is written in a quote before any repair. Contact us to arrange getting the device to us.",
+    "repair": "We repair phones, tablets, laptops and desktop computers. You get a written quote before any repair.",
     "start": [
       [
         "prices",
-        "Pricing"
+        "Quotes"
       ],
       [
         "broken",
@@ -103,6 +99,8 @@
       ]
     ],
     "repairMenu": "Repair a device",
-    "apple": "Sorry, we don’t repair iPhones or Macs. We can help with other devices."
+    "prices": "You receive a written quote before any work starts, with no contract required for one-off requests. Remote support comes first whenever possible; when on-site work is needed, terms are written directly into your quote by area.",
+    "modele": "Write to us with the brand, the model and the problem: we’ll confirm whether we can take it on.",
+    "services": "See the services"
   }
 }

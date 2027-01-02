@@ -6,10 +6,6 @@ resume: "Broken screen, weak battery, won’t charge."
 ordre: 1
 groupe: "reparation"
 photo: "rep"
-unite: "By quote"
-pas: 1
-deplacement: false
-note: "You get a written quote before any repair. It includes the price of the part."
 grand_titre: "Broken phone? Let’s talk before you replace it."
 intro: "Tell us the model and what happened. You know the price before the repair."
 description: "Phone repair in Winnipeg, in English and French. A written quote before any repair."
@@ -18,7 +14,6 @@ inclus:
   - "Weak battery"
   - "Phone that won’t charge"
   - "Moving to a new phone"
-exclusion: "We don’t repair iPhones."
 lies:
   - "reparation-tablette"
   - "sauvegarde"
