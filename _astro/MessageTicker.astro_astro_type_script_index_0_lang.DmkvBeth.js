@@ -1,1 +1,0 @@
-for(let e of document.querySelectorAll(`[data-ticker]`)){let t=e.querySelector(`button`),n=e.querySelector(`.ticker-fenetre`),r=t.getAttribute(`aria-label`);t.hidden=!1,t.addEventListener(`click`,()=>{let n=e.classList.toggle(`en-pause`);t.setAttribute(`aria-label`,n?t.dataset.reprendre:r)}),e.addEventListener(`focusout`,()=>{n.scrollLeft=0})}
