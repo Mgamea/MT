@@ -1,8 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import EntetePage from '../../../components/EntetePage.astro';
-import Appel from '../../../components/Appel.astro';
-import { site, poles, langues, autre, dire, lien, html, services, cta, dit } from '../../../lib/site';
+import FaqAccordion from '../../../components/FaqAccordion.astro';
+import { site, poles, langues, autre, dire, lien, html, texte, faqSchema, services, dit } from '../../../lib/site';
 export async function getStaticPaths() {
   return (await Promise.all(langues.map(async (lang) => {
     const offre = await services(lang), ailleurs = await services(autre(lang));
@@ -15,17 +15,18 @@ export async function getStaticPaths() {
   }))).flat();
 }
 const { lang, s, lies, alt } = Astro.props, d = s.data, t = dire(lang), pole = poles(lang).find((p) => p.id === d.groupe)!;
-const schema = [{ '@type': 'Service', name: d.titre, description: d.description, provider: { '@id': `${site.url}/#entreprise` }, areaServed: ['Winnipeg', 'Manitoba']}];
+const schema = [
+  { '@type': 'Service', name: d.titre, description: d.description, provider: { '@id': `${site.url}/#entreprise` }, areaServed: ['Winnipeg', 'Manitoba'] },
+  ...(d.faq.length ? [faqSchema(d.faq.map((x) => ({ q: x.question, r: texte(x.reponse, lang) })))] : []),
+];
 ---
-<Layout lang={lang} alt={alt} titre={t(`${d.titre} à Winnipeg`, `${d.titre} in Winnipeg`)} description={d.description} schema={schema}>
-  <EntetePage titre={d.grand_titre} intro={d.intro} photo={d.photo} retour={[`${t('Services :', 'Services:')} ${pole.nom}`, `${lien(lang, 'services')}#${pole.id}`]}>
-    <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-orange" href={`${lien(lang, 'devis')}?service=${d.code}`}>{cta(lang).devis}</a><a class="btn btn-trait" href={lien(lang, 'consultation')} data-rdv>{cta(lang).court}</a></div>
-  </EntetePage>
+<Layout lang={lang} alt={alt} titre={t(`${d.titre} à Winnipeg`, `${d.titre} in Winnipeg`)} description={d.description} schema={schema} service={d.code}>
+  <EntetePage titre={d.grand_titre} intro={d.intro} photo={d.photo} retour={[`${t('Services :', 'Services:')} ${pole.nom}`, `${lien(lang, 'services')}#${pole.id}`]} />
   <section class="bande-y"><div class="cadre grid items-start gap-14 lg:grid-cols-[1.6fr_1fr]">
     <div><h2 class="t2">{d.groupe === 'reparation' ? t('Ce que nous réparons', 'What we repair') : t('Ce qui est compris', 'What’s included')}</h2><ul class="mt-6 divide-y divide-trait border-y border-trait">{d.inclus.map((x) => <li class="py-4">{x}</li>)}</ul>
       <div class="prose-md mt-12 max-w-[62ch]" set:html={html(s.body, lang)} /></div>
-    <aside class="rounded-lg bg-carte p-8"><h2 class="t3">{t('Votre devis', 'Your quote')}</h2><p class="mt-3 text-doux">{dit(site.regle_devis, lang)}</p><p class="mt-5"><a class="lien" href={`${lien(lang, 'devis')}?service=${d.code}`}>{cta(lang).devis}</a></p></aside>
+    <aside class="rounded-lg bg-carte p-8"><h2 class="t3">{t('Votre devis', 'Your quote')}</h2><p class="mt-3 text-doux">{dit(site.regle_devis, lang)}</p></aside>
   </div>
   <div class="cadre mt-16"><h2 class="t3">{t('Souvent demandé avec ce service', 'Often requested with this service')}</h2><ul class="mt-4 flex flex-wrap gap-x-8 gap-y-2">{lies.map((x) => <li><a class="lien inline-block py-1.5" href={lien(lang, 'services', x.data.slug)}>{x.data.titre}</a></li>)}</ul></div></section>
-  <Appel lang={lang} />
+  {d.faq.length > 0 && <section class="bande-y bg-bande"><div class="cadre max-w-5xl"><h2 class="t2 mb-8">{t('Questions fréquentes', 'Common questions')}</h2><FaqAccordion lang={lang} questions={d.faq.map((x) => ({ q: x.question, md: x.reponse }))} /></div></section>}
 </Layout>

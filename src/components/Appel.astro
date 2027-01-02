@@ -1,8 +1,0 @@
----
-import { dire, lien, cta, type Lang } from '../lib/site';
-const { lang } = Astro.props as { lang: Lang }, t = dire(lang);
----
-<section class="bg-carte"><div class="cadre flex flex-wrap items-center justify-between gap-7 py-14">
-  <div class="max-w-[34rem]"><h2 class="t2">{t('Vous ne savez pas par où commencer ?', 'Not sure where to start?')}</h2><p class="mt-3 text-doux">{t('Trente minutes à distance, et vous gardez une page avec vos trois priorités. C’est gratuit.', 'Thirty minutes, remotely, and you keep one page with your three priorities. It’s free.')}</p></div>
-  <div class="flex flex-wrap gap-3"><a class="btn btn-orange" href={lien(lang, 'consultation')} data-rdv>{cta(lang).court}</a><a class="btn btn-trait" href={lien(lang, 'devis')}>{cta(lang).devis}</a></div>
-</div></section>

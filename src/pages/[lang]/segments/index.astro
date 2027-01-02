@@ -1,7 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import EntetePage from '../../../components/EntetePage.astro';
-import Appel from '../../../components/Appel.astro';
 import { langues, autre, dire, lien, segments, type Lang } from '../../../lib/site';
 export const getStaticPaths = () => langues.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang, t = dire(lang), liste = await segments(lang);
@@ -10,5 +9,4 @@ const lang = Astro.params.lang as Lang, t = dire(lang), liste = await segments(l
   <EntetePage titre={t('Pour qui nous travaillons', 'Who we work for')} intro={t('Une famille, un bureau comptable et un atelier n’ont pas les mêmes urgences.', 'A family, an accounting office and a workshop don’t have the same emergencies.')} />
   <section class="bande-y"><ul class="cadre grid gap-6 lg:grid-cols-2">{liste.filter((s) => s.data.type === 'public').map((s) => <li><a class="group block h-full rounded-lg bg-carte p-8 md:p-10" href={lien(lang, 'segments', s.data.slug)}><h2 class="t2 group-hover:underline">{s.data.titre}</h2><p class="mt-4 text-xl leading-normal text-doux">{s.data.resume}</p></a></li>)}</ul></section>
   <section class="bande-y bg-bande"><div class="cadre grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_2.6fr]"><h2 class="t2">{t('Par secteur', 'By industry')}</h2><ul class="divide-y divide-trait border-y border-trait">{liste.filter((s) => s.data.type === 'secteur').map((s) => <li><a class="group grid gap-x-10 gap-y-1 py-6 md:grid-cols-[1fr_1.6fr]" href={lien(lang, 'segments', s.data.slug)}><h3 class="t3 group-hover:underline">{s.data.titre}</h3><p class="text-doux">{s.data.resume}</p></a></li>)}</ul></div></section>
-  <Appel lang={lang} />
 </Layout>

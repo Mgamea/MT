@@ -27,6 +27,8 @@
 }
 
 @utility cadre { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+/* Entre ces largeurs, la marge laisse la place de VerticalRail. */
+@media (min-width: 1024px) and (max-width: 1459px) { .cadre { padding-inline: 4.75rem; } }
 @utility bande-y { padding-block: clamp(3.5rem, 7vw, 6rem); }
 @utility t1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; }
 @utility t2 { font-size: clamp(1.95rem, 3.5vw, 2.85rem); }

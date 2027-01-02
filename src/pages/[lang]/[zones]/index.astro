@@ -1,13 +1,11 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import EntetePage from '../../../components/EntetePage.astro';
-import Appel from '../../../components/Appel.astro';
-import { zones, langues, autre, dire, lien, type Lang } from '../../../lib/site';
-export const getStaticPaths = () => langues.map((lang) => ({ params: { lang } }));
-const lang = Astro.params.lang as Lang, t = dire(lang), liste = zones(lang);
+import { pages, areas, autre, dire, lien } from '../../../lib/site';
+export const getStaticPaths = () => pages('zones', 'zones');
+const { lang } = Astro.props, t = dire(lang), liste = await areas(lang);
 ---
 <Layout lang={lang} alt={lien(autre(lang), 'zones')} titre={t('Zones desservies au Manitoba', 'Areas served in Manitoba')} description={`${t('Soutien informatique :', 'IT support:')} ${liste.map((z) => z.nom).join(', ')}.`}>
   <EntetePage titre={t('Sur place à Winnipeg, à distance partout au Manitoba', 'On site in Winnipeg, remotely across Manitoba')} intro={t('Votre ville n’est pas dans la liste ? Écrivez-nous quand même.', 'Your town isn’t on the list? Write to us anyway.')} />
-  <section class="bande-y"><ul class="cadre divide-y divide-trait">{liste.map((z) => <li><a class="group grid gap-x-12 gap-y-2 py-8 md:grid-cols-[1fr_1.8fr]" href={lien(lang, 'zones', z.slug)}><h2 class="t3 group-hover:underline">{z.nom}</h2><p class="text-doux">{z.resume}</p></a></li>)}</ul></section>
-  <Appel lang={lang} />
+  <section class="bande-y"><ul class="cadre divide-y divide-trait">{liste.map((z) => <li><a class="group grid gap-x-12 gap-y-2 py-8 md:grid-cols-[1fr_1.8fr]" href={lien(lang, 'zones', z.slug)}><h2 class="t3 group-hover:underline">{z.nom}</h2><p class="text-doux">{z.fiche.resume}</p></a></li>)}</ul></section>
 </Layout>

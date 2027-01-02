@@ -16,11 +16,11 @@ const liste = (site.serviceShowcase as string[]).map((nom) => {
   <ul class="fiches grid">
     {liste.map((s, i) => (
       <li class:list={['fiche grid overflow-hidden rounded-lg bg-carte lg:grid-cols-[1.5fr_1fr]', i === 0 && 'actif']}>
-        <div class="aspect-3/2 overflow-hidden lg:aspect-auto lg:h-[29rem]"><Photo nom={s.photo} sizes="(min-width:1280px) 720px, (min-width:1024px) 58vw, 100vw" /></div>
+        <div class="relative aspect-3/2 overflow-hidden lg:aspect-auto lg:min-h-[31rem]"><Photo nom={s.photo} class="absolute inset-0" sizes="(min-width:1280px) 720px, (min-width:1024px) 58vw, 100vw" /></div>
         <div class="flex flex-col p-6 md:p-9 lg:justify-center">
           <h3 class="text-[1.75rem] lg:text-[2.1rem]">{s.titre}</h3>
           <p class="mt-3 text-doux">{s.intro}</p>
-          <ul class="mt-5 divide-y divide-trait border-y border-trait text-base">{s.inclus.slice(0, 3).map((x) => <li class="py-2.5">{x}</li>)}</ul>
+          <ul class="mt-5 divide-y divide-trait border-y border-trait text-base">{s.inclus.slice(0, 4).map((x) => <li class="py-2.5">{x}</li>)}</ul>
           <p class="mt-6"><a class="lien" href={lien(lang, 'services', s.slug)}>{t('Voir ce service', 'See this service')}<span class="sr-only">{t(' : ', ': ')}{s.titre}</span></a></p>
         </div>
       </li>

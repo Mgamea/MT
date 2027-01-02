@@ -1,0 +1,460 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Configuration du site MougaTech Solutions",
+  "$defs": {
+    "bilingue": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en",
+        "fr"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "mode_demo": {
+      "type": "boolean",
+      "description": "true : les [textes à compléter] se voient dans l'aperçu. Ils restent toujours cachés en production."
+    },
+    "marque": {
+      "type": "string",
+      "description": "Nom de l'entreprise."
+    },
+    "domaine": {
+      "type": "string",
+      "description": "Adresse du site, avec https:// et une barre oblique à la fin.",
+      "pattern": "^https://.+/$"
+    },
+    "langues_par_defaut": {
+      "type": "array",
+      "description": "La première langue est celle de la racine du site.",
+      "items": {
+        "enum": [
+          "en",
+          "fr"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "segments_cibles": {
+      "type": "array",
+      "description": "Publics visés (pour mémoire).",
+      "items": {
+        "type": "string"
+      }
+    },
+    "slogan": {
+      "$ref": "#/$defs/bilingue",
+      "description": "Sous le logo, au pied de page."
+    },
+    "description": {
+      "$ref": "#/$defs/bilingue",
+      "description": "Résumé pour Google et l'accueil."
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "tel_support": {
+          "type": "string",
+          "description": "Numéro de soutien, ou [TEL_SUPPORT] en attendant."
+        },
+        "tel_ventes": {
+          "type": "string",
+          "description": "Numéro des ventes. Identique au premier : un seul s'affiche."
+        },
+        "email": {
+          "type": "string",
+          "description": "Courriel public.",
+          "pattern": "^[^@\\s]+@[^@\\s]+$"
+        },
+        "adresse": {
+          "type": "string",
+          "description": "Rue et numéro, ou [ADRESSE]. Une vraie adresse active LocalBusiness."
+        },
+        "code_postal": {
+          "type": "string",
+          "description": "Code postal, ou vide."
+        },
+        "zone_locale": {
+          "type": "string",
+          "description": "Ville et province."
+        },
+        "horaires": {
+          "$ref": "#/$defs/bilingue",
+          "description": "Heures d'ouverture."
+        },
+        "horaires_schema": {
+          "type": "string",
+          "description": "Mêmes heures, au format schema.org."
+        }
+      },
+      "required": [
+        "tel_support",
+        "tel_ventes",
+        "email",
+        "adresse",
+        "code_postal",
+        "zone_locale",
+        "horaires",
+        "horaires_schema"
+      ],
+      "additionalProperties": false
+    },
+    "delais": {
+      "type": "object",
+      "properties": {
+        "reponse": {
+          "$ref": "#/$defs/bilingue",
+          "description": "Délai de première réponse."
+        }
+      },
+      "required": [
+        "reponse"
+      ],
+      "additionalProperties": false
+    },
+    "horaires_et_delai": {
+      "$ref": "#/$defs/bilingue",
+      "description": "Phrase commune : heures et délai."
+    },
+    "regle_devis": {
+      "$ref": "#/$defs/bilingue",
+      "description": "Phrase commune : règle du devis."
+    },
+    "formules": {
+      "type": "array",
+      "description": "Les trois types de demande.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "titre": {
+            "$ref": "#/$defs/bilingue",
+            "description": "Nom."
+          },
+          "texte": {
+            "$ref": "#/$defs/bilingue",
+            "description": "Une phrase."
+          }
+        },
+        "required": [
+          "titre",
+          "texte"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "heroPhotos": {
+      "type": "array",
+      "description": "Photos du héros, dans l'ordre (noms de src/data/photos.js).",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "photoTicker": {
+      "type": "array",
+      "description": "Messages du bandeau photo.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "description": "Message en anglais."
+          },
+          "fr": {
+            "type": "string",
+            "description": "Message en français."
+          },
+          "photo": {
+            "type": "string",
+            "description": "Nom de src/data/photos.js."
+          },
+          "service": {
+            "type": "string",
+            "description": "Nom du fichier du service à ouvrir."
+          },
+          "page": {
+            "type": "string",
+            "description": "Ou une page.",
+            "enum": [
+              "services",
+              "segments",
+              "zones",
+              "ressources",
+              "apropos",
+              "consultation",
+              "devis"
+            ]
+          },
+          "ancre": {
+            "type": "string",
+            "description": "Endroit précis dans la page."
+          }
+        },
+        "required": [
+          "en",
+          "fr",
+          "photo"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "service"
+            ]
+          },
+          {
+            "required": [
+              "page"
+            ]
+          }
+        ]
+      }
+    },
+    "serviceShowcase": {
+      "type": "array",
+      "description": "Services de la vitrine, dans l'ordre (noms de src/content/services).",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "zones_desservies": {
+      "type": "array",
+      "description": "Zones. Le texte local est dans src/content/areas/{en,fr}/<slug>.md.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nom": {
+            "type": "string",
+            "description": "Nom de la ville."
+          },
+          "nom_en": {
+            "type": "string",
+            "description": "Nom anglais, s'il diffère."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Fin de l'adresse et nom du fichier.",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "principale": {
+            "type": "boolean"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "nom",
+          "slug",
+          "principale",
+          "lat",
+          "lng"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "cta_principal": {
+      "type": "object",
+      "properties": {
+        "devis_fr": {
+          "type": "string",
+          "description": "Texte d'un bouton."
+        },
+        "devis_en": {
+          "type": "string",
+          "description": "Texte d'un bouton."
+        },
+        "consultation_fr": {
+          "type": "string",
+          "description": "Texte d'un bouton."
+        },
+        "consultation_en": {
+          "type": "string",
+          "description": "Texte d'un bouton."
+        },
+        "consultation_court_fr": {
+          "type": "string",
+          "description": "Texte d'un bouton."
+        },
+        "consultation_court_en": {
+          "type": "string",
+          "description": "Texte d'un bouton."
+        }
+      },
+      "required": [
+        "devis_fr",
+        "devis_en",
+        "consultation_fr",
+        "consultation_en",
+        "consultation_court_fr",
+        "consultation_court_en"
+      ],
+      "additionalProperties": false
+    },
+    "lien_calendrier": {
+      "type": "string",
+      "description": "Lien de réservation. Vide : le formulaire s'affiche."
+    },
+    "etapes_consultation": {
+      "type": "array",
+      "description": "Étapes de la consultation.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "titre": {
+            "$ref": "#/$defs/bilingue",
+            "description": "Étape."
+          },
+          "duree": {
+            "$ref": "#/$defs/bilingue",
+            "description": "Durée."
+          },
+          "texte": {
+            "$ref": "#/$defs/bilingue",
+            "description": "Une ou deux phrases."
+          }
+        },
+        "required": [
+          "titre",
+          "duree",
+          "texte"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "reseaux_sociaux": {
+      "type": "object",
+      "description": "Adresses complètes. Vide : le lien ne s'affiche pas.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "certificats": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "array",
+          "description": "",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fr": {
+          "type": "array",
+          "description": "",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "en",
+        "fr"
+      ],
+      "additionalProperties": false
+    },
+    "conformite_locale": {
+      "type": "array",
+      "description": "Lois à connaître.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sigle": {
+            "$ref": "#/$defs/bilingue",
+            "description": "Nom."
+          },
+          "texte": {
+            "$ref": "#/$defs/bilingue",
+            "description": "Une phrase."
+          }
+        },
+        "required": [
+          "sigle",
+          "texte"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "guide": {
+      "type": "object",
+      "properties": {
+        "titre": {
+          "$ref": "#/$defs/bilingue",
+          "description": "Titre."
+        },
+        "sous_titre": {
+          "$ref": "#/$defs/bilingue",
+          "description": "Sous-titre."
+        },
+        "texte": {
+          "$ref": "#/$defs/bilingue",
+          "description": "Présentation."
+        },
+        "fichier": {
+          "$ref": "#/$defs/bilingue",
+          "description": "Adresse du PDF."
+        }
+      },
+      "required": [
+        "titre",
+        "sous_titre",
+        "texte",
+        "fichier"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "$schema",
+    "mode_demo",
+    "marque",
+    "domaine",
+    "langues_par_defaut",
+    "segments_cibles",
+    "slogan",
+    "description",
+    "contact",
+    "delais",
+    "horaires_et_delai",
+    "regle_devis",
+    "formules",
+    "heroPhotos",
+    "photoTicker",
+    "serviceShowcase",
+    "zones_desservies",
+    "cta_principal",
+    "lien_calendrier",
+    "etapes_consultation",
+    "reseaux_sociaux",
+    "certificats",
+    "conformite_locale",
+    "guide"
+  ],
+  "additionalProperties": false
+}

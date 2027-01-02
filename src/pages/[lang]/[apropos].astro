@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import EntetePage from '../../components/EntetePage.astro';
-import Appel from '../../components/Appel.astro';
 import { site, poles, pages, autre, dire, dit, lien, contact } from '../../lib/site';
 export const getStaticPaths = () => pages('apropos', 'apropos');
 const { lang } = Astro.props, t = dire(lang);
@@ -23,5 +22,4 @@ const engagements = t(
     <div><h2 class="t2">{t('Ce que nous prenons en charge', 'What we take care of')}</h2><ul class="mt-6 divide-y divide-trait border-y border-trait">{poles(lang).map((p) => <li><a class="group block py-4" href={`${lien(lang, 'services')}#${p.id}`}><b class="font-semibold group-hover:underline">{p.titre}</b><span class="block text-doux">{p.texte}</span></a></li>)}</ul></div>
     <div><h2 class="t2">{t('Les lois à connaître', 'Laws to know about')}</h2><dl class="mt-6 divide-y divide-trait border-y border-trait">{site.conformite_locale.map((c) => <div class="py-4"><dt class="font-semibold">{dit(c.sigle, lang)}</dt><dd class="text-doux">{dit(c.texte, lang)}</dd></div>)}</dl></div>
   </div></section>
-  <Appel lang={lang} />
 </Layout>

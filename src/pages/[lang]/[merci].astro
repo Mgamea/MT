@@ -5,4 +5,4 @@ import { site, dit, pages, autre, dire, lien } from '../../lib/site';
 export const getStaticPaths = () => pages('merci', 'merci');
 const { lang } = Astro.props, t = dire(lang);
 ---
-<Layout lang={lang} alt={lien(autre(lang), 'merci')} titre={t('Merci', 'Thank you')} description={t('Votre demande est reçue.', 'We have your request.')} index={false}><EntetePage titre={t('Merci, votre demande est reçue.', 'Thank you, we have your request.')} intro={dit(site.horaires_et_delai, lang)}><p class="mt-8"><a class="btn btn-orange" href={lien(lang)}>{t('Retour à l’accueil', 'Back to the home page')}</a></p></EntetePage></Layout>
+<Layout rail={false} lang={lang} alt={lien(autre(lang), 'merci')} titre={t('Merci', 'Thank you')} description={t('Votre demande est reçue.', 'We have your request.')} index={false}><EntetePage titre={t('Merci, votre demande est reçue.', 'Thank you, we have your request.')} intro={dit(site.horaires_et_delai, lang)}><p class="mt-8"><a class="btn btn-orange" href={lien(lang)}>{t('Retour à l’accueil', 'Back to the home page')}</a></p></EntetePage></Layout>

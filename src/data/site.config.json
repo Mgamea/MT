@@ -1,4 +1,5 @@
 {
+  "$schema": "./site.config.schema.json",
   "mode_demo": true,
   "marque": "MougaTech Solutions",
   "domaine": "https://mougatechsolutions.ca/",
@@ -77,6 +78,12 @@
       }
     }
   ],
+  "heroPhotos": [
+    "accueil",
+    "nas",
+    "rep",
+    "wf"
+  ],
   "photoTicker": [
     {
       "en": "Servers & NAS: each folder opens to the right people",
@@ -131,8 +138,6 @@
       "nom": "Winnipeg",
       "slug": "winnipeg",
       "principale": true,
-      "resume_fr": "Winnipeg est notre base. Le support à distance vient d’abord. Au besoin, un technicien certifié se rend chez vous ou à votre bureau.",
-      "resume_en": "Winnipeg is our base. Remote support comes first. When needed, a certified technician comes to your home or office.",
       "lat": 49.8951,
       "lng": -97.1384
     },
@@ -140,8 +145,6 @@
       "nom": "Brandon",
       "slug": "brandon",
       "principale": false,
-      "resume_fr": "À Brandon, l’essentiel se règle à distance. Si une visite est nécessaire, ses modalités figurent dans votre devis.",
-      "resume_en": "In Brandon, most problems are fixed remotely. If a visit is needed, its terms are written in your quote.",
       "lat": 49.8485,
       "lng": -99.9501
     },
@@ -149,8 +152,6 @@
       "nom": "Steinbach",
       "slug": "steinbach",
       "principale": false,
-      "resume_fr": "Pour les maisons, commerces et ateliers de Steinbach : du support à distance d’abord, et des visites planifiées avec vous.",
-      "resume_en": "For homes, shops and workshops in Steinbach: remote support first, and visits planned with you.",
       "lat": 49.5258,
       "lng": -96.6839
     },
@@ -159,8 +160,6 @@
       "nom_en": "Portage la Prairie",
       "slug": "portage-la-prairie",
       "principale": false,
-      "resume_fr": "À Portage-la-Prairie, nous réglons vos postes, vos accès et vos sauvegardes à distance. Une installation de réseau se planifie avec un devis écrit.",
-      "resume_en": "In Portage la Prairie, we take care of your computers, access and backups remotely. A network installation is planned with a written quote.",
       "lat": 49.9728,
       "lng": -98.2926
     }
@@ -171,7 +170,7 @@
     "consultation_fr": "Consultation initiale gratuite",
     "consultation_en": "Free Initial Consultation",
     "consultation_court_fr": "Consultation gratuite",
-    "consultation_court_en": "Free consultation"
+    "consultation_court_en": "Free Consultation"
   },
   "lien_calendrier": "",
   "etapes_consultation": [

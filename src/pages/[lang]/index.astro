@@ -1,18 +1,19 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
-import Faq from '../../components/Faq.astro';
-import VerticalActionBar from '../../components/VerticalActionBar.astro';
-import ServiceAutoShowcase from '../../components/ServiceAutoShowcase.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import HeroCarousel from '../../components/HeroCarousel.astro';
+import ServiceShowcase from '../../components/ServiceShowcase.astro';
+import Etapes from '../../components/Etapes.astro';
 import PhotoTicker from '../../components/PhotoTicker.astro';
 import Formules from '../../components/Formules.astro';
-import { site, langues, autre, dire, dit, lien, texte, faqSchema, services, segments, etudes, temoignages, questions, type Lang } from '../../lib/site';
+import { site, langues, autre, dire, dit, lien, texte, faqSchema, services, segments, zones, etudes, temoignages, questions, type Lang } from '../../lib/site';
 export const getStaticPaths = () => langues.map((lang) => ({ params: { lang } }));
 
 const lang = Astro.params.lang as Lang, t = dire(lang);
 const faq = (await questions(lang)).filter((f) => f.accueil);
 const avis = await temoignages(lang), cas = await etudes(lang), offre = await services(lang);
-const publics = (await segments(lang)).filter((s) => s.data.type === 'public');
+const profils = await segments(lang), publics = profils.filter((s) => s.data.type === 'public'), secteurs = profils.filter((s) => s.data.type === 'secteur');
 
 const methode = t(
   [['Écouter et diagnostiquer', 'Vous racontez ce qui se passe. Nous cherchons la cause, pas seulement le symptôme.'], ['Configurer et sécuriser', 'Nous faisons le travail prévu au devis, puis nous vérifions les accès et les sauvegardes.'], ['Accompagner dans la durée', 'Vous gardez un résumé écrit, et la même personne répond la prochaine fois.']],
@@ -22,25 +23,15 @@ const engagements = t(
   [['Nothing starts until you agree', 'You get a written quote. If the need changes along the way, it is updated before we go on.'], ['One person', 'Whoever answers you is the one who does the work.'], ['Remote first', 'It is often the fastest. We come on site when it is needed.'], ['No contract required', 'For one-off requests, your approval of the quote is enough.']]);
 ---
 <Layout lang={lang} alt={lien(autre(lang))} titre={t('MougaTech Solutions, soutien informatique à Winnipeg', 'MougaTech Solutions, IT support in Winnipeg')} description={dit(site.description, lang)} schema={[faqSchema(faq.map((x) => ({ q: x.q, r: texte(x.md, lang) })))]}>
-  <VerticalActionBar lang={lang} />
-
-  <!-- Héros : le problème d'abord -->
-  <section class="relative overflow-hidden">
-    <div class="h-64 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[70%]"><Photo nom="accueil" premiere sizes="(min-width:1024px) 70vw, 100vw" class="brightness-110" /></div>
-    <div class="voile absolute inset-0 hidden lg:block"></div>
-    <div class="cadre relative pt-8 pb-12 lg:flex lg:min-h-[42rem] lg:flex-col lg:justify-center lg:py-20">
-      <h1 class="t1 max-w-[14ch]">{t('Ordinateur lent ? Fichiers disparus ? On s’en occupe.', 'Slow computer? Missing files? We’ll take it from here.')}</h1>
-      <p class="mt-6 max-w-[37ch] text-xl leading-normal text-doux">{t('Une seule personne pour tous vos besoins informatiques, à la maison comme au travail. Elle répond, elle explique simplement et elle règle le problème.', 'One person for all your IT needs, at home and at work. They answer, explain things simply and fix the problem.')}</p>
-      <p class="mt-5 text-base text-doux">{dit(site.horaires_et_delai, lang)}</p>
-    </div>
-  </section>
+  <!-- Le problème d'abord -->
+  <HeroCarousel lang={lang} titre={t('Ordinateur lent ? Fichiers disparus ? On s’en occupe.', 'Slow computer? Missing files? We’ll take it from here.')} texte={t('Une seule personne pour tous vos besoins informatiques, à la maison comme au travail. Elle répond, elle explique simplement et elle règle le problème.', 'One person for all your IT needs, at home and at work. They answer, explain things simply and fix the problem.')} note={dit(site.horaires_et_delai, lang)} />
 
   <PhotoTicker lang={lang} />
 
   <!-- Ce que nous réglons -->
   <section class="bande-y bg-bande"><div class="cadre">
     <div class="flex flex-wrap items-end justify-between gap-5"><h2 class="t2">{t('Ce que nous réglons', 'What we fix')}</h2><a class="lien" href={lien(lang, 'services')}>{t('Voir tous les services', 'See all services')}</a></div>
-    <div class="mt-9"><ServiceAutoShowcase lang={lang} /></div>
+    <div class="mt-9"><ServiceShowcase lang={lang} /></div>
   </div></section>
 
   <!-- Réparation -->
@@ -61,6 +52,12 @@ const engagements = t(
     </div>
   </div></section>
 
+  <!-- Secteurs et zones -->
+  <section class="bande-y bg-pied"><div class="cadre grid gap-x-16 gap-y-12 lg:grid-cols-[1.6fr_1fr]">
+    <div><h2 class="t2">{t('Votre secteur, vos priorités', 'Your industry, your priorities')}</h2><ul class="mt-7 grid gap-x-10 sm:grid-cols-2">{secteurs.map((s) => <li class="border-t border-trait"><a class="block py-4 font-medium hover:underline" href={lien(lang, 'segments', s.data.slug)}>{s.data.titre}</a></li>)}</ul></div>
+    <div><h2 class="t2">{t('Près de chez vous', 'Near you')}</h2><ul class="mt-7">{zones(lang).map((z) => <li class="border-t border-trait"><a class="block py-4 font-medium hover:underline" href={lien(lang, 'zones', z.slug)}>{z.nom}</a></li>)}</ul></div>
+  </div></section>
+
   <!-- Méthode -->
   <section class="bande-y bg-bande"><div class="cadre">
     <h2 class="t2">{t('Comment nous vous accompagnons', 'How we work with you')}</h2>
@@ -79,7 +76,7 @@ const engagements = t(
         <p class="mt-7"><a class="lien" href={lien(lang, 'apropos')}>{t('Qui sommes-nous', 'About us')}</a></p></div>
       <aside class="rounded-lg bg-carte p-8"><h3 class="t3">{t('Certificats', 'Certificates')}</h3><ul class="mt-3 divide-y divide-trait">{site.certificats[lang].map((x) => <li class="py-3.5">{x}</li>)}</ul></aside>
     </div>
-    <!-- Emplacements réservés : visibles en mode_demo, puis remplacés par de vrais avis -->
+    <!-- Ces deux blocs apparaissent d'eux-mêmes avec le premier vrai avis ou la première étude de cas -->
     {avis.length > 0 && <div class="mt-14"><h3 class="t3">{t('Ce que nos clients en disent', 'What our clients say')}</h3><div class="mt-5 grid gap-6 md:grid-cols-2">{avis.map((a) => <figure class:list={['rounded-lg p-7', a.data.exemple ? 'border-2 border-dashed border-bord' : 'bg-carte']}><blockquote class="text-xl leading-normal [overflow-wrap:anywhere]">{a.data.citation}</blockquote><figcaption class="mt-4 text-base text-doux">{a.data.nom}, {a.data.entreprise}, {a.data.poste}</figcaption></figure>)}</div></div>}
     {cas.length > 0 && <div class="mt-14"><div class="flex flex-wrap items-end justify-between gap-4"><h3 class="t3">{t('Études de cas', 'Case studies')}</h3><a class="lien text-base" href={lien(lang, 'etudes')}>{t('Toutes les voir', 'See them all')}</a></div><ul class="mt-4 divide-y divide-trait border-y border-trait">{cas.slice(0, 3).map((x) => <li><a class="group grid gap-x-12 gap-y-1 py-5 md:grid-cols-[1.2fr_1fr]" href={lien(lang, 'etudes', x.data.slug)}><b class="font-semibold group-hover:underline">{x.data.titre}</b><span class="text-doux">{x.data.resume}</span></a></li>)}</ul></div>}
   </div></section>
@@ -87,12 +84,12 @@ const engagements = t(
   <!-- FAQ -->
   <section class="bande-y bg-pied" id="faq"><div class="cadre grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.9fr]">
     <div><h2 class="t2">{t('Vos questions, sans jargon', 'Your questions, no jargon')}</h2><p class="mt-4 text-doux">{t('Il en manque une ?', 'Is one missing?')} <a class="lien text-clair" href={`${lien(lang, 'devis')}#demande`}>{t('Écrivez-nous', 'Write to us')}</a>.</p></div>
-    <Faq lang={lang} questions={faq} />
+    <FaqAccordion lang={lang} questions={faq} />
   </div></section>
 
-  <!-- Guide et dernier appel -->
-  <section class="bande-y" id="guide"><div class="cadre grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
-    <div><h2 class="t2 max-w-[20ch]">{t('Racontez-nous ce qui ne va pas', 'Tell us what isn’t working')}</h2><p class="mt-4 max-w-[46ch] text-xl leading-normal text-doux">{t('Trente minutes à distance, sans frais. Vous repartez avec vos trois priorités, même si vous n’achetez rien.', 'Thirty minutes, remotely, at no cost. You leave with your three priorities, even if you buy nothing.')}</p></div>
+  <!-- Consultation et guide -->
+  <section class="bande-y" id="guide"><div class="cadre grid items-start gap-14 lg:grid-cols-[1.25fr_1fr]">
+    <div><h2 class="t2 mb-9 max-w-[22ch]">{t('Votre consultation gratuite, étape par étape', 'Your free consultation, step by step')}</h2><Etapes lang={lang} /></div>
     <div class="flex items-center gap-7 rounded-lg bg-carte p-7"><img class="w-28 shrink-0 rounded-sm shadow-xl" src={`/images/guide-${lang}.webp`} alt="" width="480" height="621" loading="lazy" /><div><h3 class="t3">{dit(site.guide.titre, lang)}</h3><p class="mt-2 text-base text-doux">{dit(site.guide.sous_titre, lang)}</p><a class="lien mt-4 inline-block text-base" href={dit(site.guide.fichier, lang)} download>{t('Télécharger le guide (PDF)', 'Download the guide (PDF)')}</a></div></div>
   </div></section>
 </Layout>

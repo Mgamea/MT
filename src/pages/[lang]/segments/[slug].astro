@@ -1,9 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import EntetePage from '../../../components/EntetePage.astro';
-import Appel from '../../../components/Appel.astro';
-import Faq from '../../../components/Faq.astro';
-import { site, cta, langues, autre, dire, lien, html, texte, faqSchema, segments, services, etudes } from '../../../lib/site';
+import FaqAccordion from '../../../components/FaqAccordion.astro';
+import { site, langues, autre, dire, lien, html, texte, faqSchema, segments, services, etudes } from '../../../lib/site';
 export async function getStaticPaths() {
   return (await Promise.all(langues.map(async (lang) => {
     const ailleurs = await segments(autre(lang));
@@ -23,16 +22,13 @@ const schema = [
 ];
 ---
 <Layout lang={lang} alt={alt} titre={t(`${d.titre} : soutien informatique à Winnipeg`, `${d.titre}: IT support in Winnipeg`)} description={d.resume} schema={schema}>
-  <EntetePage titre={d.titre} intro={d.resume} retour={[t('Pour qui nous travaillons', 'Who we work for'), lien(lang, 'segments')]} photo={s.nom === 'particuliers' ? 'rm' : s.nom === 'pme' ? 'os' : undefined}>
-    <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-orange" href={lien(lang, 'consultation')} data-rdv>{cta(lang).court}</a><a class="btn btn-trait" href={lien(lang, 'devis')}>{cta(lang).devis}</a></div>
-  </EntetePage>
+  <EntetePage titre={d.titre} intro={d.resume} retour={[t('Pour qui nous travaillons', 'Who we work for'), lien(lang, 'segments')]} photo={s.nom === 'particuliers' ? 'rm' : s.nom === 'pme' ? 'os' : undefined} />
   <section class="bande-y"><div class="cadre"><h2 class="t2">{t('Ce qui compte pour vous', 'What matters to you')}</h2>
     <div class="mt-10 grid gap-10 md:grid-cols-3">{d.enjeux.map((e) => <div class="border-t border-bord pt-5"><h3 class="t3">{e.titre}</h3><p class="mt-2 text-doux">{e.texte}</p></div>)}</div>
     <div class="mt-12 max-w-[56ch] text-xl" set:html={html(s.body, lang)} /></div></section>
   <section class="bande-y bg-bande"><div class="cadre grid gap-14 lg:grid-cols-2">
     <div><h2 class="t2">{t('Par où commencer', 'Where to start')}</h2><ul class="mt-6 divide-y divide-trait border-y border-trait">{offre.map((o) => <li><a class="group block py-5" href={lien(lang, 'services', o.data.slug)}><b class="font-semibold group-hover:underline">{o.data.titre}</b><span class="block text-doux">{o.data.resume}</span></a></li>)}</ul></div>
-    <div>{d.faq.length > 0 && <><h2 class="t2 mb-6">{t('Question fréquente', 'Common question')}</h2><Faq lang={lang} questions={d.faq.map((x) => ({ q: x.question, md: x.reponse }))} /></>}
+    <div>{d.faq.length > 0 && <><h2 class="t2 mb-6">{t('Question fréquente', 'Common question')}</h2><FaqAccordion lang={lang} questions={d.faq.map((x) => ({ q: x.question, md: x.reponse }))} /></>}
       {cas.map((c) => <p class="mt-8">{t('Étude de cas :', 'Case study:')} <a class="lien" href={lien(lang, 'etudes', c.data.slug)}>{c.data.titre}</a></p>)}</div>
   </div></section>
-  <Appel lang={lang} />
 </Layout>

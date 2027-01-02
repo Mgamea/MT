@@ -17,7 +17,7 @@ export const dit = (v: any, l: Lang): string => (v && typeof v === 'object' ? v[
 
 /* Adresses : le nom d'un fichier Markdown est le même dans fr/ et en/, son « slug » peut changer. */
 const chemins = {
-  services: ['services', 'services'], segments: ['segments', 'segments'], zones: ['zones', 'zones'], etudes: ['etudes-de-cas', 'case-studies'],
+  services: ['services', 'services'], segments: ['segments', 'segments'], zones: ['zones', 'areas'], etudes: ['etudes-de-cas', 'case-studies'],
   ressources: ['ressources', 'resources'], apropos: ['qui-sommes-nous', 'about'], consultation: ['consultation-gratuite', 'free-consultation'], devis: ['demander-un-devis', 'get-a-quote'], merci: ['merci', 'thank-you'],
 } as const;
 export type Section = keyof typeof chemins;
@@ -39,7 +39,7 @@ export const telephones = (l: Lang): [string, string, string][] => {
   return ([[t('Soutien', 'Support'), s], [t('Ventes', 'Sales'), v]] as const).filter(([, n]) => visible(n)).map(([nom, n]) => [nom, n, lienTel(n)]);
 };
 export const cta = (l: Lang) => { const c = site.cta_principal; return l === 'fr' ? { devis: c.devis_fr, consultation: c.consultation_fr, court: c.consultation_court_fr } : { devis: c.devis_en, consultation: c.consultation_en, court: c.consultation_court_en }; };
-export const zones = (l: Lang) => site.zones_desservies.map((z) => ({ ...z, nom: (l === 'en' && 'nom_en' in z ? z.nom_en : z.nom) as string, resume: l === 'fr' ? z.resume_fr : z.resume_en }));
+export const zones = (l: Lang) => site.zones_desservies.map((z) => ({ ...z, nom: (l === 'en' && 'nom_en' in z ? z.nom_en : z.nom) as string }));
 /** Les pôles : « nom » dans le menu, « titre » et « texte » sur la page des services. */
 export const poles = (l: Lang) => { const t = dire(l); return [
   { id: 'reparation', nom: t('Réparation', 'Repair'), titre: t('Réparation et mise à niveau d’appareils', 'Device repair and upgrades'), texte: t('Téléphones, tablettes, ordinateurs portables et fixes.', 'Phones, tablets, laptops and desktop computers.') },
@@ -60,12 +60,22 @@ export const html = (md = '', l: Lang) => marked.parse(remplir(md, l), { async: 
 export const texte = (md = '', l: Lang) => html(md, l).replace(/<[^>]+>/g, '').replace(/&#39;/g, '’').replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim();
 
 /* Contenus : une langue, dans l'ordre, sans les exemples. « nom » est le nom du fichier. */
-type Fiche = { id: string; data: { ordre?: number; exemple?: boolean }; body?: string };
+type Fiche = { id: string; data: object; body?: string };
+const tri = (x: Fiche) => x.data as { ordre?: number; exemple?: boolean };
 const lire = <T extends Fiche>(liste: T[], l: Lang) =>
-  liste.filter((x) => x.id.startsWith(`${l}/`) && (site.mode_demo || !x.data.exemple))
-    .map((x) => ({ ...x, nom: x.id.slice(3) })).sort((a, b) => (a.data.ordre ?? 0) - (b.data.ordre ?? 0));
+  liste.filter((x) => x.id.startsWith(`${l}/`) && !tri(x).exemple)
+    .map((x) => ({ ...x, nom: x.id.slice(3) })).sort((a, b) => (tri(a).ordre ?? 0) - (tri(b).ordre ?? 0));
 export const services = async (l: Lang) => lire(await getCollection('services'), l);
 export const segments = async (l: Lang) => lire(await getCollection('segments'), l);
+/** Les zones desservies, avec leur texte local (src/content/areas). */
+export const areas = async (l: Lang) => {
+  const fiches = lire(await getCollection('areas'), l);
+  return zones(l).map((z) => {
+    const f = fiches.find((x) => x.nom === z.slug);
+    if (!f) throw new Error(`Texte manquant : areas/${l}/${z.slug}.md`);
+    return { ...z, fiche: f.data, body: f.body };
+  });
+};
 export const etudes = async (l: Lang) => lire(await getCollection('etudes-de-cas'), l);
 export const temoignages = async (l: Lang) => lire(await getCollection('temoignages'), l);
 export const legal = async (l: Lang) => lire(await getCollection('legal'), l);

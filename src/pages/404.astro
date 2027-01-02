@@ -2,4 +2,4 @@
 import Layout from '../layouts/Layout.astro';
 import EntetePage from '../components/EntetePage.astro';
 ---
-<Layout lang="en" alt="/fr/" titre="Page not found / Page introuvable" description="This page does not exist. Cette page n’existe pas." index={false}><EntetePage titre="This page does not exist." intro="Cette page n’existe pas."><p class="mt-8 flex flex-wrap gap-3"><a class="btn btn-orange" href="/en/">Back to the home page</a><a class="btn btn-trait" href="/fr/" lang="fr">Retour à l’accueil</a></p></EntetePage></Layout>
+<Layout rail={false} lang="en" alt="/fr/" titre="Page not found / Page introuvable" description="This page does not exist. Cette page n’existe pas." index={false}><EntetePage titre="This page does not exist." intro="Cette page n’existe pas."><p class="mt-8 flex flex-wrap gap-3"><a class="btn btn-orange" href="/en/">Back to the home page</a><a class="btn btn-trait" href="/fr/" lang="fr">Retour à l’accueil</a></p></EntetePage></Layout>

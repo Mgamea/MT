@@ -26,6 +26,7 @@ La première langue de `langues_par_defaut` dans `site.config.json` est celle de
 |---|---|
 | Téléphones, courriel, heures, zones, étapes de la consultation, texte des boutons, certificats, réseaux sociaux | `src/data/site.config.json` |
 | Un service | `src/content/services/fr/` et `/en/` |
+| Le texte d'une zone | `src/content/areas/…` |
 | Particuliers, PME, un secteur | `src/content/segments/…` |
 | Une question, un témoignage, une étude de cas, une page légale | `src/content/faq/`, `temoignages/`, `etudes-de-cas/`, `legal/` |
 | Les textes de l'accueil | le haut de `src/pages/[lang]/index.astro` |
@@ -37,10 +38,13 @@ La première langue de `langues_par_defaut` dans `site.config.json` est celle de
 - `groupe` place un service dans un pôle du menu : `reparation`, `support`, `reseau`, `logiciels` ou `conseil`.
 - **Aucun prix sur le site :** la règle du devis et les trois types de demande sont dans `regle_devis` et `formules` de `site.config.json`.
 - **Bandeau sous le héros :** les messages sont dans `photoTicker` de `site.config.json`, avec `en`, `fr`, `photo` (un nom de `src/data/photos.js`) et un lien (`service` ou `page`). S'il manque une langue, une photo ou un lien, la construction s'arrête.
-- **Services de l'accueil :** `serviceShowcase` dans `site.config.json` donne la liste et l'ordre (noms de fichiers de `src/content/services`). Le texte et la photo viennent du fichier du service.
-- **Boutons de l'accueil :** « Consultation gratuite » et « Demander un devis » sont seulement dans `VerticalActionBar.astro`. Leurs libellés sont dans `cta_principal`.
+- **Photos du héros :** `heroPhotos` donne les photos et leur ordre. Les textes sont dans `src/pages/[lang]/index.astro`.
+- **Vitrine des services :** `serviceShowcase` donne la liste et l'ordre (noms de fichiers de `src/content/services`). Le texte et la photo viennent du fichier du service.
+- **Les deux boutons d'action** sont seulement dans `VerticalRail.astro`, sur toutes les pages sauf celles qui ont déjà le formulaire. Leurs libellés sont dans `cta_principal`.
+- **Une zone :** une entrée dans `zones_desservies`, puis un fichier du même nom que son `slug` dans `src/content/areas/en/` et `/fr/`.
+- **Aide à la saisie :** `site.config.schema.json` décrit chaque clé. VS Code signale une clé manquante ou mal écrite.
 - **Ton :** le site parle seulement de ce que MougaTech prend en charge. Les deux langues disent la même chose.
-- **Premier témoignage :** remplacez un fichier `temoignages/…/exemple-*.md` par les vrais mots du client, avec son accord écrit, et enlevez `exemple: true`. Même chose pour les études de cas.
+- **Témoignages et études de cas :** ces sections restent cachées tant qu'il n'y a rien de vrai à montrer. Pour le premier, remplacez un fichier `temoignages/…/exemple-*.md` par les vrais mots du client, avec son accord écrit, et enlevez `exemple: true`. Même chose pour les études de cas.
 
 ## Commandes
 

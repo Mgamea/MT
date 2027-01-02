@@ -2,7 +2,6 @@
 import Layout from '../../../layouts/Layout.astro';
 import EntetePage from '../../../components/EntetePage.astro';
 import Photo from '../../../components/Photo.astro';
-import Appel from '../../../components/Appel.astro';
 import { langues, autre, dire, lien, services, poles, type Lang } from '../../../lib/site';
 export const getStaticPaths = () => langues.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang, t = dire(lang), offre = await services(lang), liste = poles(lang);
@@ -15,5 +14,4 @@ const lang = Astro.params.lang as Lang, t = dire(lang), offre = await services(l
     <h2 class="t2">{p.titre}</h2><p class="mt-3 text-xl text-doux">{p.texte}</p>
     <ul class:list={['mt-9 grid gap-x-7 gap-y-11 sm:grid-cols-2', offre.filter((s) => s.data.groupe === p.id).length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>{offre.filter((s) => s.data.groupe === p.id).map(({ data: d }) => <li><a class="group block" href={lien(lang, 'services', d.slug)}><span class="block aspect-3/2 overflow-hidden rounded-md"><Photo nom={d.photo} sizes="(min-width:1024px) 32vw, (min-width:640px) 48vw, 100vw" /></span><h3 class="t3 mt-4 group-hover:underline">{d.titre}</h3><p class="mt-1.5 text-doux">{d.resume}</p></a></li>)}</ul>
   </div></section>)}
-  <Appel lang={lang} />
 </Layout>

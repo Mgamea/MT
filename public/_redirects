@@ -15,4 +15,5 @@
 /contact.html               /en/get-a-quote/               301
 /fr/services/serveurs-infonuagique/* /fr/services/serveurs-nas/ 301
 /en/services/servers-cloud/* /en/services/servers-nas/      301
+/en/zones/*                 /en/areas/:splat           301
 /                           /en/                           301

@@ -1,13 +1,14 @@
 ---
-// Les deux actions de la page d'accueil, toujours visibles sur le bord droit de l'écran.
+// Les deux actions du site, toujours visibles sur le bord droit de l'écran. C'est leur seul emplacement.
+// « service » : le code d'un service, pour le choisir d'avance dans la demande de devis.
 // Sur téléphone (ou écran très bas), la barre passe au bas de l'écran pour ne pas couvrir le texte.
 import { dire, lien, cta, type Lang } from '../lib/site';
-interface Props { lang: Lang }
-const { lang } = Astro.props, t = dire(lang), c = cta(lang);
+interface Props { lang: Lang; service?: string }
+const { lang, service } = Astro.props, t = dire(lang), c = cta(lang);
 ---
 <nav class="barre-actions" aria-label={t('Demander de l’aide', 'Ask for help')}>
   <a class="principale" href={lien(lang, 'consultation')} data-rdv>{c.court}</a>
-  <a href={lien(lang, 'devis')}>{c.devis}</a>
+  <a href={lien(lang, 'devis') + (service ? `?service=${service}` : '')}>{c.devis}</a>
 </nav>
 
 <style is:global>
@@ -25,9 +26,7 @@ const { lang } = Astro.props, t = dire(lang), c = cta(lang);
   @media (min-width: 1024px) and (min-height: 600px) {
     .barre-actions { inset: calc(50% + 2.5rem) 0 auto auto; transform: translateY(-50%); display: flex; flex-direction: column; border: 1px solid var(--color-trait); border-right: 0; border-radius: 0.5rem 0 0 0.5rem; overflow: hidden; padding: 0; box-shadow: 0 10px 30px rgb(15 18 22 / 0.4); }
     .barre-actions a { writing-mode: vertical-rl; min-height: 0; width: 3.25rem; padding: 1.15rem 0; white-space: nowrap; }
-    body:has(.barre-actions) .cadre { padding-inline: 4.75rem; }
     body:has(.barre-actions) #chat-btn { bottom: 1.5rem; }
     body:has(.barre-actions) > footer { padding-bottom: 0; }
   }
-  @media (min-width: 1460px) and (min-height: 600px) { body:has(.barre-actions) .cadre { padding-inline: 2.5rem; } }
 </style>
